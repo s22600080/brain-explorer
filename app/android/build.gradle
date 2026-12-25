@@ -1,0 +1,14 @@
+plugins { id 'com.android.application' version '8.13.0' }
+def site = file('site')
+android {
+    namespace 'kr.brainexplorer.app'
+    compileSdk 36
+    defaultConfig { minSdk 26; targetSdk 36; versionCode 1; versionName '1.0' }
+    // python app/build.py 이 만든 site/ 를 앱 안에 통째로 넣는다. 인터넷 권한이 없어서 기록이 밖으로 나갈 길이 없다.
+    sourceSets.main { manifest.srcFile 'AndroidManifest.xml'; java.srcDirs = ['src']; res.srcDirs = ['res']; assets.srcDirs = [site] }
+    buildFeatures { buildConfig true }
+    buildTypes { release { minifyEnabled true; shrinkResources true; proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'keep.pro' } }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+    lint { checkReleaseBuilds true; abortOnError true; disable 'GradleDependency', 'AndroidGradlePluginVersion' }
+}
+tasks.named('preBuild') { doFirst { if (!new File(site, 'index.html').exists()) throw new GradleException('먼저 python app/build.py 을 하세요.') } }

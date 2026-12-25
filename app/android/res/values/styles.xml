@@ -1,0 +1,12 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <style name="App" parent="android:Theme.Material.Light.NoActionBar">
+        <!-- 화면(WebView)이 밝은지 어두운지 이것을 보고 정한다 -->
+        <item name="android:isLightTheme" tools:targetApi="29">true</item>
+        <item name="android:colorPrimary">@color/acc</item>
+        <item name="android:colorAccent">@color/acc</item>
+        <item name="android:windowBackground">@color/bg</item>
+        <item name="android:statusBarColor">@color/bg</item>
+        <item name="android:navigationBarColor">@color/bg</item>
+        <item name="android:windowLightStatusBar">true</item>
+    </style>
+</resources>

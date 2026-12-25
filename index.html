@@ -196,18 +196,19 @@ paint=()=>{
   m.material.emissive.set(isH&&xr?'#5a1446':'#000000');m.material.needsUpdate=true;
  }
 };
+let stale=true;const repaint=paint;paint=()=>{repaint();stale=true};
 let ry=-1.15,rx=.18,ty=ry,tx=rx,dist=4.6,spin=!matchMedia('(prefers-reduced-motion:reduce)').matches;
 const still=!spin;
-setView=(y,x)=>{spin=false;ty=ry+Math.atan2(Math.sin(y-ry),Math.cos(y-ry));tx=x;if(still){ry=ty;rx=tx}};
+setView=(y,x)=>{spin=false;ty=ry+Math.atan2(Math.sin(y-ry),Math.cos(y-ry));tx=x;if(still){ry=ty;rx=tx}stale=true};
 const views={side:[-Math.PI/2,0],top:[-Math.PI/2,1.45],front:[0,0],back:[Math.PI,.05]};
 document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>setView(...views[b.dataset.v]));
-const zoom=d=>dist=Math.min(9,Math.max(3.4,dist+d));
+const zoom=d=>{stale=true;return dist=Math.min(9,Math.max(3.4,dist+d))};
 $('#zin').onclick=()=>zoom(-.6);$('#zout').onclick=()=>zoom(.6);
 const el=renderer.domElement,pts=new Map();let moved=0,pinch=0;
 el.addEventListener('pointerdown',e=>{el.setPointerCapture(e.pointerId);pts.set(e.pointerId,[e.clientX,e.clientY]);if(pts.size===1)moved=0;else moved=99;pinch=0;spin=false});
 el.addEventListener('pointermove',e=>{const o=pts.get(e.pointerId);if(!o)return;const dx=e.clientX-o[0],dy=e.clientY-o[1];pts.set(e.pointerId,[e.clientX,e.clientY]);
  if(pts.size===2){const [a,b]=[...pts.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(pinch)zoom((pinch-d)*.015);pinch=d;return}
- moved+=Math.abs(dx)+Math.abs(dy);ry=ty=ry+dx*.008;rx=tx=Math.max(-1.5,Math.min(1.5,rx+dy*.008))});
+ moved+=Math.abs(dx)+Math.abs(dy);stale=true;ry=ty=ry+dx*.008;rx=tx=Math.max(-1.5,Math.min(1.5,rx+dy*.008))});
 const ray=new THREE.Raycaster();
 el.addEventListener('pointerup',e=>{pts.delete(e.pointerId);if(moved>8||pts.size)return;
  const b=el.getBoundingClientRect();
@@ -217,10 +218,11 @@ el.addEventListener('pointerup',e=>{pts.delete(e.pointerId);if(moved>8||pts.size
  if(hits.length){const r=hits[0].object.userData.regionOf[hits[0].face.a];if(r)select(r,false)}});
 el.addEventListener('pointercancel',e=>pts.delete(e.pointerId));
 el.addEventListener('wheel',e=>{if(!e.ctrlKey)return;e.preventDefault();zoom(e.deltaY*.02)},{passive:false});
-function resize(){const w=stage.clientWidth,h=stage.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
+function resize(){const w=stage.clientWidth,h=stage.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();stale=true}
 new ResizeObserver(resize).observe(stage);resize();
 (function loop(){requestAnimationFrame(loop);if($('#game').classList.contains('on')||$('#age').classList.contains('on'))return;
- if(spin)ty=ry+=.003;else{ry+=(ty-ry)*.14;rx+=(tx-rx)*.14}brain.rotation.set(rx,ry,0);
+ /* 움직일 때만 그린다: 가만히 있으면 배터리를 쓰지 않는다 */
+ if(spin)ty=ry+=.003;else{if(!stale&&Math.abs(ty-ry)+Math.abs(tx-rx)<.0005)return;ry+=(ty-ry)*.14;rx+=(tx-rx)*.14}stale=false;brain.rotation.set(rx,ry,0);
  cam.position.set(0,0,dist*Math.max(1,1.05/cam.aspect));renderer.render(scene,cam)})();
 paint();if(sel)setView(...views3[sel]);
 }

@@ -1,0 +1,4 @@
+/* 폰 앱에서만 더하는 모양 */
+body{-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
+#set{margin-top:24px;border-top:2px solid currentColor;padding-top:16px}#set h3{font:400 1.6rem/1.2 var(--show)}.line{display:flex;align-items:center;gap:12px;min-height:50px;font-size:1.05rem}.line input[type=checkbox]{width:24px;height:24px;accent-color:var(--ink)}.line input[type=time]{font:inherit;min-height:46px;padding:6px 12px;border:0;border-radius:var(--r);background:#fff;color:var(--ink);color-scheme:light}
+@media(max-width:860px){#stage{height:clamp(240px,38vh,420px)}}

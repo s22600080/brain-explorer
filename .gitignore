@@ -1,0 +1,8 @@
+app/android/site/
+app/android/build/
+app/android/.gradle/
+app/fonts/node_modules/
+app/fonts/package-lock.json
+*.jks
+*.keystore
+__pycache__/
