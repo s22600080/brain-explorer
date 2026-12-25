@@ -148,9 +148,9 @@ for(const side of [-1,1]){
   const low=Math.max(0,-dy),tb=Math.max(0,lat)*Math.min(1,low*2.2)*Math.exp(-((dz-.05)**2)/.18);
   y-=tb*.24;x*=1+tb*.12;
   if(lat<0)x*=.16;                       /* 가운데 면은 납작하게 */
-  x+=side*.2;
+  x+=side*.12;
   const gr=groove(dx*1.1+side*3,dy,dz*1.2),f=1-gr*.07;
-  p.setXYZ(i,side*.2+(x-side*.2)*f,y*f+.12,z*f);
+  p.setXYZ(i,side*.12+(x-side*.12)*f,y*f+.12,z*f);
   let r;
   if(dy<-.12&&lat>.15&&dz>-.55&&dz<.55)r='temporal';
   else if(dz<-.66)r='occipital';
