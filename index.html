@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>두뇌 탐험</title>
+<meta name="claude:search" content="3D 뇌를 돌려 보며 부위를 고르면 하는 일과 훈련법이 나오고, 바로 미니게임을 할 수 있는 두뇌 게임. 작업기억, 반응속도, 도형 회전, 동시에 보기, 색 찾기, 단어 기억, 타이밍, 위치 기억의 8가지 게임이 실력에 맞춰 단계가 바뀐다. 처음에 나이대(어린이, 청소년, 성인, 시니어)를 고르면 화면, 설명, 게임 속도가 달라진다. 매일 3게임을 추천하고 연속 기록과 성장 그래프를 보여준다.">
+<style>
+:root{--bg:#0f1222;--card:#1a1f36;--line:#2d345a;--ink:#eef0fb;--sub:#a5abcc;--acc:#8b9cff;--on:#10132a;--well:#111428;--pick:#2a3156;--s1:#232a4d;--s2:#111428}
+:root[data-age=kid]{--bg:#fff4dc;--card:#fff;--line:#e8cf9f;--ink:#35264f;--sub:#6a5a82;--acc:#7443d8;--on:#fff;--well:#f1eaff;--pick:#e6dafc;--s1:#e3f5ff;--s2:#b5defa;font-size:112.5%}
+:root[data-age=senior]{--bg:#f4f4ee;--card:#fff;--line:#8b8f9c;--ink:#111;--sub:#3d4250;--acc:#0b4fb3;--on:#fff;--well:#eceff5;--pick:#d6e4fb;--s1:#fff;--s2:#dde3ec;font-size:125%}
+:root[data-age=kid] button{border-radius:18px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;line-height:1.55;word-break:keep-all}
+button{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 14px;cursor:pointer;touch-action:manipulation}
+button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.primary{background:var(--acc);border-color:var(--acc);color:var(--on);font-weight:700}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{padding:16px 20px 4px;display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
+h1{font-size:1.35rem}header span{color:var(--sub);font-size:.9rem}
+main{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:16px;padding:8px 20px 24px;max-width:1200px;margin:auto}
+#stage{position:relative;height:min(68vh,640px);min-height:340px;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:radial-gradient(circle at 50% 45%,var(--s1),var(--s2) 70%)}
+#stage canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
+#tools{position:absolute;left:10px;bottom:10px;display:flex;gap:6px;flex-wrap:wrap}
+#tools button{font-size:.8rem;padding:5px 10px}
+#hint{position:absolute;top:10px;left:12px;color:var(--sub);font-size:.8rem;pointer-events:none}
+#chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+#chips button{font-size:.88rem;padding:6px 11px;display:flex;align-items:center;gap:6px}
+#chips i{width:10px;height:10px;border-radius:50%}
+#chips button[aria-pressed=true]{border-color:var(--ink);background:var(--pick)}
+#panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;align-self:start}
+#panel h2{font-size:1.3rem}#panel h3{font-size:.95rem;margin:16px 0 6px;color:var(--acc)}
+#panel p,#panel li{font-size:.94rem}#panel ul{padding-left:18px}
+.where{color:var(--sub);margin-bottom:8px}
+.play{width:100%;margin-top:10px;padding:12px;font-size:1.02rem}
+.gcard{border-top:1px solid var(--line);padding:12px 0}.gcard small{color:var(--sub)}
+.gcard svg{width:100%;max-width:360px;display:block;margin-top:6px}.gcard text{fill:var(--sub);font-size:10px}.pt{cursor:pointer}
+.note{color:var(--sub);font-size:.78rem!important;margin-top:12px}
+@media(max-width:800px){main{grid-template-columns:minmax(0,1fr);padding:8px 12px 20px}#stage{height:52vh}}
+</style>
+<header><h1>🧠 두뇌 탐험</h1><div class="hr"><span id="progress"></span><button id="who"></button></div></header>
+<style>.hr{display:flex;gap:10px;align-items:center}#who{font-size:.85rem;padding:5px 11px}
+#age{position:fixed;inset:0;background:var(--bg);display:none;place-items:center;padding:16px;z-index:6;overflow:auto;text-align:center}#age.on{display:grid}
+#age h2{font-size:1.6rem}.ages{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:440px;margin:20px auto 14px}
+.ages button{padding:18px 8px;display:grid;gap:2px;justify-items:center;font-size:1.1rem}.ages span{font-size:2.4rem;line-height:1.2}.ages small,#age p{color:var(--sub)}
+h2 i{display:inline-block;width:.75em;height:.75em;border-radius:50%;margin-right:.35em}</style>
+<div id="age" role="dialog" aria-modal="true" aria-labelledby="aget"><div><h2 id="aget">🧠 누가 할 건가요?</h2><p>나이대에 맞게 화면, 설명, 게임 속도를 바꿔드려요.</p><div class="ages"></div><p><small>고른 나이대만 저장하고, 기록은 나이대별로 따로 모아요.</small></p><button id="agex" hidden style="margin-top:12px">그대로 두기</button></div></div>
+<style>
+#today{display:flex;flex-wrap:wrap;gap:8px;align-items:center;max-width:1160px;margin:8px auto 4px;padding:10px 14px;background:var(--card);border:1px solid var(--line);border-radius:14px;width:calc(100% - 40px)}
+#today button{font-size:.88rem;padding:6px 11px;display:flex;align-items:center;gap:6px;background:var(--pick)}
+#today i{width:10px;height:10px;border-radius:50%}#today .did{opacity:.65}
+#today span{margin-left:auto;font-size:.92rem}
+@media(max-width:800px){#today{width:calc(100% - 24px)}#today>b{width:100%}}
+</style>
+<div id="today"></div>
+<main>
+  <section>
+    <div id="stage">
+      <div id="hint">끌어서 돌리기 · 눌러서 선택</div>
+      <div id="tools"><button data-v="side">옆</button><button data-v="top">위</button><button data-v="front">앞</button><button data-v="back">뒤</button><button id="xray" aria-pressed="false">속 보기</button><button id="zin" aria-label="확대">＋</button><button id="zout" aria-label="축소">－</button></div>
+    </div>
+    <div id="chips"></div>
+  </section>
+  <aside id="panel" aria-live="polite"></aside>
+</main>
+
+<style>
+#game{position:fixed;inset:0;background:rgba(8,10,22,.92);display:none;place-items:center;padding:12px;z-index:5;overflow:auto}
+#game.on{display:grid}
+#box{width:min(30rem,100%);background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;text-align:center}
+#ghead{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}
+#gstat{color:var(--sub);min-height:1.6em;margin-bottom:8px}
+.big{font-size:4rem;font-weight:800;min-height:130px;display:grid;place-items:center}
+.grid{display:grid;gap:6px;margin:auto;max-width:340px}
+.grid button{aspect-ratio:1;padding:0;width:100%}
+.keys{grid-template-columns:repeat(3,1fr);max-width:260px}.keys button{aspect-ratio:auto;padding:12px;font-size:1.3rem}
+.words{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:12px 0}
+.words span{background:var(--pick);border-radius:8px;padding:8px 14px;font-size:1.15rem}
+.words button[aria-pressed=true]{background:var(--acc);color:var(--on)}
+.row{display:flex;gap:10px;justify-content:center;margin-top:12px}.row button{flex:1;padding:12px}
+.shapes{display:flex;gap:12px;justify-content:center}.shapes canvas{width:44%;background:#111428;border-radius:12px}
+.pick{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.pick button{padding:2px;background:#111428}.pick canvas{width:100%;display:block}
+.shapes canvas{max-width:150px}
+#field{position:relative;width:min(340px,100%);aspect-ratio:1;margin:auto;background:var(--well);border-radius:14px}
+#field>span,#field>.loc,.midq{position:absolute;transform:translate(-50%,-50%);line-height:1}
+.mid{font-size:2.6rem}.star{font-size:1.9rem}.dot{font-size:1.7rem;color:var(--sub)}
+.loc{width:52px;height:52px;padding:0;font-size:1.5rem}.midq{left:50%;top:50%;display:flex;gap:12px}.midq button{font-size:2rem;padding:12px 22px}
+#bar{position:relative;height:56px;background:var(--well);border-radius:12px;margin:24px 0;overflow:hidden}
+#zone{position:absolute;left:44%;width:12%;top:0;bottom:0;background:#4fae80}
+#mark{position:absolute;width:6px;top:0;bottom:0;background:var(--ink);margin-left:-3px}
+</style>
+<div id="game" role="dialog" aria-modal="true" aria-labelledby="gtitle"><div id="box">
+  <div id="ghead"><b id="gtitle"></b><button id="close">닫기</button></div>
+  <div id="gstat"></div><div id="gbody"></div>
+</div></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+const R={
+prefrontal:{n:'전전두엽',c:'#ff7a8a',w:'이마 바로 뒤, 뇌의 맨 앞쪽',d:'계획 세우기, 판단, 충동 참기, 정보를 잠깐 붙잡고 다루기(작업기억)를 맡아요. 뇌의 "지휘자" 같은 곳이에요.',t:['전화번호를 거꾸로 말해보기','하루 할 일의 순서를 직접 짜보기','전략이 필요한 보드게임 하기']},
+motor:{n:'운동·감각 영역',c:'#ffb15c',w:'정수리에서 귀 쪽으로 내려오는 띠 부분',d:'몸을 원하는 대로 움직이고, 만지는 느낌을 받아들여요. 왼쪽 뇌가 주로 오른쪽 몸을 담당해요.',t:['평소 안 쓰는 손으로 양치하기','악기 연주나 손가락 운동','새로운 운동 동작 배우기']},
+parietal:{n:'두정엽',c:'#f4df5f',w:'머리 위쪽 뒷부분',d:'공간을 파악하고 방향과 거리를 느끼며, 주의를 옮기는 일을 해요. 숫자 양을 가늠할 때도 써요.',t:['지도를 보고 머릿속으로 길 그려보기','퍼즐·블록 맞추기','종이접기 하기']},
+occipital:{n:'후두엽',c:'#b58cff',w:'뒤통수 쪽',d:'눈으로 들어온 색, 모양, 움직임을 처음 분석하는 시각의 중심이에요.',t:['틀린 그림 찾기','주변을 보고 눈 감고 떠올려 그리기','관찰 스케치 하기']},
+temporal:{n:'측두엽',c:'#5fd39a',w:'양쪽 귀 옆',d:'소리를 듣고 말을 이해하며, 단어와 사물의 뜻을 저장하는 데 관여해요.',t:['읽은 내용을 남에게 말로 설명하기','외국어 단어 소리 내어 익히기','끝말잇기 하기']},
+cerebellum:{n:'소뇌',c:'#55c8ee',w:'뒤통수 아래, 주름이 촘촘한 작은 뇌',d:'움직임의 균형과 타이밍을 정밀하게 다듬어요. 자전거 타기가 몸에 익는 것도 소뇌 덕이 커요.',t:['한 발로 서기','춤이나 리듬에 맞춰 손뼉 치기','공 던지고 받기']},
+hippocampus:{n:'해마',c:'#ff6fd8',w:'뇌 속 깊숙이, 측두엽 안쪽 (겉에서는 안 보여요)',d:'새로 겪은 일을 오래가는 기억으로 옮기고, 장소와 길을 기억해요.',t:['자기 전에 오늘 일 순서대로 떠올리기','처음 가는 길을 지도 없이 되짚기','충분히 자기 (기억 정리에 중요해요)']}
+};
+const ids=Object.keys(R);
+const $=s=>document.querySelector(s);
+const store={get(k){try{return JSON.parse(localStorage.getItem('brain.'+k))}catch(e){return null}},set(k,v){try{localStorage.setItem('brain.'+k,JSON.stringify(v))}catch(e){}}};
+let sel=null,seeThrough=false;
+
+/* ---------- 3D ---------- */
+let paint=()=>{},setView=()=>{};
+function init3D(){
+const stage=$('#stage');
+const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+stage.prepend(renderer.domElement);
+const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(35,1,.1,50);
+scene.add(new THREE.HemisphereLight(0xffffff,0x39406b,.85));
+const dl=new THREE.DirectionalLight(0xffffff,.45);dl.position.set(2,3,4);cam.add(dl);scene.add(cam);
+const brain=new THREE.Group();scene.add(brain);
+const hash=(x,y,z)=>{const s=Math.sin(x*127.1+y*311.7+z*74.7)*43758.5453;return s-Math.floor(s)};
+const sm=t=>t*t*(3-2*t),mix=(a,b,t)=>a+(b-a)*t;
+function noise(x,y,z){const i=Math.floor(x),j=Math.floor(y),k=Math.floor(z),u=sm(x-i),v=sm(y-j),w=sm(z-k),h=(a,b,c)=>hash(i+a,j+b,k+c);
+ return mix(mix(mix(h(0,0,0),h(1,0,0),u),mix(h(0,1,0),h(1,1,0),u),v),mix(mix(h(0,0,1),h(1,0,1),u),mix(h(0,1,1),h(1,1,1),u),v),w)}
+/* 주름: 노이즈의 0 지점을 따라 홈을 판다 */
+function groove(x,y,z){const wx=noise(x*2+7,y*2,z*2)-.5,wy=noise(x*2,y*2+3,z*2)-.5;
+ const n=noise(x*4.6+wx*2.2,y*4.6+wy*2.2,z*4.6)-.5;return Math.max(0,1-Math.abs(n)*11)}
+const meshes=[];
+function add(geo,regionOf,shade,opacity){
+ const n=geo.attributes.position.count;
+ geo.setAttribute('color',new THREE.BufferAttribute(new Float32Array(n*3),3));
+ geo.computeVertexNormals();
+ const m=new THREE.Mesh(geo,new THREE.MeshStandardMaterial({vertexColors:true,roughness:.7}));
+ m.userData={regionOf,shade};brain.add(m);meshes.push(m);return m}
+/* 대뇌 좌우 반구 */
+for(const side of [-1,1]){
+ const g=new THREE.SphereGeometry(1,180,130),p=g.attributes.position,reg=[],shade=[];
+ for(let i=0;i<p.count;i++){
+  const dx=p.getX(i),dy=p.getY(i),dz=p.getZ(i),lat=dx*side;
+  let x=dx*.66,y=dy*(dy>0?.86:.56),z=dz*1.28;
+  const low=Math.max(0,-dy),tb=Math.max(0,lat)*Math.min(1,low*2.2)*Math.exp(-((dz-.05)**2)/.18);
+  y-=tb*.24;x*=1+tb*.12;
+  if(lat<0)x*=.16;                       /* 가운데 면은 납작하게 */
+  x+=side*.2;
+  const gr=groove(dx*1.1+side*3,dy,dz*1.2),f=1-gr*.07;
+  p.setXYZ(i,side*.2+(x-side*.2)*f,y*f+.12,z*f);
+  let r;
+  if(dy<-.12&&lat>.15&&dz>-.55&&dz<.55)r='temporal';
+  else if(dz<-.66)r='occipital';
+  else if(dz>.42)r='prefrontal';
+  else if(dz>.0&&dy>-.12)r='motor';
+  else if(dy>-.12)r='parietal';
+  else r=dz>0?'prefrontal':'occipital';
+  reg.push(r);shade.push(1-gr*.38);
+ }
+ add(g,reg,shade);
+}
+/* 소뇌 */
+for(const side of [-1,1]){
+ const g=new THREE.SphereGeometry(1,80,90),p=g.attributes.position,shade=[];
+ for(let i=0;i<p.count;i++){const x=p.getX(i),y=p.getY(i),z=p.getZ(i),s=Math.max(0,Math.sin(y*38+x*3)),f=1-s*.05;
+  p.setXYZ(i,x*.43*f+side*.33,y*.29*f-.5,z*.42*f-.76);shade.push(1-s*.3)}
+ add(g,Array(p.count).fill('cerebellum'),shade);
+}
+/* 뇌줄기 (설명 없음) */
+{const g=new THREE.CylinderGeometry(.19,.12,.75,32,8);g.rotateX(.3);g.translate(0,-.68,-.3);
+ add(g,Array(g.attributes.position.count).fill(null),Array(g.attributes.position.count).fill(1))}
+/* 해마 */
+const hippo=[];
+for(const side of [-1,1]){
+ const curve=new THREE.CatmullRomCurve3([[.34,-.24,.36],[.45,-.27,.12],[.43,-.19,-.16],[.3,-.02,-.36],[.16,.12,-.34]].map(a=>new THREE.Vector3(a[0]*side,a[1],a[2])));
+ const g=new THREE.TubeGeometry(curve,48,.085,16),n=g.attributes.position.count;
+ const m=add(g,Array(n).fill('hippocampus'),Array(n).fill(1));hippo.push(m);
+}
+const col=new THREE.Color(),grey=new THREE.Color('#8b8fa8');
+paint=()=>{
+ const xr=seeThrough||sel==='hippocampus';
+ for(const m of meshes){
+  const {regionOf,shade}=m.userData,a=m.geometry.attributes.color,isH=hippo.includes(m);
+  for(let i=0;i<a.count;i++){const r=regionOf[i];
+   col.set(r?R[r].c:'#b9a6a0');
+   if(sel&&r!==sel)col.lerp(grey,.78).multiplyScalar(.75);
+   col.multiplyScalar(shade[i]);a.setXYZ(i,col.r,col.g,col.b)}
+  a.needsUpdate=true;
+  const fade=xr&&!isH;
+  m.material.transparent=fade;m.material.opacity=fade?.16:1;m.material.depthWrite=!fade;
+  m.material.emissive.set(isH&&xr?'#5a1446':'#000000');m.material.needsUpdate=true;
+ }
+};
+let ry=-1.15,rx=.18,dist=5.6,spin=!matchMedia('(prefers-reduced-motion:reduce)').matches;
+setView=(y,x)=>{ry=y;rx=x;spin=false};
+const views={side:[-Math.PI/2,0],top:[Math.PI,1.45],front:[0,0],back:[Math.PI,.05]};
+document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>setView(...views[b.dataset.v]));
+const zoom=d=>dist=Math.min(9,Math.max(3.4,dist+d));
+$('#zin').onclick=()=>zoom(-.6);$('#zout').onclick=()=>zoom(.6);
+const el=renderer.domElement,pts=new Map();let moved=0,pinch=0;
+el.addEventListener('pointerdown',e=>{el.setPointerCapture(e.pointerId);pts.set(e.pointerId,[e.clientX,e.clientY]);if(pts.size===1)moved=0;else moved=99;pinch=0;spin=false});
+el.addEventListener('pointermove',e=>{const o=pts.get(e.pointerId);if(!o)return;const dx=e.clientX-o[0],dy=e.clientY-o[1];pts.set(e.pointerId,[e.clientX,e.clientY]);
+ if(pts.size===2){const [a,b]=[...pts.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(pinch)zoom((pinch-d)*.015);pinch=d;return}
+ moved+=Math.abs(dx)+Math.abs(dy);ry+=dx*.008;rx=Math.max(-1.5,Math.min(1.5,rx+dy*.008))});
+const ray=new THREE.Raycaster();
+el.addEventListener('pointerup',e=>{pts.delete(e.pointerId);if(moved>8||pts.size)return;
+ const b=el.getBoundingClientRect();
+ ray.setFromCamera({x:(e.clientX-b.left)/b.width*2-1,y:-(e.clientY-b.top)/b.height*2+1},cam);
+ let hits=ray.intersectObjects(meshes);
+ if(seeThrough||sel==='hippocampus'){const h=hits.find(h=>hippo.includes(h.object));if(h)hits=[h]}
+ if(hits.length){const r=hits[0].object.userData.regionOf[hits[0].face.a];if(r)select(r,false)}});
+el.addEventListener('pointercancel',e=>pts.delete(e.pointerId));
+el.addEventListener('wheel',e=>{e.preventDefault();zoom(e.deltaY*.004)},{passive:false});
+function resize(){const w=stage.clientWidth,h=stage.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
+new ResizeObserver(resize).observe(stage);resize();
+(function loop(){requestAnimationFrame(loop);if($('#game').classList.contains('on'))return;
+ if(spin)ry+=.003;brain.rotation.set(rx,ry,0);
+ cam.position.set(0,0,dist*Math.max(1,1.05/cam.aspect));renderer.render(scene,cam)})();
+paint();
+}
+
+/* ---------- 게임 목록 ---------- */
+/* r: 부위, u: 결과 단위, p: 부위 도전 완료에 필요한 정확도 */
+const G={
+prefrontal:{r:'prefrontal',n:'숫자 거꾸로 기억하기',h:'나타나는 숫자를 기억했다가 거꾸로 누르세요. 5문제.',p:.6},
+motor:{r:'motor',n:'빠르게 터치하기',h:'점이 사라지기 전에 누르세요. 다른 칸을 누르면 그 점은 놓친 거예요. 점 20개.',p:.6},
+parietal:{r:'parietal',n:'도형 돌려보기',h:'위 도형을 돌리기만 한 것을 넷 중에 고르세요. 나머지는 거울처럼 뒤집힌 모양이에요. 10문제.',p:.6},
+speed:{r:'parietal',n:'동시에 보기',h:'가운데 모양과 바깥쪽 별이 동시에 잠깐 나타나요. 가운데 모양이 무엇이었는지, 별이 어디 있었는지 둘 다 맞히세요. 10문제.',p:.6},
+occipital:{r:'occipital',n:'다른 색 찾기',h:'밝기가 살짝 다른 칸을 시간 안에 찾으세요. 10문제.',p:.6},
+temporal:{r:'temporal',n:'단어 기억하기',h:'단어를 외운 뒤, 섞인 단어 중에서 본 것만 골라내세요. 틀린 단어를 고르면 점수가 깎여요.',p:.6},
+cerebellum:{r:'cerebellum',n:'타이밍 맞추기',h:'흰 선이 초록 칸 안에 들어올 때 멈추세요. 10번.',p:.6},
+hippocampus:{r:'hippocampus',n:'위치 기억하기',h:'빛난 칸을 기억해 모두 누르세요. 5문제.',p:.6}
+};
+const gids=Object.keys(G),MAX=10;
+
+/* ---------- 나이대: 화면(CSS data-age), 설명, 게임 속도가 여기서 갈린다 ---------- */
+/* slow: 시간 여유 배수, start: 첫 단계, less: 외울 개수를 줄이는 양 */
+const AGE={
+kid:{n:'어린이',e:'🧒',s:'12세 이하',slow:1.5,start:1,less:1},
+teen:{n:'청소년',e:'🎒',s:'13~18세',slow:1,start:2,less:0},
+adult:{n:'성인',e:'🙂',s:'19~64세',slow:1,start:2,less:0},
+senior:{n:'시니어',e:'🌿',s:'65세 이상',slow:1.6,start:1,less:0}
+};
+const KID={
+prefrontal:{a:'생각 대장',w:'이마 바로 뒤에 있어요',d:'무엇을 먼저 할지 정하고, 하고 싶은 걸 꾹 참게 도와줘요. 뇌의 대장이에요!',t:['가위바위보에서 일부러 져보기','"무궁화 꽃이 피었습니다" 놀이','내일 가방을 스스로 챙기기'],},
+motor:{a:'움직임 대장',w:'머리 꼭대기에서 귀 쪽으로 내려와요',d:'손과 발을 움직이고, 만졌을 때 느낌을 알게 해줘요.',t:['반대 손으로 그림 그려보기','공 튀기기','젓가락으로 콩 옮기기']},
+parietal:{a:'길 찾기 대장',w:'머리 위의 뒤쪽이에요',d:'어디가 앞이고 옆인지, 물건이 얼마나 먼지 알려줘요.',t:['퍼즐 맞추기','블록으로 집 만들기','종이접기']},
+occipital:{a:'보기 대장',w:'뒤통수 쪽이에요',d:'눈으로 본 색과 모양을 알아보게 해줘요. 눈은 앞에 있는데 보는 뇌는 뒤에 있어요!',t:['다른 그림 찾기','본 것을 그림으로 그리기','숨은그림찾기']},
+temporal:{a:'듣기·말 대장',w:'양쪽 귀 옆이에요',d:'소리를 듣고, 말과 낱말의 뜻을 알게 해줘요.',t:['끝말잇기','책 읽고 이야기해 주기','노래 듣고 따라 부르기']},
+cerebellum:{a:'균형 대장',w:'뒤통수 아래에 있는 작은 뇌예요',d:'넘어지지 않게 균형을 잡고, 딱 맞는 순간에 움직이게 해줘요.',t:['한 발로 서기','줄넘기','공 던지고 받기']},
+hippocampus:{a:'기억 창고',w:'뇌 속 깊은 곳에 숨어 있어요',d:'오늘 있었던 일을 오래 기억하게 도와줘요. 바다 동물 해마를 닮아서 이름이 해마예요!',t:['자기 전에 오늘 있었던 일 말하기','카드 짝 맞추기','일찍 푹 자기']}
+};
+const KIDH={prefrontal:'숫자를 잘 보고, 거꾸로 눌러요! 1, 2가 나오면 2, 1이에요.',motor:'점이 나타나면 얼른 톡! 눌러요.',parietal:'위 모양을 빙글 돌린 것은 어느 것일까요? 하나만 진짜예요!',speed:'가운데 모양과 별을 한꺼번에 봐요. 어떤 모양이었고, 별은 어디 있었나요?',occipital:'혼자만 색이 다른 칸을 찾아요!',temporal:'낱말을 외운 다음, 아까 본 낱말만 골라요.',cerebellum:'흰 선이 초록 칸에 들어오면 멈춰!',hippocampus:'반짝인 칸을 기억했다가 모두 눌러요.'};
+const TIPS={
+teen:{prefrontal:['공부 전에 오늘 할 일 3개만 순서 정하기','공부할 때 휴대폰은 다른 방에 두기','전략 보드게임이나 체스 하기'],motor:['새 악기나 춤 동작 배우기','타자 연습을 정확하게 하기','공부 사이에 몸 움직이기'],parietal:['도형 문제를 머릿속으로 먼저 돌려보기','지도 앱 없이 길 찾아보기','입체 퍼즐 맞추기'],occipital:['노트에 그림과 도표로 정리하기','관찰 스케치 하기','사진 보고 떠올려 그리기'],temporal:['배운 내용을 친구에게 설명하기','영어 단어를 소리 내어 외우기','읽은 글을 세 문장으로 줄이기'],cerebellum:['한 발로 서서 균형 잡기','리듬에 맞춰 손뼉 치기','구기 운동 하기'],hippocampus:['책을 덮고 배운 것 떠올려 쓰기','하루, 사흘, 일주일 뒤에 다시 보기','시험 전날에도 충분히 자기']},
+senior:{prefrontal:['장 볼 목록을 외워서 가보기','오늘 할 일 순서를 적어보기','바둑, 장기, 화투로 수 생각하기'],motor:['손가락 하나씩 접고 펴기','손으로 편지나 일기 쓰기','의자를 잡고 발뒤꿈치 들기'],parietal:['산책길을 머릿속으로 그려보기','조각 퍼즐 맞추기','종이접기나 뜨개질 하기'],occipital:['사진 속 물건을 보고 말해보기','다른 그림 찾기','꽃이나 풍경 그리기'],temporal:['신문 기사를 읽고 가족에게 이야기하기','노래 가사를 외워 부르기','끝말잇기 하기'],cerebellum:['튼튼한 의자를 잡고 한 발로 서기','음악에 맞춰 손뼉 치기','가볍게 공 주고받기'],hippocampus:['오늘 만난 사람과 한 일 떠올리기','옛 사진을 보며 이야기하기','매일 걷고 충분히 자기']}
+};
+let age=store.get('age');if(!AGE[age])age=null;
+const A=()=>AGE[age]||AGE.adult;
+const say=k=>({...R[k],...(age==='kid'?KID[k]:TIPS[age]?{t:TIPS[age][k]}:{})});
+const help=g=>age==='kid'?KIDH[g]:G[g].h;
+const NOTE={kid:'뇌는 모두 힘을 합쳐 일해요. 틀려도 괜찮아요, 천천히 해봐요! 10개 중 6개를 맞히면 완료 ✓',
+senior:'정확도 60%를 넘으면 완료 ✓. 게임 점수로 기억력 상태를 판단할 수는 없어요. 기억력이 걱정되면 병원이나 가까운 치매안심센터에서 상담해 보세요.',
+x:'정확도 60%를 넘으면 완료 ✓. 뇌는 여러 부위가 함께 일해요. 게임을 하면 그 과제 실력은 늘 수 있지만, 지능이 오른다고 보장하지는 않아요.'};
+function intro(){view='intro';sel=null;$('#panel').innerHTML=age==='kid'?'<h2>뇌를 빙글빙글 돌려봐요!</h2><p>궁금한 색을 톡 누르면 뇌 대장을 만날 수 있어요. 대장을 만나고 게임도 해봐요!</p>'
+ :'<h2>궁금한 부위를 눌러보세요</h2><p class="where">뇌를 돌려 보고, 색이 다른 부분을 고르면 설명이 나와요.</p><p>설명을 읽은 뒤 <b>게임으로 쉽게 해보기</b>를 누르면 그 부위를 많이 쓰는 게임을 바로 할 수 있어요. 무엇부터 할지 모르겠다면 위의 <b>오늘의 3게임</b>부터 시작하세요.</p>'}
+function applyAge(){if(age)document.documentElement.dataset.age=age;$('#who').textContent=age?`${A().e} ${A().n} · 바꾸기`:'나이대 고르기'}
+function setAge(a){age=a;store.set('age',a);claim();store.set('log',log);applyAge();askAge(false);intro();today();chips();paint();sync();$('#who').focus()}
+function askAge(on){$('#age').classList.toggle('on',on);$('main').inert=$('#today').inert=on;$('#agex').hidden=!age;if(on)$('#age .ages button').focus()}
+$('#age .ages').innerHTML=Object.entries(AGE).map(([k,v])=>`<button data-a="${k}"><span>${v.e}</span><b>${v.n}</b><small>${v.s}</small></button>`).join('');
+$('#age .ages').onclick=e=>{const b=e.target.closest('button');if(b)setAge(b.dataset.a)};
+$('#agex').onclick=()=>askAge(false);$('#who').onclick=()=>askAge(true);
+
+/* ---------- 기록: 한 판 = [시각, 게임, 단계, 정확도(0~100), 다음 단계] ---------- */
+let log=[];
+const okRow=e=>Array.isArray(e)&&typeof e[0]==='number'&&G[e[1]]&&[2,3,4].every(i=>typeof e[i]==='number');
+function merge(a,b){const m=new Map();for(const e of [...a,...b])if(okRow(e)){const k=e[0]+e[1],o=m.get(k);if(!o||!o[5])m.set(k,e)};return [...m.values()].sort((x,y)=>x[0]-y[0]).slice(-1500)}
+/* 여섯째 칸 = 나이대. 예전 기록은 처음 고른 나이대 것으로 친다 */
+const claim=()=>{if(age)log=log.map(e=>e[5]?e:[...e.slice(0,5),age])};
+const mine=()=>log.filter(e=>!e[5]||e[5]===(age||'adult'));
+log=merge(store.get('log')||[],[]);
+claim();
+/* 첫 버전의 최고 기록 옮기기 (0점대는 완료로 치지 않음) */
+if(!store.get('log')){const need={prefrontal:3,motor:15,parietal:7,occipital:8,temporal:5,cerebellum:400,hippocampus:3},old=store.get('best')||{};
+ gids.forEach((g,i)=>{const v=parseInt(old[g]);if(v>=need[g])log.push([i+1,g,1,60,(g==='prefrontal'||g==='hippocampus')?Math.min(MAX,Math.max(1,v-2)):1])});store.set('log',log)}
+const plays=g=>mine().filter(e=>e[1]===g&&e[0]>1e6);
+const level=g=>{const e=mine().filter(e=>e[1]===g).pop();return e?Math.min(MAX,Math.max(1,e[4])):A().start};
+const passed=r=>mine().some(e=>G[e[1]].r===r&&e[3]>=G[e[1]].p*100);
+const dayKey=t=>{const d=new Date(t);return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
+const playedOn=k=>new Set(mine().filter(e=>e[0]>1e6&&dayKey(e[0])===k).map(e=>e[1]));
+/* 오늘의 3게임: 어제까지 가장 오래 안 한 것부터, 서로 다른 부위로 */
+function todays(){const now=Date.now(),k=dayKey(now),seed=Math.floor((now-new Date().getTimezoneOffset()*6e4)/864e5);
+ const last=g=>{const e=mine().filter(e=>e[1]===g&&e[0]>1e6&&dayKey(e[0])!==k).pop();return e?new Date(e[0]).setHours(0,0,0,0):0};
+ const order=gids.map((g,i)=>({g,l:last(g),s:(i*3+seed*5)%gids.length})).sort((a,b)=>a.l-b.l||a.s-b.s);
+ const out=[],used=new Set();for(const {g} of order){if(used.has(G[g].r))continue;used.add(G[g].r);out.push(g);if(out.length===3)break}return out}
+function streak(){const d=new Date();let n=0;const full=()=>playedOn(dayKey(d)).size>=3;
+ if(!full())d.setDate(d.getDate()-1);while(full()){n++;d.setDate(d.getDate()-1)}return n}
+
+/* 계정 저장: 되면 다른 기기와 이어지고, 안 되면 이 브라우저에만 남는다 */
+let docRef=null,saving=false,again=false,saveState='local';
+const enc=()=>JSON.stringify(log);
+async function sync(){
+ if(!docRef)return;if(saving){again=true;return}saving=true;
+ try{const s=await docRef.get();if(!(s.metadata&&s.metadata.fromCache)){
+   let remote=[];if(s.exists){try{remote=JSON.parse(s.data().log)||[]}catch(e){}}
+   const before=enc();log=merge(log,remote);claim();store.set('log',log);
+   if(enc()!==JSON.stringify(remote))await docRef.set({log:enc()});
+   saveState='account';if(enc()!==before)refresh()}
+ }catch(e){saveState='local'}
+ saving=false;saveNote();if(again){again=false;sync()}
+}
+(async()=>{try{if(!window.claude||!claude.use)return;
+ const [db,user]=await Promise.all([claude.use('db'),claude.use('user')]);if(!db||!user)return;
+ const id=await user.id();if(!id)return;docRef=db.doc('data/users/'+id+'/record');await sync()}catch(e){}})();
+function saveNote(){const n=$('#saved');if(n)n.textContent=saveState==='account'?'기록은 내 계정에 저장돼 다른 기기에서도 이어져요.':'지금은 이 브라우저에만 기록이 저장돼요.'}
+
+/* ---------- 오늘의 3게임 ---------- */
+function today(){
+ const t=todays(),p=playedOn(dayKey(Date.now())),n=t.filter(g=>p.has(g)).length,s=streak();
+ $('#today').innerHTML=`<b>오늘의 3게임</b>${t.map(g=>`<button data-g="${g}" class="${p.has(g)?'did':''}"><i style="background:${R[G[g].r].c}"></i>${G[g].n}${p.has(g)?' ✓':''}</button>`).join('')}
+ <span>${n===3?'오늘 훈련 끝! ':''}🔥 연속 ${s}일</span><button id="rec">📈 내 기록</button>`;
+ $('#rec').onclick=records;
+}
+$('#today').onclick=e=>{const b=e.target.closest('[data-g]');if(b)select(G[b.dataset.g].r,true,b.dataset.g)};
+
+/* ---------- 설명 패널 ---------- */
+const views3={prefrontal:[-.6,.15],motor:[-1.4,.55],parietal:[-2.2,.55],occipital:[2.8,.1],temporal:[-1.57,0],cerebellum:[2.6,-.15],hippocampus:[-1.57,.1]};
+let view='intro';
+function chips(){
+ $('#chips').innerHTML=ids.map(k=>`<button data-r="${k}" aria-pressed="${k===sel}"><i style="background:${R[k].c}"></i>${age==='kid'?KID[k].a:R[k].n}${passed(k)?' ✓':''}</button>`).join('');
+ $('#progress').textContent=`완료한 부위 ${ids.filter(passed).length} / ${ids.length}`;
+}
+$('#chips').onclick=e=>{const b=e.target.closest('button');if(b)select(b.dataset.r,true)};
+function select(k,turn,first){
+ sel=k;view='region';const r=say(k);if(turn)setView(...views3[k]);paint();chips();
+ const gs=gids.filter(g=>G[g].r===k);if(first)gs.sort((a,b)=>(b===first)-(a===first));
+ $('#panel').innerHTML=`<h2><i style="background:${r.c}"></i>${r.a?r.a+` <small style="font-size:.7em;color:var(--sub)">${r.n}</small>`:r.n}</h2><p class="where">📍 ${r.w}</p><p>${r.d}</p>
+ <h3>${age==='kid'?'이렇게 놀아봐요':'이렇게 훈련해 보세요'}</h3><ul>${r.t.map(t=>`<li>${t}</li>`).join('')}</ul>
+ <h3>${age==='kid'?'게임하러 가요':'이 부위를 많이 쓰는 게임'}</h3>${gs.map((g,i)=>`<div class="gcard"><b>${G[g].n}</b> <small>${level(g)}단계</small><p>${help(g)}</p><button class="play ${i?'':'primary'}" data-play="${g}">▶ 게임으로 쉽게 해보기</button></div>`).join('')}
+ <p class="note">${NOTE[age]||NOTE.x}</p>`;
+ if(turn&&innerWidth<=800)$('#panel').scrollIntoView({block:'nearest'});
+}
+$('#panel').onclick=e=>{const b=e.target.closest('[data-play]');if(b)openGame(b.dataset.play)};
+
+/* ---------- 내 기록 ---------- */
+function chart(g){
+ const a=plays(g).slice(-20);if(!a.length)return '<p class="where">아직 기록이 없어요</p>';
+ const W=300,H=84,x=i=>a.length<2?150:14+i*(W-46)/(a.length-1),y=l=>H-10-(l-1)*(H-22)/(MAX-1),L=a[a.length-1];
+ const pts=a.map((e,i)=>x(i).toFixed(1)+','+y(e[2]).toFixed(1)).join(' ');
+ return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${G[g].n} 최근 ${a.length}판의 단계, 최근 ${L[2]}단계">
+ <line x1="8" x2="${W-24}" y1="${y(1)}" y2="${y(1)}" style="stroke:var(--line)"/><line x1="8" x2="${W-24}" y1="${y(MAX)}" y2="${y(MAX)}" style="stroke:var(--line)"/>
+ <text x="${W-18}" y="${y(1)+4}">1</text><text x="${W-18}" y="${y(MAX)+4}">10</text>
+ <polyline points="${pts}" fill="none" style="stroke:var(--acc)" stroke-width="2" stroke-linejoin="round"/>
+ ${a.map((e,i)=>{const d=new Date(e[0]),t=`${d.getMonth()+1}월 ${d.getDate()}일 · ${e[2]}단계 · 정확도 ${e[3]}%`;return `<g class="pt" data-t="${t}"><circle cx="${x(i)}" cy="${y(e[2])}" r="12" fill="transparent"/><circle cx="${x(i)}" cy="${y(e[2])}" r="4" style="fill:var(--acc);stroke:var(--card)" stroke-width="2"/></g>`}).join('')}</svg>`;
+}
+function records(){
+ view='records';sel=null;paint();chips();
+ $('#panel').innerHTML=`<h2>📈 ${A().n} 기록</h2><p class="where">🔥 연속 ${streak()}일 · 지금까지 ${mine().filter(e=>e[0]>1e6).length}판</p>
+ <p>하루에 서로 다른 게임 3개를 하면 연속 기록이 이어져요. 아래는 최근 20판의 단계예요.</p><p id="tip" class="where" aria-live="off">점을 누르면 날짜와 정확도가 나와요.</p>
+ ${gids.map(g=>{const a=plays(g);return `<div class="gcard"><b>${G[g].n}</b> <small>${a.length?'최고 '+Math.max(...a.map(e=>e[2]))+'단계 · ':''}다음 판 ${level(g)}단계</small>${chart(g)}</div>`}).join('')}
+ <p class="note" id="saved"></p>`;saveNote();
+ $('#panel').querySelectorAll('.pt').forEach(p=>p.onpointerenter=p.onclick=()=>$('#tip').textContent=p.dataset.t);
+ if(innerWidth<=800)$('#panel').scrollIntoView();
+}
+function refresh(){today();chips();if($('#game').classList.contains('on'))return;if(view==='records')records();else if(sel)select(sel,false);else intro()}
+$('#xray').onclick=e=>{seeThrough=!seeThrough;e.target.setAttribute('aria-pressed',seeThrough);e.target.textContent=seeThrough?'겉 보기':'속 보기';paint()};
+
+/* ---------- 게임 틀 ---------- */
+let timers=[],cur=null;
+const later=(f,ms)=>timers.push(setTimeout(f,ms));
+const every=(f,ms)=>timers.push(setInterval(f,ms));
+const stop=()=>{timers.forEach(t=>{clearTimeout(t);clearInterval(t)});timers=[]};
+const body=$('#gbody'),stat=t=>$('#gstat').textContent=t;
+const rnd=n=>Math.random()*n|0;
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
+function openGame(g){
+ cur=g;stop();$('#game').classList.add('on');$('#gtitle').textContent=`${G[g].n} · ${level(g)}단계`;stat('');
+ body.innerHTML=`<p style="margin:20px 0;font-size:1.1rem">${help(g)}</p><button class="primary" id="go" style="width:100%;padding:13px">시작</button>`;
+ $('#go').onclick=()=>begin(g);$('#go').focus();
+}
+function begin(g){stop();const l=level(g);$('#gtitle').textContent=`${G[g].n} · ${l}단계`;games[g](l)}
+function closeGame(){stop();$('#game').classList.remove('on');body.innerHTML='';today();if(cur)select(G[cur].r,false,cur)}
+$('#close').onclick=closeGame;
+addEventListener('keydown',e=>{if(e.key==='Escape'&&age&&$('#age').classList.contains('on'))askAge(false);else if(e.key==='Escape'&&$('#game').classList.contains('on'))closeGame()});
+/* 잘하면 올리고, 절반도 못 맞히면 내린다 */
+function end(good,total){
+ stop();const g=cur,l=level(g),acc=Math.max(0,good/total),ok=acc>=G[g].p;
+ const nx=Math.min(MAX,Math.max(1,l+(acc===1?2:acc>=.8?1:acc<.5?-1:0)));
+ log=merge(log,[[Date.now(),g,l,Math.round(acc*100),nx,age||'adult']]);store.set('log',log);sync();today();chips();
+ const p=playedOn(dayKey(Date.now())),t=todays(),left=t.find(x=>!p.has(x)),un=ids.find(r=>!passed(r));
+ const next=left||(un&&gids.find(x=>G[x].r===un&&x!==g));
+ stat(ok?'잘했어요! ⭕':`${age==='kid'?'괜찮아요! 한 번 더 해볼까요?':'조금만 더! 60%를 넘으면 완료예요'}`);
+ body.innerHTML=`<div class="big">${good} / ${total}</div><p>${nx>l?`⬆ 다음 판은 ${nx}단계`:nx<l?`⬇ 다음 판은 ${nx}단계로 조금 쉽게`:`다음 판도 ${nx}단계`}</p>
+ ${!left&&t.includes(g)?'<p>🎉 오늘의 3게임을 모두 했어요!</p>':''}
+ <div class="row"><button id="again">다시 하기</button><button id="nx" class="primary">${next?`다음: ${age==='kid'?KID[G[next].r].a+' 만나기':R[G[next].r].n+' 알아보기'}`:'뇌로 돌아가기'}</button></div>`;
+ $('#again').onclick=()=>begin(g);
+ $('#nx').onclick=()=>{closeGame();if(next)select(G[next].r,true,next)};
+}
+/* 문제 n개를 차례로 내는 공통 진행 */
+function rounds(n,ask){let i=0,good=0;
+ (function go(){stop();if(i>=n)return end(good,n);let done=false;
+  stat(`${i+1} / ${n} · 맞힌 수 ${good}`);
+  ask((ok,msg,wait=750)=>{if(done)return;done=true;stop();i++;if(ok)good++;stat(msg||(ok?'정답! ⭕':'땡! ❌'));later(go,wait)})})()}
+const SH=[[[1,0],[2,0],[0,1],[1,1],[1,2]],[[0,0],[0,1],[0,2],[0,3],[1,3]],[[1,0],[1,1],[1,2],[0,2],[0,3]],[[0,0],[1,0],[0,1],[1,1],[0,2]],[[1,0],[0,1],[1,1],[1,2],[1,3]]];
+function drawShape(c,s,ang,flip){const x=c.getContext('2d');x.translate(100,100);x.rotate(ang);if(flip)x.scale(-1,1);
+ const cx=(Math.max(...s.map(p=>p[0]))+1)/2,cy=(Math.max(...s.map(p=>p[1]))+1)/2;
+ x.fillStyle=R.parietal.c;for(const [a,b] of s)x.fillRect((a-cx)*32,(b-cy)*32,30,30)}
+const WORDS='사과 기차 구름 연필 바다 호랑이 우산 시계 의자 나비 모자 감자 피아노 등대 열쇠 거울 수박 다리 편지 양말 촛불 지도 고래 단추 버섯 안경 풍선 냄비 토끼 사다리 장갑 창문 딸기 망치 베개 자전거'.split(' ');
+
+/* ---------- 게임 8종 (L = 1~10단계) ---------- */
+const games={
+prefrontal(L){const len=2+L-A().less,q=850*A().slow;
+ rounds(5,answer=>{const seq=Array.from({length:len},()=>rnd(10)),want=[...seq].reverse().join('');let typed='';
+  body.innerHTML='<div class="big" id="d"></div>';
+  seq.forEach((n,i)=>{later(()=>$('#d').textContent=n,400+i*q);later(()=>$('#d').textContent='',400+i*q+q*.7)});
+  later(()=>{body.innerHTML=`<p>거꾸로 누르세요 (${len}자리)</p><div class="big" id="d" style="font-size:2.4rem;min-height:70px"></div><div class="grid keys">${[1,2,3,4,5,6,7,8,9,0].map(n=>`<button>${n}</button>`).join('')}<button aria-label="지우기">⌫</button></div>`;
+   body.querySelector('.keys').onclick=e=>{const b=e.target.closest('button');if(!b||typed.length>=len)return;
+    typed=b.textContent==='⌫'?typed.slice(0,-1):typed+b.textContent;$('#d').textContent=typed;
+    if(typed.length===len)answer(typed===want,typed===want?'':`아쉬워요. 정답은 ${want}`,typed===want?750:1500)}},400+len*q)})},
+motor(L){const n=L<4?4:5,limit=Math.max(420,1300-95*(L-1))*A().slow;let i=0,hit=0,on=-1,tm;
+ body.innerHTML=`<div class="grid" style="grid-template-columns:repeat(${n},1fr)">${'<button aria-label="칸"></button>'.repeat(n*n)}</div>`;
+ const c=[...body.querySelectorAll('button')];
+ const next=()=>{clearTimeout(tm);if(on>=0)c[on].style.background='';on=-1;if(i>=20)return end(hit,20);
+  later(()=>{let k;k=rnd(n*n);on=k;i++;c[k].style.background=R.motor.c;stat(`${i} / 20 · ${hit}개`);tm=setTimeout(next,limit);timers.push(tm)},150+rnd(350))};
+ c.forEach((b,k)=>{const f=()=>{if(on<0)return;if(k===on)hit++;next()};b.onpointerdown=f;b.onkeydown=e=>{if(e.key==='Enter'||e.key===' ')f()}});next()},
+parietal(L){const turns=L<4?4:8,limit=Math.round((16-L)*A().slow);
+ rounds(10,answer=>{const s=SH[rnd(SH.length)],a0=rnd(4)*Math.PI/2,right=rnd(4);
+  const angs=shuffle(Array.from({length:turns},(_,i)=>i).filter(i=>i>0)).concat(0);
+  body.innerHTML=`<div class="shapes"><canvas id="a" width="200" height="200"></canvas></div><p style="margin:8px">돌리기만 한 것은? (${limit}초)</p><div class="pick">${[0,1,2,3].map(i=>`<button aria-label="${i+1}번"><canvas width="200" height="200"></canvas></button>`).join('')}</div>`;
+  drawShape($('#a'),s,a0,false);
+  body.querySelectorAll('.pick button').forEach((b,i)=>{const k=i===right?0:i<right?i+1:i;drawShape(b.firstChild,s,a0+angs[k]*2*Math.PI/turns,i!==right);
+   b.onclick=()=>{body.querySelectorAll('.pick button')[right].style.outline='3px solid #5fd39a';answer(i===right)}});
+  later(()=>answer(false,'시간 초과 ⏰'),limit*1000)})},
+speed(L){const ms=[800,620,480,370,280,210,160,120,90,60][L-1]*A().slow,noise=Math.min(7,(L-1)>>0);
+ const pos=i=>{const a=i*Math.PI/4;return `left:${50+40*Math.sin(a)}%;top:${50-40*Math.cos(a)}%`};
+ rounds(10,answer=>{const mid=rnd(2),star=rnd(8),others=shuffle([0,1,2,3,4,5,6,7].filter(i=>i!==star)).slice(0,noise);
+  body.innerHTML='<div id="field"><span style="left:50%;top:50%">+</span></div>';const f=$('#field');
+  later(()=>{f.innerHTML=`<span class="mid" style="left:50%;top:50%">${mid?'■':'●'}</span><span class="star" style="${pos(star)}">★</span>${others.map(i=>`<span class="dot" style="${pos(i)}">△</span>`).join('')}`;
+   later(()=>{f.innerHTML=`<span class="mid" style="left:50%;top:50%">▒</span>${[0,1,2,3,4,5,6,7].map(i=>`<span class="dot" style="${pos(i)}">▒</span>`).join('')}`;
+    later(()=>{f.innerHTML='';stat('가운데 모양은?');
+     f.insertAdjacentHTML('beforeend','<div class="midq"><button>●</button><button>■</button></div>');
+     f.querySelectorAll('.midq button').forEach((b,m)=>b.onclick=()=>{stat('별은 어디 있었나요?');
+      f.innerHTML=[0,1,2,3,4,5,6,7].map(i=>`<button class="loc" aria-label="${['위','오른쪽 위','오른쪽','오른쪽 아래','아래','왼쪽 아래','왼쪽','왼쪽 위'][i]}" style="${pos(i)}"></button>`).join('');
+      f.querySelectorAll('.loc').forEach((q,i)=>q.onclick=()=>{f.children[star].textContent='★';const a=m===mid,z=i===star;
+       answer(a&&z,a&&z?'':a?'별 위치가 달라요':z?'가운데 모양이 달라요':'둘 다 달라요',900)})})},200)},ms)},900)})},
+occipital(L){const n=Math.min(6,2+Math.ceil(L/2)),diff=Math.max(3,21-2*L);
+ rounds(10,answer=>{const odd=rnd(n*n),h=rnd(360);
+  body.innerHTML=`<div class="grid" style="grid-template-columns:repeat(${n},1fr)">${Array.from({length:n*n},(_,i)=>`<button aria-label="${i+1}번 칸" style="background:hsl(${h} 60% ${50+(i===odd?diff:0)}%);border:0"></button>`).join('')}</div>`;
+  const c=body.querySelectorAll('.grid button');const show=()=>c[odd].style.outline='4px solid var(--ink)';
+  c.forEach((b,i)=>b.onclick=()=>{show();answer(i===odd)});later(()=>{show();answer(false,'시간 초과 ⏰')},8000*A().slow)})},
+temporal(L){const n=5+L-A().less*2,all=shuffle([...WORDS]),target=all.slice(0,n),mixed=shuffle(all.slice(0,n*2));let t=Math.round(n*1.3*A().slow);
+ stat(`외우세요 · ${t}초`);body.innerHTML=`<div class="words">${target.map(w=>`<span>${w}</span>`).join('')}</div>`;
+ every(()=>{t--;stat(`외우세요 · ${t}초`);if(t>0)return;stop();stat(`보았던 단어 ${n}개를 고르세요`);
+  body.innerHTML=`<div class="words">${mixed.map(w=>`<button aria-pressed="false">${w}</button>`).join('')}</div><button class="primary" id="ok" style="width:100%;padding:12px">확인</button>`;
+  body.querySelectorAll('.words button').forEach(b=>b.onclick=()=>b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true'));
+  $('#ok').onclick=()=>{const p=[...body.querySelectorAll('[aria-pressed=true]')].map(b=>b.textContent),good=p.filter(w=>target.includes(w)).length;end(Math.max(0,good-(p.length-good)),n)}},1000)},
+cerebellum(L){const w=15-.8*L,v=(.4+.09*L)/A().slow;
+ rounds(10,answer=>{body.innerHTML=`<div id="bar"><div id="zone" style="left:${50-w/2}%;width:${w}%"></div><div id="mark"></div></div><button class="primary" id="hit" style="width:100%;padding:18px">멈춰!</button>`;
+  const mark=$('#mark'),t0=performance.now()-Math.random()*400;let pos=0,run=true;
+  (function anim(){if(!run||!mark.isConnected)return;const p=((performance.now()-t0)/1000*v)%2;pos=p<1?p:2-p;mark.style.left=pos*100+'%';requestAnimationFrame(anim)})();
+  $('#hit').onclick=()=>{if(!run)return;run=false;answer(Math.abs(pos-.5)*100<=w/2+.6)};$('#hit').focus()})},
+hippocampus(L){const k=2+L-A().less,n=L<4?4:L<8?5:6;
+ rounds(5,answer=>{const target=new Set(shuffle([...Array(n*n).keys()]).slice(0,k));let found=0,open=false;
+  body.innerHTML=`<div class="grid" style="grid-template-columns:repeat(${n},1fr)">${Array.from({length:n*n},(_,i)=>`<button aria-label="${i+1}번 칸"></button>`).join('')}</div>`;
+  const c=[...body.querySelectorAll('button')],on=i=>c[i].style.background=R.hippocampus.c;
+  later(()=>target.forEach(on),400);
+  later(()=>{c.forEach(b=>b.style.background='');open=true;stat(`${k}칸을 누르세요`)},400+(1000+k*200)*A().slow);
+  c.forEach((b,i)=>b.onclick=()=>{if(!open||b.style.background)return;
+   if(target.has(i)){on(i);if(++found===k){open=false;answer(true)}}
+   else{open=false;b.style.background='#666';target.forEach(on);answer(false,'아쉬워요 ❌',1300)}})})}
+};
+
+applyAge();intro();today();if(!age)askAge(true);
+chips();
+if(window.THREE){try{init3D()}catch(e){$('#hint').textContent='이 기기에서는 3D를 표시할 수 없어요. 아래 버튼으로 부위를 골라주세요.'}}
+else $('#hint').textContent='3D를 불러오지 못했어요. 아래 버튼으로 부위를 골라주세요.';
+</script>
+</body>
+</html>
