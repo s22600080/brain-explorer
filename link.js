@@ -1,5 +1,5 @@
 'use strict';
-/* 앱과 웹 잇기. 가입 없이 열쇠 하나로 여러 기기의 기록을 합친다. 두뇌 탐험과 종이 수학이 같은 파일을 쓴다.
+/* 앱과 웹 잇기. 가입 없이 열쇠 하나로 여러 기기의 기록을 합친다. 두뇌 탐험, 종이 수학, BORED?가 같은 파일을 쓴다.
    기록은 이 기기에서 잠근 뒤(AES-GCM) 보관함으로 간다. 열쇠는 보내지 않아서 서버에서는 내용을 읽을 수 없다.
    get()은 { 칸: 값 }을 주고, put(바뀐 칸들)은 저장한다(지울 칸은 undefined). 마지막으로 맞춘 뒤 한쪽만 바뀐 칸은 바뀐 쪽을 따르므로
    지운 것도 이어진다. 양쪽이 다 바뀐 칸만 merge(칸, 내 것, 저쪽 것)으로 합친다.
@@ -53,7 +53,7 @@ globalThis.Link = ({ app, get, put, merge }) => {
         const { all, changed, up } = join3(get(), far); if (Object.keys(changed).length) put(changed);
         if (!up || await b.write(all) === 200) { settle(all); state = 'ok'; break; }
       }
-    } catch { state = 'off'; }
+    } catch (e) { state = /^4(13|22)$/.test(e.message) ? 'big' : 'off'; }
     busy = false; tell(); if (again && state === 'ok') sync();
   }
   const wake = () => { if (!document.hidden) sync(); };
@@ -75,14 +75,14 @@ globalThis.linkPanel = (box, link, { site, what, button = '' }) => {
   const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
   const btn = (text, onclick) => el('button', { type: 'button', className: button, textContent: text, onclick }), note = (text = '') => el('p', { textContent: text }), msg = el('p', { className: 'linkmsg' }); msg.setAttribute('role', 'status');
   const head = el('h3', { textContent: '앱과 웹 잇기' }), draw = () => { if (box.isConnected) linkPanel(box, link, { site, what, button }); };
-  const run = (b, f) => async () => { if (b.disabled) return; b.disabled = true; msg.textContent = '잠시만요…'; try { await f(); } catch (e) { msg.textContent = e.message === '429' ? '너무 여러 번 만들었어요. 한 시간 뒤에 다시 해 주세요.' : '연결하지 못했어요. 인터넷을 확인하고 다시 해 주세요. 기록은 이 기기에 그대로 있어요.'; } b.disabled = false; };
+  const run = (b, f) => async () => { if (b.disabled) return; b.disabled = true; msg.textContent = '잠시만요…'; try { await f(); } catch (e) { msg.textContent = e.message === '429' ? '너무 여러 번 만들었어요. 한 시간 뒤에 다시 해 주세요.' : /^4(13|22)$/.test(e.message) ? '기록이 너무 커서 올리지 못했어요.' : '연결하지 못했어요. 인터넷을 확인하고 다시 해 주세요. 기록은 이 기기에 그대로 있어요.'; } b.disabled = false; };
   const k = link.key();
   if (!link.can) return box.replaceChildren(head, note('이 브라우저에서는 쓸 수 없어요.'));
   if (k) {
     const show = el('textarea', { readOnly: true, rows: 2, value: link.pretty(k) }); show.setAttribute('aria-label', '내 열쇠');
     const copy = btn('열쇠 복사하기', async () => { try { await navigator.clipboard.writeText(link.pretty(k)); msg.textContent = '복사했어요.'; } catch { show.select(); msg.textContent = '열쇠를 길게 눌러 복사해 주세요.'; } }), off = btn('끄기', null); let sure = false;
     off.onclick = () => { if (!sure) { sure = true; off.textContent = '정말 끌까요?'; msg.textContent = '서버의 사본만 지워요. 기기마다 기록은 남아요.'; return; } run(off, async () => { await link.stop(); draw(); })(); };
-    return box.replaceChildren(head, note(link.state === 'off' ? '켜져 있어요. 지금은 인터넷에 연결되지 않아서 연결되면 이어요.' : '켜져 있어요.'), note(`다른 폰의 앱이나 웹(${site})에서 이 열쇠를 넣으면 ${what} 이어져요. 열쇠를 가진 사람은 기록을 볼 수 있으니 나만 보관하세요.`), show, el('div', { className: 'row' }, copy, off), msg);
+    return box.replaceChildren(head, note(link.state === 'off' ? '켜져 있어요. 지금은 인터넷에 연결되지 않아서 연결되면 이어요.' : link.state === 'big' ? '켜져 있지만 기록이 너무 커서 올리지 못했어요. 이 기기에는 그대로 있어요.' : '켜져 있어요.'), note(`다른 폰의 앱이나 웹(${site})에서 이 열쇠를 넣으면 ${what} 이어져요. 열쇠를 가진 사람은 기록을 볼 수 있으니 나만 보관하세요.`), show, el('div', { className: 'row' }, copy, off), msg);
   }
   const inp = el('input', { placeholder: '다른 기기에서 만든 열쇠', autocomplete: 'off', spellcheck: false }); inp.setAttribute('aria-label', '열쇠 넣기');
   const make = btn('열쇠 만들고 켜기', null), join = btn('이 열쇠로 잇기', null); make.onclick = run(make, async () => { await link.start(); draw(); });
