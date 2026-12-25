@@ -61,8 +61,8 @@ await check('손가락으로 뇌를 돌리고 부위를 고른다', async () => 
   if (Buffer.compare(a, Buffer.from(execFileSync('adb', ['exec-out', 'screencap'], { maxBuffer: 1 << 27 }))) === 0) throw new Error('안 돌아갔다'); shot('03-turned');
   for (const [r, n] of [['hippocampus', '해마'], ['occipital', '후두엽']]) { await page.locator(`#chips [data-r=${r}]`).click(); await until(n, () => page.evaluate((t) => document.querySelector('#panel h2').textContent === t, n)); await wait(1200); shot(`04-${r}`); }
 });
-await check('게임 여덟 가지가 모두 시작된다', async () => {
-  for (const g of ['prefrontal', 'motor', 'parietal', 'speed', 'occipital', 'temporal', 'cerebellum', 'hippocampus']) { await page.evaluate((x) => openGame(x), g); await page.locator('#go').click(); await wait(1300); shot(`05-${g}`); if (!await page.evaluate(() => document.querySelector('#gbody').children.length)) throw new Error(g); await page.locator('#close').click(); await wait(200); }
+await check('게임 열네 가지가 모두 시작된다', async () => {
+  for (const g of ['prefrontal', 'motor', 'parietal', 'speed', 'occipital', 'temporal', 'cerebellum', 'hippocampus', 'stroop', 'arrows', 'change', 'echo', 'rhythm', 'path']) { await page.evaluate((x) => openGame(x), g); await page.locator('#go').click(); await wait(1300); shot(`05-${g}`); if (!await page.evaluate(() => document.querySelector('#gbody').children.length)) throw new Error(g); await page.locator('#close').click(); await wait(200); }
 });
 await check('한 판을 끝까지 하면 기록이 남고, 껐다 켜도 그대로다', async () => {
   await page.evaluate(() => openGame('occipital')); await page.locator('#go').click();

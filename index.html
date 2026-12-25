@@ -72,7 +72,7 @@ details{margin-top:20px}summary{cursor:pointer;font-weight:700;min-height:44px;d
 #agef{display:flex;flex-wrap:wrap;align-items:center;gap:4px 20px;min-height:60px}
 #game{position:fixed;inset:0;background:var(--g);display:none;padding:14px clamp(16px,4vw,48px) 28px;z-index:5;overflow:auto;grid-template-rows:auto 1fr}#game.on{display:grid}
 #ghead{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-bottom:10px}
-#gtitle{font:400 1.5rem/1.2 var(--show)}:root[data-age=senior] #gtitle{font-weight:700}
+#close{flex:none;white-space:nowrap}#gtitle{font:400 1.5rem/1.2 var(--show)}:root[data-age=senior] #gtitle{font-weight:700}
 #box{width:min(32rem,100%);margin:clamp(8px,7vh,80px) auto auto;text-align:center}
 #gstat{font-weight:600;min-height:1.6em;margin-bottom:12px}
 .big{font:400 5.5rem/1 var(--show);min-height:150px;display:grid;place-items:center}:root[data-age=senior] .big{font-weight:700}
@@ -92,6 +92,12 @@ details{margin-top:20px}summary{cursor:pointer;font-weight:700;min-height:44px;d
 .loc{width:50px;height:50px;padding:0;font-size:1.5rem}.midq{left:50%;top:50%;display:flex;gap:12px}.midq button{font-size:2rem;padding:12px 22px}
 #bar{position:relative;height:72px;background:#fff;border-radius:var(--r);margin:24px 0;overflow:hidden}
 #zone{position:absolute;top:0;bottom:0;background:var(--rc)}
+.ask{font-size:1.2rem;min-height:1.7em}.ink{background:var(--ink);border-radius:var(--r);margin:10px 0 18px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:10px}.cols .alt{padding:14px 6px;font-size:1.15rem}
+.pad{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:300px;margin:10px auto;touch-action:manipulation}.pad .alt{padding:0;aspect-ratio:1;font-size:2.2rem}.pad .d0{grid-area:1/2}.pad .d1{grid-area:2/3}.pad .d2{grid-area:3/2}.pad .d3{grid-area:2/1}
+.pics button{font-size:clamp(1.8rem,9vw,3rem);line-height:1;opacity:1}
+.snd{grid-template-columns:1fr 1fr;max-width:320px}.snd button{background:color-mix(in srgb,var(--c) 55%,#000)}.snd button.on{background:var(--c);outline:5px solid var(--fg)}
+.beats{display:flex;justify-content:center;gap:clamp(6px,2vw,14px);margin:26px 0}.beats i{width:28px;height:28px;border-radius:50%;border:3px solid currentColor}.beats i:nth-child(4){margin-right:12px}.beats .on{background:var(--rc)}.beats .no{opacity:.35}
 #mark{position:absolute;width:6px;top:0;bottom:0;background:var(--ink);margin-left:-3px}
 </style>
 <div id="age" role="dialog" aria-modal="true" aria-labelledby="aget"><div><h2 id="aget">누가 할 건가요?</h2><p>나이대에 맞춰 화면과 설명, 게임 속도가 바뀌어요.</p></div><div class="ages"></div><div id="agef"><small>나이대만 저장하고, 기록은 나이대별로 따로 모아요.</small><button id="agex" class="txt" hidden>그대로 두기</button></div></div>
@@ -237,7 +243,13 @@ speed:{r:'parietal',n:'동시에 보기',h:'가운데 모양과 바깥쪽 별이
 occipital:{r:'occipital',n:'다른 색 찾기',h:'밝기가 살짝 다른 칸을 시간 안에 찾으세요. 10문제.',p:.6},
 temporal:{r:'temporal',n:'단어 기억하기',h:'단어를 외운 뒤, 섞인 단어 중에서 본 것만 골라내세요. 틀린 단어를 고르면 점수가 깎여요.',p:.6},
 cerebellum:{r:'cerebellum',n:'타이밍 맞추기',h:'흰 선이 색칠된 칸 안에 들어올 때 멈추세요. 10번.',p:.6},
-hippocampus:{r:'hippocampus',n:'위치 기억하기',h:'빛난 칸을 기억해 모두 누르세요. 5문제.',p:.6}
+hippocampus:{r:'hippocampus',n:'위치 기억하기',h:'빛난 칸을 기억해 모두 누르세요. 5문제.',p:.6},
+stroop:{r:'prefrontal',n:'글자 색 맞추기',h:'글자의 뜻은 무시하고, 글자가 칠해진 색을 고르세요. 단계가 오르면 가끔 뜻을 물어요. 12문제.',p:.6},
+arrows:{r:'motor',n:'화살표 따라 누르기',h:'화살표가 가리키는 쪽을 빨리 누르세요. "반대로"라고 나오면 반대쪽이에요. 20번.',p:.6},
+change:{r:'occipital',n:'바뀐 그림 찾기',h:'그림들을 잘 보세요. 잠깐 사라졌다가 하나만 바뀌어 나와요. 바뀐 것을 누르세요. 8문제.',p:.6},
+echo:{r:'temporal',n:'소리 따라 하기',h:'소리와 함께 켜지는 순서를 기억했다가 그대로 누르세요. 소리를 꺼도 불빛을 보고 할 수 있어요. 5문제.',p:.6},
+rhythm:{r:'cerebellum',n:'박자 이어 치기',h:'박자가 네 번 나와요. 멈춘 뒤에도 같은 빠르기로 네 번 이어서 치세요. 세 번 해요.',p:.6},
+path:{r:'hippocampus',n:'길 기억하기',h:'길이 한 칸씩 나타나요. 다 사라지면 첫 칸부터 순서대로 따라가세요. 5문제.',p:.6}
 };
 const gids=Object.keys(G),MAX=10;
 
@@ -258,7 +270,7 @@ temporal:{a:'듣기·말 대장',w:'양쪽 귀 옆이에요',d:'소리를 듣고
 cerebellum:{a:'균형 대장',w:'뒤통수 아래에 있는 작은 뇌예요',d:'넘어지지 않게 균형을 잡고, 딱 맞는 순간에 움직이게 해줘요.',t:['한 발로 서기','줄넘기','공 던지고 받기']},
 hippocampus:{a:'기억 창고',w:'뇌 속 깊은 곳에 숨어 있어요',d:'오늘 있었던 일을 오래 기억하게 도와줘요. 바다 동물 해마를 닮아서 이름이 해마예요!',t:['자기 전에 오늘 있었던 일 말하기','카드 짝 맞추기','일찍 푹 자기']}
 };
-const KIDH={prefrontal:'숫자를 잘 보고, 거꾸로 눌러요! 1, 2가 나오면 2, 1이에요.',motor:'점이 나타나면 얼른 톡! 눌러요.',parietal:'위 모양을 빙글 돌린 것은 어느 것일까요? 하나만 진짜예요!',speed:'가운데 모양과 별을 한꺼번에 봐요. 어떤 모양이었고, 별은 어디 있었나요?',occipital:'혼자만 색이 다른 칸을 찾아요!',temporal:'낱말을 외운 다음, 아까 본 낱말만 골라요.',cerebellum:'흰 선이 색칠된 칸에 들어오면 멈춰!',hippocampus:'반짝인 칸을 기억했다가 모두 눌러요.'};
+const KIDH={prefrontal:'숫자를 잘 보고, 거꾸로 눌러요! 1, 2가 나오면 2, 1이에요.',motor:'점이 나타나면 얼른 톡! 눌러요.',parietal:'위 모양을 빙글 돌린 것은 어느 것일까요? 하나만 진짜예요!',speed:'가운데 모양과 별을 한꺼번에 봐요. 어떤 모양이었고, 별은 어디 있었나요?',occipital:'혼자만 색이 다른 칸을 찾아요!',temporal:'낱말을 외운 다음, 아까 본 낱말만 골라요.',cerebellum:'흰 선이 색칠된 칸에 들어오면 멈춰!',hippocampus:'반짝인 칸을 기억했다가 모두 눌러요.',stroop:'글자는 읽지 말고, 무슨 색으로 칠했는지 골라요!',arrows:'화살표가 가리키는 쪽을 얼른 눌러요. "반대로"가 나오면 반대쪽!',change:'그림을 잘 봐요. 하나만 몰래 바뀌어요. 어느 것일까요?',echo:'딩동! 소리가 난 순서대로 똑같이 눌러요.',rhythm:'쿵 쿵 쿵 쿵! 소리가 멈춰도 똑같은 빠르기로 네 번 더 쳐요.',path:'길이 한 칸씩 나와요. 기억했다가 똑같이 걸어가요.'};
 const TIPS={
 teen:{prefrontal:['공부 전에 오늘 할 일 3개만 순서 정하기','공부할 때 휴대폰은 다른 방에 두기','전략 보드게임이나 체스 하기'],motor:['새 악기나 춤 동작 배우기','타자 연습을 정확하게 하기','공부 사이에 몸 움직이기'],parietal:['도형 문제를 머릿속으로 먼저 돌려보기','지도 앱 없이 길 찾아보기','입체 퍼즐 맞추기'],occipital:['노트에 그림과 도표로 정리하기','관찰 스케치 하기','사진 보고 떠올려 그리기'],temporal:['배운 내용을 친구에게 설명하기','영어 단어를 소리 내어 외우기','읽은 글을 세 문장으로 줄이기'],cerebellum:['한 발로 서서 균형 잡기','리듬에 맞춰 손뼉 치기','구기 운동 하기'],hippocampus:['책을 덮고 배운 것 떠올려 쓰기','하루, 사흘, 일주일 뒤에 다시 보기','시험 전날에도 충분히 자기']},
 senior:{prefrontal:['장 볼 목록을 외워서 가보기','오늘 할 일 순서를 적어보기','바둑, 장기, 화투로 수 생각하기'],motor:['손가락 하나씩 접고 펴기','손으로 편지나 일기 쓰기','의자를 잡고 발뒤꿈치 들기'],parietal:['산책길을 머릿속으로 그려보기','조각 퍼즐 맞추기','종이접기나 뜨개질 하기'],occipital:['사진 속 물건을 보고 말해보기','다른 그림 찾기','꽃이나 풍경 그리기'],temporal:['신문 기사를 읽고 가족에게 이야기하기','노래 가사를 외워 부르기','끝말잇기 하기'],cerebellum:['튼튼한 의자를 잡고 한 발로 서기','음악에 맞춰 손뼉 치기','가볍게 공 주고받기'],hippocampus:['오늘 만난 사람과 한 일 떠올리기','옛 사진을 보며 이야기하기','매일 걷고 충분히 자기']}
@@ -413,7 +425,14 @@ function drawShape(c,s,ang,flip){const x=c.getContext('2d');x.translate(100,100)
  x.fillStyle='#1d1a16';for(const [a,b] of s)x.fillRect((a-cx)*32,(b-cy)*32,30,30)}
 const WORDS='사과 기차 구름 연필 바다 호랑이 우산 시계 의자 나비 모자 감자 피아노 등대 열쇠 거울 수박 다리 편지 양말 촛불 지도 고래 단추 버섯 안경 풍선 냄비 토끼 사다리 장갑 창문 딸기 망치 베개 자전거'.split(' ');
 
-/* ---------- 게임 8종 (L = 1~10단계) ---------- */
+/* 짧은 소리. 소리를 못 내는 기기에서는 조용히 넘어간다 */
+let ac=null;
+function beep(hz,ms=220){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();
+ const o=ac.createOscillator(),v=ac.createGain(),t=ac.currentTime;o.type='triangle';o.frequency.value=hz;v.gain.setValueAtTime(0,t);v.gain.linearRampToValueAtTime(.25,t+.015);v.gain.exponentialRampToValueAtTime(.001,t+ms/1000);o.connect(v).connect(ac.destination);o.start(t);o.stop(t+ms/1000+.02)}catch(e){}}
+const INK=[['빨강','#ff6060'],['파랑','#62a5ff'],['초록','#46cf78'],['노랑','#ffdc45'],['하양','#ffffff']];
+const DIR=[['위','↑'],['오른쪽','→'],['아래','↓'],['왼쪽','←']];
+
+/* ---------- 게임 14종 (L = 1~10단계) ---------- */
 const games={
 prefrontal(L){const len=2+L-A().less,q=850*A().slow;
  rounds(5,answer=>{const seq=Array.from({length:len},()=>rnd(10)),want=[...seq].reverse().join('');let typed='';
@@ -473,7 +492,53 @@ hippocampus(L){const k=2+L-A().less,n=L<4?4:L<8?5:6;
   later(()=>{c.forEach(b=>b.style.background='');open=true;stat(`${k}칸을 누르세요`)},400+(1000+k*200)*A().slow);
   c.forEach((b,i)=>b.onclick=()=>{if(!open||b.style.background)return;
    if(target.has(i)){on(i);if(++found===k){open=false;answer(true)}}
-   else{open=false;b.style.background='#666';target.forEach(on);answer(false,'아쉬워요',1300)}})})}
+   else{open=false;b.style.background='#666';target.forEach(on);answer(false,'아쉬워요',1300)}})})},
+stroop(L){const n=L<4?3:L<7?4:5,ms=Math.max(1400,5200-420*L)*A().slow;
+ rounds(12,answer=>{const w=rnd(n),same=Math.random()<.2,c=same?w:(w+1+rnd(n-1))%n,mean=L>=6&&Math.random()<.35,want=mean?w:c;
+  body.innerHTML=`<p class="ask">${mean?'글자의 <b>뜻</b>은?':'칠해진 <b>색</b>은?'}</p><div class="big ink" data-w="${want}" style="color:${INK[c][1]}">${INK[w][0]}</div><div class="cols">${INK.slice(0,n).map(k=>`<button class="alt">${k[0]}</button>`).join('')}</div>`;
+  body.querySelectorAll('.cols button').forEach((b,i)=>b.onclick=()=>answer(i===want,i===want?'':`아쉬워요. ${INK[want][0]}이에요`,i===want?450:1200));
+  later(()=>answer(false,'시간이 지났어요'),ms)})},
+arrows(L){const ms=Math.max(560,1750-130*(L-1))*A().slow;
+ body.innerHTML=`<div class="big" id="ar" aria-live="off"></div><p class="ask" id="op"></p><div class="pad">${DIR.map((d,i)=>`<button class="alt d${i}" aria-label="${d[0]}">${d[1]}</button>`).join('')}</div>`;
+ const b=[...body.querySelectorAll('.pad button')];
+ rounds(20,answer=>{$('#ar').textContent='';$('#op').textContent='';b.forEach(x=>x.onpointerdown=x.onkeydown=null);
+  later(()=>{const d=rnd(4),op=L>=4&&Math.random()<.35,want=op?(d+2)%4:d;$('#ar').textContent=DIR[d][1];$('#ar').dataset.w=want;$('#op').textContent=op?'반대로!':'';
+   b.forEach((x,i)=>{const f=()=>answer(i===want,'',220);x.onpointerdown=f;x.onkeydown=e=>{if(e.key==='Enter'||e.key===' ')f()}});
+   later(()=>answer(false,'조금 늦었어요',300),ms)},250+rnd(450))})},
+change(L){const n=L<5?3:4,k=Math.min(n*n,3+L-A().less),S='●■▲◆★',C=['#c62f3b','#1d5fd1','#1b8a3a','#8a4fc9'];
+ rounds(8,answer=>{const at=shuffle([...Array(n*n).keys()]).slice(0,k),it=at.map(()=>[rnd(5),rnd(4)]),odd=rnd(k);
+  const draw=on=>{body.innerHTML=`<div class="grid pics" style="grid-template-columns:repeat(${n},1fr)">${Array.from({length:n*n},(_,i)=>{const j=at.indexOf(i);return j<0?'<i></i>':`<button ${on?'':'disabled'} aria-label="${i+1}번 칸 ${['동그라미','네모','세모','마름모','별'][it[j][0]]}" style="color:${C[it[j][1]]}">${S[it[j][0]]}</button>`}).join('')}</div>`};
+  draw(false);
+  later(()=>{body.innerHTML='<div class="big">…</div>';const m=it[odd],shape=L<6||Math.random()<.5;it[odd]=shape?[(m[0]+1+rnd(4))%5,m[1]]:[m[0],(m[1]+1+rnd(3))%4];
+   later(()=>{draw(true);const c=[...body.querySelectorAll('.pics>*')];stat('바뀐 것은 어느 것일까요?');
+    c.forEach((b,i)=>{if(b.tagName==='BUTTON')b.onclick=()=>{c[at[odd]].style.outline='5px solid var(--fg)';answer(i===at[odd],'',i===at[odd]?700:1300)}})},450)},(1100+k*230)*A().slow)})},
+echo(L){const len=2+Math.ceil(L*.8)-A().less,gap=(720-36*L)*A().slow,HZ=[262,330,392,523],C=['#ff97a3','#ffd35c','#74d9a8','#76d0f0'];
+ rounds(5,answer=>{const seq=Array.from({length:len},()=>rnd(4));let i=0,open=false;
+  body.innerHTML=`<div class="grid snd">${C.map((c,j)=>`<button style="--c:${c}" aria-label="${j+1}번 소리"></button>`).join('')}</div>`;
+  const b=[...body.querySelectorAll('button')],hit=(j,ms)=>{beep(HZ[j],ms);b[j].classList.add('on');later(()=>b[j].classList.remove('on'),ms*.8)};
+  seq.forEach((j,q)=>later(()=>hit(j,gap*.75),600+q*gap));
+  later(()=>{open=true;stat(`이제 ${len}번, 순서대로 누르세요`)},600+len*gap);
+  b.forEach((x,j)=>x.onclick=()=>{if(!open)return;hit(j,260);if(j!==seq[i]){open=false;return answer(false,`아쉬워요. ${i+1}번째가 달라요`,1200)}if(++i===len){open=false;answer(true)}})})},
+rhythm(L){const tol=Math.min(.34,(.3-.02*L)*(A().slow>1?1.25:1));let turn=0,good=0;
+ (function go(){stop();if(turn>=3)return end(good,12);turn++;
+  const gap=520+rnd(380),used=new Set();let t0=0;
+  body.innerHTML=`<div class="beats">${'<i></i>'.repeat(8)}</div><button class="go" id="tap" style="width:100%;padding:34px">잘 들으세요</button>`;
+  const dots=[...body.querySelectorAll('.beats i')],tap=$('#tap');stat(`${turn} / 3, ${good}번 맞음`);
+  later(()=>{t0=performance.now();tap.dataset.t0=t0;tap.dataset.gap=gap;
+   for(let q=0;q<4;q++)later(()=>{beep(440,120);dots[q].className='on'},q*gap);
+   later(()=>{tap.textContent='이어서 치세요!'},3.4*gap);
+   later(()=>{dots.slice(4).forEach((d,q)=>{if(!used.has(q))d.className='no'});stat(`${turn} / 3, ${good}번 맞음`);later(go,900)},7.7*gap)},700);
+  const f=()=>{if(!t0)return;const x=(performance.now()-t0)/gap-4,q=Math.round(x);if(q<0||q>3||used.has(q)||x<-.5)return;used.add(q);beep(300,90);const ok=Math.abs(x-q)<=tol;if(ok)good++;dots[4+q].className=ok?'on':'no'};
+  tap.onpointerdown=f;tap.onkeydown=e=>{if((e.key==='Enter'||e.key===' ')&&!e.repeat)f()};tap.focus()})()},
+path(L){const n=L<3?3:L<7?4:5,len=Math.min(n*n-2,3+L-A().less),step=(620-30*L)*A().slow;
+ const walk=()=>{for(;;){const p=[rnd(n*n)];while(p.length<len){const c=p[p.length-1],o=[c-n,c+n,c%n?c-1:-1,c%n<n-1?c+1:-1].filter(x=>x>=0&&x<n*n&&!p.includes(x));if(!o.length)break;p.push(o[rnd(o.length)])}if(p.length===len)return p}};
+ rounds(5,answer=>{const p=walk();let i=0,open=false;
+  body.innerHTML=`<div class="grid" data-p="${p}" style="grid-template-columns:repeat(${n},1fr)">${Array.from({length:n*n},(_,j)=>`<button aria-label="${j+1}번 칸"></button>`).join('')}</div>`;
+  const c=[...body.querySelectorAll('button')],on=(j,q)=>{c[j].style.background=R.hippocampus.c;c[j].textContent=q+1};
+  p.forEach((j,q)=>later(()=>on(j,q),400+q*step));
+  later(()=>{c.forEach(b=>{b.style.background='';b.textContent=''});c[p[0]].textContent='출발';open=true;stat(`출발부터 ${len}칸을 따라가세요`)},400+len*step+700*A().slow);
+  c.forEach((b,j)=>b.onclick=()=>{if(!open||p.indexOf(j)>-1&&p.indexOf(j)<i)return;if(j===p[i]){on(j,i);if(++i===len){open=false;answer(true)}}
+   else{open=false;b.style.background='#666';p.forEach(on);answer(false,'아쉬워요. 이 길이었어요',1700)}})})}
 };
 
 applyAge();intro();today();if(!age)askAge(true);
