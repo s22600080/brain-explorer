@@ -4,7 +4,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>두뇌 탐험</title>
-<meta name="claude:search" content="3D 뇌를 돌려 보며 부위를 고르면 하는 일과 훈련법이 나오고, 바로 미니게임을 할 수 있는 두뇌 게임. 작업기억, 반응속도, 도형 회전, 동시에 보기, 색 찾기, 단어 기억, 타이밍, 위치 기억의 8가지 게임이 실력에 맞춰 단계가 바뀐다. 처음에 나이대(어린이, 청소년, 성인, 시니어)를 고르면 화면, 설명, 게임 속도가 달라진다. 매일 3게임을 추천하고 연속 기록과 성장 그래프를 보여준다. 부위마다 다른 색으로 칠해진 뇌가 가운데 있고, 고른 부위에 따라 화면 색이 바뀐다.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=IBM+Plex+Sans+KR:wght@400;600;700&family=Jua&display=swap">
 <style>
 /* 색칠된 뇌가 주인공. 화면은 고른 부위의 색으로 바뀌고, 누를 것은 모두 두툼한 게임 버튼이다 */
@@ -98,6 +97,7 @@ details{margin-top:20px}summary{cursor:pointer;font-weight:700;min-height:44px;d
 .pics button{font-size:clamp(1.8rem,9vw,3rem);line-height:1;opacity:1}
 .snd{grid-template-columns:1fr 1fr;max-width:320px}.snd button{background:color-mix(in srgb,var(--c) 55%,#000)}.snd button.on{background:var(--c);outline:5px solid var(--fg)}
 .beats{display:flex;justify-content:center;gap:clamp(6px,2vw,14px);margin:26px 0}.beats i{width:28px;height:28px;border-radius:50%;border:3px solid currentColor}.beats i:nth-child(4){margin-right:12px}.beats .on{background:var(--rc)}.beats .no{opacity:.35}
+.link{margin-top:26px}.link .row{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}.link .alt{padding:12px 16px;font-size:1.05rem}.link input,.link textarea{width:100%;box-sizing:border-box;font:600 1.05rem/1.5 ui-monospace,monospace;padding:12px;border-radius:12px;border:2px solid currentColor;background:#fff;color:var(--ink);text-transform:uppercase}
 #mark{position:absolute;width:6px;top:0;bottom:0;background:var(--ink);margin-left:-3px}
 </style>
 <div id="age" role="dialog" aria-modal="true" aria-labelledby="aget"><div><h2 id="aget">누가 할 건가요?</h2><p>나이대에 맞춰 화면과 설명, 게임 속도가 바뀌어요.</p></div><div class="ages"></div><div id="agef"><small>나이대만 저장하고, 기록은 나이대별로 따로 모아요.</small><button id="agex" class="txt" hidden>그대로 두기</button></div></div>
@@ -107,6 +107,7 @@ details{margin-top:20px}summary{cursor:pointer;font-weight:700;min-height:44px;d
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="link.js"></script>
 <script>
 const R={
 prefrontal:{n:'전전두엽',c:'#ff7a8a',g:'#ffd3d6',k:'#7d1f3b',w:'이마 바로 뒤, 뇌의 맨 앞쪽',d:'계획 세우기, 판단, 충동 참기, 정보를 잠깐 붙잡고 다루기(작업기억)를 맡아요. 뇌의 "지휘자" 같은 곳이에요.',t:['전화번호를 거꾸로 말해보기','하루 할 일의 순서를 직접 짜보기','전략이 필요한 보드게임 하기']},
@@ -318,23 +319,13 @@ function todays(){const now=Date.now(),k=dayKey(now),seed=Math.floor((now-new Da
 function streak(){const d=new Date();let n=0;const full=()=>playedOn(dayKey(d)).size>=3;
  if(!full())d.setDate(d.getDate()-1);while(full()){n++;d.setDate(d.getDate()-1)}return n}
 
-/* 계정 저장: 되면 다른 기기와 이어지고, 안 되면 이 브라우저에만 남는다 */
-let docRef=null,saving=false,again=false,saveState='local';
-const enc=()=>JSON.stringify(log);
-async function sync(){
- if(!docRef)return;if(saving){again=true;return}saving=true;
- try{const s=await docRef.get();if(!(s.metadata&&s.metadata.fromCache)){
-   let remote=[];if(s.exists){try{remote=JSON.parse(s.data().log)||[]}catch(e){}}
-   const before=enc();log=merge(log,remote);claim();store.set('log',log);
-   if(enc()!==JSON.stringify(remote))await docRef.set({log:enc()});
-   saveState='account';if(enc()!==before)refresh()}
- }catch(e){saveState='local'}
- saving=false;saveNote();if(again){again=false;sync()}
-}
-(async()=>{try{if(!window.claude||!claude.use)return;
- const [db,user]=await Promise.all([claude.use('db'),claude.use('user')]);if(!db||!user)return;
- const id=await user.id();if(!id)return;docRef=db.doc('data/users/'+id+'/record');await sync()}catch(e){}})();
-function saveNote(){const n=$('#saved');if(n)n.textContent=saveState==='account'?'기록은 내 계정에 저장돼 다른 기기에서도 이어져요.':'지금은 이 브라우저에만 기록이 저장돼요.'}
+/* 앱과 웹 잇기(link.js). 판마다 한 칸이라 기기마다 한 판이 모두 모인다. 이 파일만 따로 열면 link.js가 없어서 꺼진다 */
+const rowKey=e=>e[0]+e[1];
+const link=window.Link&&Link({app:'brain',get:()=>Object.fromEntries(log.map(e=>[rowKey(e),e])),put:c=>{const m=new Map(log.map(e=>[rowKey(e),e]));for(const k in c)c[k]===undefined?m.delete(k):m.set(k,c[k]);log=merge([...m.values()],[]);claim();store.set('log',log);refresh()},merge:(k,a,b)=>a[5]?a:b});
+const sync=()=>link&&link.touch();
+function saveNote(){const n=$('#saved');if(n)n.textContent=link&&link.key()?'기록은 이 기기와, 열쇠로 이은 기기에 저장돼요.':'지금은 이 브라우저에만 기록이 저장돼요.'}
+function linkBox(){const b=document.createElement('section');b.className='link';$('#panel').append(b);if(link)linkPanel(b,link,{site:'brain-explorer-8rox.vercel.app',what:'기록이',button:'alt'})}
+addEventListener('link',()=>{saveNote();const b=$('.link');if(b&&!b.contains(document.activeElement))linkPanel(b,link,{site:'brain-explorer-8rox.vercel.app',what:'기록이',button:'alt'})});
 
 /* ---------- 오늘의 3게임 ---------- */
 function today(){
@@ -376,7 +367,7 @@ function records(){
  $('#panel').innerHTML=`<h2>${A().n} 기록</h2><p class="where">부위 ${ids.length}곳 중 ${ids.filter(passed).length}곳 완료, 지금까지 ${mine().filter(e=>e[0]>1e6).length}판</p>
  <p>하루에 서로 다른 게임 3개를 하면 연속 기록이 이어져요. 아래는 최근 20판의 단계예요.</p><p id="tip" class="where" aria-live="off">점을 누르면 날짜와 정확도가 나와요.</p>
  ${gids.map(g=>{const a=plays(g);return `<div class="rec"><b>${G[g].n}</b> <small>${a.length?'최고 '+Math.max(...a.map(e=>e[2]))+'단계, ':''}다음 판 ${level(g)}단계</small>${chart(g)}</div>`}).join('')}
- <p class="note" id="saved"></p>`;saveNote();
+ <p class="note" id="saved"></p>`;saveNote();linkBox();
  $('#panel').querySelectorAll('.pt').forEach(p=>p.onpointerenter=p.onclick=()=>$('#tip').textContent=p.dataset.t);
  if(innerWidth<=860)$('#panel').scrollIntoView();
 }
