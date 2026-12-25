@@ -11,9 +11,19 @@ const shot = (n) => writeFileSync(`${out}/${n}.png`, execFileSync('adb', ['exec-
 const focus = () => sh('dumpsys window | grep -E "mCurrentFocus|mFocusedApp"');
 const mine = () => new RegExp(`mCurrentFocus.*${PKG.replaceAll('.', '\\.')}`).test(focus());
 const until = async (what, fn, ms = 20000) => { const end = Date.now() + ms; for (;;) { const v = await fn(); if (v) return v; if (Date.now() > end) throw new Error(`기다려도 안 됨: ${what}`); await wait(300); } };
+const tapText = (re) => {
+  let m = null; // 가상 기기가 느리면 화면이 늦게 뜬다
+  for (let k = 0; k < 6 && !m; k += 1) {
+    if (k) sh('sleep 1.5');
+    m = sh('rm -f /sdcard/u.xml; uiautomator dump /sdcard/u.xml >/dev/null 2>&1; cat /sdcard/u.xml 2>/dev/null; true').match(new RegExp(`${re}[^>]*bounds="\\[(\\d+),(\\d+)\\]\\[(\\d+),(\\d+)\\]"`, 'i'));
+  }
+  if (!m) throw new Error(`화면에 없음: ${re}`);
+  sh(`input tap ${(+m[1] + +m[3]) / 2} ${(+m[2] + +m[4]) / 2}`);
+};
 const report = [];
 let bad = 0;
 const check = async (name, fn) => {
+  if (/Application Not Responding: (?!kr\.brainexplorer\.app)/.test(focus())) try { tapText('text="Wait"'); await wait(1500); } catch { /* 가상 기기의 다른 앱이 멈춘 창만 치운다 */ }
   try { const v = await fn(); report.push(`통과  ${name}${v ? ` (${v})` : ''}`); } catch (e) {
     bad += 1; report.push(`실패  ${name}: ${String(e.message).split('\n').slice(0, 4).join(' / ')}`);
     try { shot(`fail-${bad}`); } catch { /* 화면을 못 찍어도 계속 */ }
@@ -37,12 +47,6 @@ const reopen = async () => {
   sh(`am force-stop ${PKG}`); await wait(2500); sh(`am start -W -n ${PKG}/.MainActivity`); await wait(2500);
   for (let k = 0; ; k += 1) { try { page = await attach(); await page.evaluate(() => document.title); break; } catch (e) { if (k > 6) throw e; await wait(1500); } }
   listen();
-};
-const tapText = (re) => {
-  sh('rm -f /sdcard/u.xml; uiautomator dump /sdcard/u.xml');
-  const m = sh('cat /sdcard/u.xml').match(new RegExp(`${re}[^>]*bounds="\\[(\\d+),(\\d+)\\]\\[(\\d+),(\\d+)\\]"`, 'i'));
-  if (!m) throw new Error(`화면에 없음: ${re}`);
-  sh(`input tap ${(+m[1] + +m[3]) / 2} ${(+m[2] + +m[4]) / 2}`);
 };
 const slide = (sel, v) => page.evaluate(([s, x]) => { const r = document.querySelector(s); r.value = x; r.dispatchEvent(new Event('input', { bubbles: true })); }, [sel, v]);
 
