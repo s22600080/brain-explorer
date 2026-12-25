@@ -69,6 +69,16 @@ await check('한 판을 끝까지 하면 기록이 남고, 껐다 켜도 그대�
   for (let i = 0; i < 10; i += 1) { await until('문제', () => page.evaluate((k) => document.querySelector('#gstat').textContent.startsWith(`${k} / 10`), i + 1)); await page.evaluate(() => { const b = [...document.querySelectorAll('.grid button')], c = b.map((x) => x.style.background); b[c.findIndex((x) => c.filter((q) => q === x).length === 1)].click(); }); }
   await has('10 / 10'); await wait(500); shot('06-end'); await reopen(); await page.locator('#rec').click(); await has('최고 2단계'); await wait(700); shot('07-records');
 });
+await check('앱과 웹을 열쇠로 잇는다', async () => {
+  // 진짜 서버 대신 같은 규칙으로 답하는 것을 둔다
+  let kept = null; const cors = { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Headers': '*', 'Access-Control-Allow-Methods': '*' };
+  const say = (r, status, body) => r.fulfill({ status, headers: cors, contentType: 'application/json', body: JSON.stringify(body) });
+  await page.route('**/api/v1/vault', (r) => { const m = r.request().method(), b = r.request().postData() ? JSON.parse(r.request().postData()) : null;
+    if (m === 'OPTIONS') return say(r, 204, {}); if (m === 'POST') { kept = { blob: b.blob, rev: 1 }; return say(r, 201, { rev: 1 }); } if (!kept) return say(r, 404, {});
+    if (m === 'GET') return say(r, 200, kept); if (m === 'PUT') { kept = { blob: b.blob, rev: kept.rev + 1 }; return say(r, 200, { rev: kept.rev }); } kept = null; return say(r, 200, { ok: true }); });
+   await page.locator('.link button:has-text("열쇠 만들고 켜기")').click(); await until('열쇠', () => page.locator('.link textarea').count()); await page.locator('.link').scrollIntoViewIfNeeded(); await wait(500); shot('07b-link');
+  await page.evaluate(() => { cur = 'motor'; end(6, 10); closeGame(); records(); }); await until('올림', () => kept.rev > 1); await page.locator('.link button:has-text("끄기")').click(); await page.locator('.link button:has-text("정말 끌까요?")').click(); await until('지움', () => kept === null); await page.unroute('**/api/v1/vault');
+});
 await check('다른 앱에 다녀오면 하던 판을 처음부터 한다', async () => {
   await page.evaluate(() => openGame('cerebellum')); await page.locator('#go').click(); await wait(600); sh('input keyevent HOME'); await wait(1500); sh(`am start -n ${PKG}/.MainActivity`); await wait(1500); if (!await page.locator('#go').count()) throw new Error('이어서 돌아간다');
 });
