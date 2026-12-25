@@ -4,62 +4,58 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>두뇌 탐험</title>
-<meta name="claude:search" content="3D 뇌를 돌려 보며 부위를 고르면 하는 일과 훈련법이 나오고, 바로 미니게임을 할 수 있는 두뇌 게임. 작업기억, 반응속도, 도형 회전, 동시에 보기, 색 찾기, 단어 기억, 타이밍, 위치 기억의 8가지 게임이 실력에 맞춰 단계가 바뀐다. 처음에 나이대(어린이, 청소년, 성인, 시니어)를 고르면 화면, 설명, 게임 속도가 달라진다. 매일 3게임을 추천하고 연속 기록과 성장 그래프를 보여준다. 석고 모형 같은 흰 뇌에서 고른 부위만 색칠되고 화면 색도 함께 바뀐다.">
+<meta name="claude:search" content="3D 뇌를 돌려 보며 부위를 고르면 하는 일과 훈련법이 나오고, 바로 미니게임을 할 수 있는 두뇌 게임. 작업기억, 반응속도, 도형 회전, 동시에 보기, 색 찾기, 단어 기억, 타이밍, 위치 기억의 8가지 게임이 실력에 맞춰 단계가 바뀐다. 처음에 나이대(어린이, 청소년, 성인, 시니어)를 고르면 화면, 설명, 게임 속도가 달라진다. 매일 3게임을 추천하고 연속 기록과 성장 그래프를 보여준다. 부위마다 다른 색으로 칠해진 뇌가 가운데 있고, 고른 부위에 따라 화면 색이 바뀐다.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=IBM+Plex+Sans+KR:wght@400;600;700&family=Jua&display=swap">
 <style>
-/* 과학실 뇌 모형: 석고처럼 흰 뇌에서 고른 조각만 칠해지고, 화면 전체가 그 조각의 색을 따라간다 */
-:root{color-scheme:light;--ink:#1d1a16;--paper:#fff;--rg:#fff;--rc:#d9432a;--g:var(--rg);--r:3px;--show:"Do Hyeon","IBM Plex Sans KR",sans-serif}
-:root[data-age=kid]{--show:"Jua","IBM Plex Sans KR",sans-serif;--r:16px;font-size:112.5%}
-:root[data-age=senior]{--g:color-mix(in srgb,var(--rg) 38%,#fff);--show:"IBM Plex Sans KR",sans-serif;font-size:125%}
+/* 색칠된 뇌가 주인공. 화면은 고른 부위의 색으로 바뀌고, 누를 것은 모두 두툼한 게임 버튼이다 */
+:root{color-scheme:dark;--ink:#1d1a16;--rg:#c9efe6;--dk:#0c4f49;--rc:#ffd35c;--g:var(--dk);--fg:#fff;--r:14px;--show:"Do Hyeon","IBM Plex Sans KR",sans-serif}
+:root[data-age=kid]{color-scheme:light;--g:var(--rg);--fg:var(--ink);--show:"Jua","IBM Plex Sans KR",sans-serif;--r:22px;font-size:112.5%}
+:root[data-age=senior]{color-scheme:light;--g:color-mix(in srgb,var(--rg) 45%,#fff);--fg:var(--ink);--show:"IBM Plex Sans KR",sans-serif;font-size:125%}
 *{box-sizing:border-box;margin:0;padding:0;min-width:0}
-body{background:var(--g);color:var(--ink);font:400 1rem/1.6 "IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:break-word;transition:background-color .35s;min-height:100vh;display:flex;flex-direction:column}main{flex:1;width:100%}
+body{background:var(--g);color:var(--fg);font:400 1rem/1.6 "IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:break-word;transition:background-color .35s;min-height:100vh;display:flex;flex-direction:column}main{flex:1;width:100%}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;touch-action:manipulation;min-height:44px;padding:0 10px}
-button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
-.go{background:var(--ink);color:#fff;font-weight:700;padding:12px 22px;border-radius:var(--r)}.go:focus-visible{outline-offset:3px}
-.alt{border:2px solid var(--ink);font-weight:700;padding:10px 20px;border-radius:var(--r)}
+button:focus-visible,summary:focus-visible{outline:3px solid var(--fg);outline-offset:3px}
+.go,.alt,#chips button,#today button{--c:var(--rc);background:var(--c);color:var(--ink);border-radius:var(--r);font-weight:700;box-shadow:0 5px 0 color-mix(in srgb,var(--c) 62%,#000);margin-bottom:5px}
+.alt{--c:#fff}.go,.alt{padding:12px 22px}
+.go:active,.alt:active,#chips button:active,#today button:active{transform:translateY(4px);box-shadow:0 1px 0 color-mix(in srgb,var(--c) 62%,#000)}
 .txt{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}.txt:hover{text-decoration-thickness:3px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <style>
-header{display:flex;justify-content:space-between;align-items:center;gap:0 12px;flex-wrap:wrap;padding:10px clamp(16px,3vw,40px) 0}
-h1{font:700 1.15rem/1.2 "IBM Plex Sans KR",sans-serif}:root[data-age=senior] h1{font-weight:700}
+header{display:flex;justify-content:space-between;align-items:center;gap:0 12px;padding:10px clamp(16px,3vw,40px) 0}
+h1{font:400 1.6rem/1.2 var(--show)}:root[data-age=senior] h1{font-weight:700;font-size:1.2rem}
 .hr{display:flex;align-items:center;margin-right:-10px}
-main{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:0 clamp(16px,3vw,48px);padding:0 clamp(16px,3vw,40px) 36px;max-width:1500px;margin:auto}
-main>section{position:sticky;top:0;align-self:start}
-#stage{position:relative;height:clamp(420px,calc(100vh - 250px),760px)}
+main{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:0 clamp(20px,4vw,64px);padding:0 clamp(16px,3vw,40px) 28px;max-width:1400px;margin:auto;align-items:center}
+main>section{align-self:start;position:sticky;top:0}
+#stage{height:clamp(320px,calc(100vh - 330px),680px)}
 #stage canvas{display:block;width:100%;height:100%;touch-action:pan-y;cursor:grab}#stage canvas:active{cursor:grabbing}
-#lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-#chips button{position:absolute;left:0;top:0;white-space:nowrap;font-weight:600;font-size:1rem;padding:0 9px;min-height:38px;border-radius:var(--r);will-change:transform}
-#chips button:hover{text-decoration:underline;text-underline-offset:4px}
-#chips button[aria-pressed=true]{background:var(--ink);color:#fff;text-decoration:none}
-#tools{display:flex;flex-wrap:wrap;align-items:center;margin-left:-10px;font-size:.95rem}
-#tools button[aria-pressed=true]{font-weight:700;text-decoration-thickness:3px}#hint{margin-right:6px;padding-left:10px}
-#panel{padding-top:clamp(8px,4vh,52px)}
-#panel h2{font:400 clamp(3rem,6vw,5.4rem)/1 var(--show);margin-bottom:14px}
-:root[data-age=senior] #panel h2{font-weight:700;font-size:clamp(2.2rem,3.6vw,3.2rem)}
-#panel h2 small{display:block;font:600 1rem/1.4 "IBM Plex Sans KR",sans-serif;margin-top:8px}
-.lead{font-size:1.1rem;line-height:1.65;max-width:34em}.where{margin-bottom:10px;font-weight:600}
-#panel h3{font-size:1rem;font-weight:700;margin:22px 0 4px}#panel ul{list-style:none}#panel li+li{margin-top:2px}
-.gcard{border-top:2px solid var(--ink);padding:14px 0 18px;margin-top:0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;align-items:center}
-.gcard:first-of-type{margin-top:24px}.gcard b{font-size:1.15rem}.gcard p{grid-column:1;font-size:.95rem}.gcard .play{grid-column:2;grid-row:1/3}
-.rec{border-top:1px solid var(--ink);padding:12px 0}.rec svg{width:100%;max-width:420px;display:block;margin-top:6px}.rec text{fill:var(--ink);font-size:12px}.pt{cursor:pointer}
-.note{font-size:.85rem;border-top:2px solid var(--ink);padding-top:12px}
-#today{background:var(--ink);color:#fff;padding:18px clamp(16px,3vw,40px)}
-#today>div{max-width:1420px;margin:auto;display:grid;grid-template-columns:auto repeat(3,minmax(0,1fr)) auto;gap:0 28px;align-items:center}
-#today h2{font:700 1.1rem/1.3 "IBM Plex Sans KR",sans-serif}:root[data-age=senior] #today h2{font-weight:700}
-#today button{text-align:left;padding:4px 0 4px 16px;border-left:1px solid #fff}#today button:focus-visible{outline-color:#fff}
-#today button b{display:block}#today button:hover b{text-decoration:underline;text-underline-offset:4px}#today .did b{text-decoration:line-through}
-#today small{font-size:.875rem}
-@media(max-width:860px){main>section{position:static}main{grid-template-columns:minmax(0,1fr);padding-bottom:28px}#stage{height:clamp(330px,52vh,520px)}
-#panel{padding-top:18px}#today>div{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}#today h2{grid-column:1/3}#today .st{grid-row:1;grid-column:3;text-align:right}#today button{padding-left:10px;line-height:1.35}}
-@media(max-width:520px){#chips button{font-size:.92rem;padding:0 6px}.gcard{grid-template-columns:minmax(0,1fr)}.gcard .play{grid-column:1;grid-row:auto;margin-top:8px}}
+#chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+#chips button{padding:0 14px}#chips button[aria-pressed=true]{outline:4px solid var(--fg);outline-offset:2px}
+#tools{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;margin-top:8px;font-size:.95rem}#tools button[aria-pressed=true]{font-weight:700;text-decoration-thickness:3px}
+#panel{padding-block:16px}
+#panel h2{font:400 clamp(2.8rem,5.2vw,4.8rem)/1.05 var(--show);margin-bottom:12px}:root[data-age=senior] #panel h2{font-weight:700;font-size:clamp(2.2rem,3.6vw,3.2rem)}
+.lead{font-size:1.15rem;line-height:1.65}.where{margin-top:6px}
+.play{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;margin-top:22px;padding:16px 22px;font-size:1.05rem;text-align:left}
+#first{justify-content:center;font-size:1.3rem}.play b{font:400 1.6rem/1.15 var(--show)}:root[data-age=senior] .play b{font-weight:700;font-size:1.15rem}.play span{flex:none}
+.gm p{margin-top:8px;font-size:.95rem}
+details{margin-top:20px}summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center;text-decoration:underline;text-underline-offset:5px}
+#panel ul{list-style:none}.note{font-size:.85rem;margin-top:8px}
+.rec{padding:12px 0}.rec svg{width:100%;max-width:420px;display:block;margin-top:6px}.rec text{fill:currentColor;font-size:12px}.pt{cursor:pointer}
+#today{background:rgb(0 0 0/.2);padding:16px clamp(16px,3vw,40px)}:root[data-age=kid] #today,:root[data-age=senior] #today{background:rgb(0 0 0/.07)}
+#today>div{max-width:1320px;margin:auto;display:grid;grid-template-columns:auto repeat(3,minmax(0,1fr));gap:12px 18px;align-items:center}
+#today h2{font:400 1.4rem/1.2 var(--show);padding-right:14px}:root[data-age=senior] #today h2{font-weight:700;font-size:1.05rem}#today h2 small{display:block;font:400 .95rem/1.5 "IBM Plex Sans KR",sans-serif}
+#today button{padding:9px 14px;line-height:1.35}#today button b{display:block}#today button small{font-weight:400;font-size:.875rem}#today .did{--c:#cfcac4}
+@media(max-width:860px){main{grid-template-columns:minmax(0,1fr)}main>section{position:static}#stage{height:clamp(280px,44vh,480px)}
+#today>div{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}#today h2{grid-column:1/-1;display:flex;justify-content:space-between;align-items:baseline}#today button{padding:9px 8px;align-self:stretch}}
+@media(max-width:520px){#chips{gap:6px}#chips button{padding:0 11px;font-size:.95rem}#hint{display:none}}
 </style>
 <header><h1>두뇌 탐험</h1><div class="hr"><button id="rec" class="txt">내 기록</button><button id="who" class="txt"></button></div></header>
 <main>
   <section>
-    <div id="stage"><svg id="lines" aria-hidden="true"></svg><div id="chips"></div></div>
+    <div id="stage"></div>
+    <div id="chips"></div>
     <div id="tools"><span id="hint">끌어서 돌려보세요.</span><button class="txt" data-v="side">옆</button><button class="txt" data-v="top">위</button><button class="txt" data-v="front">앞</button><button class="txt" data-v="back">뒤</button><button class="txt" id="xray" aria-pressed="false">속 보기</button><button class="txt" id="zin">크게</button><button class="txt" id="zout">작게</button></div>
   </section>
   <aside id="panel" aria-live="polite"></aside>
@@ -67,34 +63,34 @@ main>section{position:sticky;top:0;align-self:start}
 <div id="today"></div>
 
 <style>
-#age{position:fixed;inset:0;background:#fff;display:none;z-index:6;overflow:auto;grid-template-rows:auto repeat(4,minmax(84px,1fr)) auto}#age.on{display:grid}
+#age{position:fixed;inset:0;background:#fff;color:var(--ink);display:none;z-index:6;overflow:auto;grid-template-rows:auto repeat(4,minmax(84px,1fr)) auto}#age.on{display:grid}
 #age>*{padding:0 clamp(16px,5vw,72px)}
 #age h2{font:400 clamp(2.2rem,7vw,4.4rem)/1.05 "Do Hyeon",sans-serif;padding-top:clamp(20px,5vh,56px)}#age p{padding-block:12px 20px}
 .ages{display:contents}.ages button{display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;min-height:84px;padding:0 clamp(16px,5vw,72px);text-align:left;background:var(--b)}
-.ages b{font:400 clamp(1.7rem,5vw,3rem)/1 "Do Hyeon",sans-serif}.ages button:hover b{text-decoration:underline;text-decoration-thickness:4px;text-underline-offset:8px}.ages button:focus-visible{outline-offset:-6px}
+.ages b{font:400 clamp(1.7rem,5vw,3rem)/1 "Do Hyeon",sans-serif}.ages button:hover b{text-decoration:underline;text-decoration-thickness:4px;text-underline-offset:8px}.ages button:focus-visible{outline-color:var(--ink);outline-offset:-6px}
 .ages span{font-size:1.1rem;font-weight:600}
 #agef{display:flex;flex-wrap:wrap;align-items:center;gap:4px 20px;min-height:60px}
 #game{position:fixed;inset:0;background:var(--g);display:none;padding:14px clamp(16px,4vw,48px) 28px;z-index:5;overflow:auto;grid-template-rows:auto 1fr}#game.on{display:grid}
-#ghead{display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:2px solid var(--ink);padding-bottom:10px}
-#gtitle{font:700 1.2rem/1.2 "IBM Plex Sans KR",sans-serif}:root[data-age=senior] #gtitle{font-weight:700}
+#ghead{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-bottom:10px}
+#gtitle{font:400 1.5rem/1.2 var(--show)}:root[data-age=senior] #gtitle{font-weight:700}
 #box{width:min(32rem,100%);margin:clamp(8px,7vh,80px) auto auto;text-align:center}
 #gstat{font-weight:600;min-height:1.6em;margin-bottom:12px}
 .big{font:400 5.5rem/1 var(--show);min-height:150px;display:grid;place-items:center}:root[data-age=senior] .big{font-weight:700}
 .grid{display:grid;gap:7px;margin:auto;max-width:380px}
-.grid button,.words button,.loc,.midq button{background:#fff;border:2px solid var(--ink);border-radius:var(--r)}
+.grid button,.words button,.loc,.midq button{background:#fff;color:var(--ink);border:2px solid rgb(0 0 0/.25);border-radius:var(--r)}
 .grid button{aspect-ratio:1;padding:0;width:100%;min-height:0}
 .keys{grid-template-columns:repeat(3,1fr);max-width:280px}.keys button{aspect-ratio:auto;min-height:54px;font-size:1.3rem;font-weight:600}
 .words{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:12px 0 18px}
-.words span{background:#fff;border-radius:var(--r);padding:8px 14px;font-size:1.25rem;font-weight:600}.words button{padding:0 14px;font-size:1.05rem}
+.words span{background:#fff;color:var(--ink);border-radius:var(--r);padding:8px 14px;font-size:1.25rem;font-weight:600}.words button{padding:0 14px;font-size:1.05rem}
 .words button[aria-pressed=true]{background:var(--ink);color:#fff}
 .row{display:flex;gap:10px;margin-top:20px}.row button{flex:1}
 .shapes canvas{width:45%;max-width:170px;background:#fff;border-radius:var(--r)}
-.pick{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.pick button{padding:0;background:#fff;border:2px solid var(--ink);border-radius:var(--r);overflow:hidden}.pick canvas{width:100%;display:block}
-#field{position:relative;width:min(360px,100%);aspect-ratio:1;margin:auto;background:#fff;border-radius:50%}
+.pick{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.pick button{padding:0;background:#fff;border:2px solid rgb(0 0 0/.25);border-radius:var(--r);overflow:hidden}.pick canvas{width:100%;display:block}
+#field{position:relative;width:min(360px,100%);aspect-ratio:1;margin:auto;background:#fff;color:var(--ink);border-radius:50%}
 #field>span,#field>.loc,.midq{position:absolute;transform:translate(-50%,-50%);line-height:1}
 .mid{font-size:2.6rem}.star{font-size:1.9rem}.dot{font-size:1.7rem}
 .loc{width:50px;height:50px;padding:0;font-size:1.5rem}.midq{left:50%;top:50%;display:flex;gap:12px}.midq button{font-size:2rem;padding:12px 22px}
-#bar{position:relative;height:72px;background:#fff;border:2px solid var(--ink);margin:24px 0;overflow:hidden}
+#bar{position:relative;height:72px;background:#fff;border-radius:var(--r);margin:24px 0;overflow:hidden}
 #zone{position:absolute;top:0;bottom:0;background:var(--rc)}
 #mark{position:absolute;width:6px;top:0;bottom:0;background:var(--ink);margin-left:-3px}
 </style>
@@ -107,13 +103,13 @@ main>section{position:sticky;top:0;align-self:start}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 const R={
-prefrontal:{n:'전전두엽',c:'#d9432a',g:'#f6b7a2',w:'이마 바로 뒤, 뇌의 맨 앞쪽',d:'계획 세우기, 판단, 충동 참기, 정보를 잠깐 붙잡고 다루기(작업기억)를 맡아요. 뇌의 "지휘자" 같은 곳이에요.',t:['전화번호를 거꾸로 말해보기','하루 할 일의 순서를 직접 짜보기','전략이 필요한 보드게임 하기']},
-motor:{n:'운동·감각 영역',c:'#e97f0c',g:'#fbcf8c',w:'정수리에서 귀 쪽으로 내려오는 띠 부분',d:'몸을 원하는 대로 움직이고, 만지는 느낌을 받아들여요. 왼쪽 뇌가 주로 오른쪽 몸을 담당해요.',t:['평소 안 쓰는 손으로 양치하기','악기 연주나 손가락 운동','새로운 운동 동작 배우기']},
-parietal:{n:'두정엽',c:'#efbb0b',g:'#fbe37c',w:'머리 위쪽 뒷부분',d:'공간을 파악하고 방향과 거리를 느끼며, 주의를 옮기는 일을 해요. 숫자 양을 가늠할 때도 써요.',t:['지도를 보고 머릿속으로 길 그려보기','퍼즐·블록 맞추기','종이접기 하기']},
-occipital:{n:'후두엽',c:'#2c62b0',g:'#a8c6ef',w:'뒤통수 쪽',d:'눈으로 들어온 색, 모양, 움직임을 처음 분석하는 시각의 중심이에요.',t:['틀린 그림 찾기','주변을 보고 눈 감고 떠올려 그리기','관찰 스케치 하기']},
-temporal:{n:'측두엽',c:'#2c8a57',g:'#a5d8b3',w:'양쪽 귀 옆',d:'소리를 듣고 말을 이해하며, 단어와 사물의 뜻을 저장하는 데 관여해요.',t:['읽은 내용을 남에게 말로 설명하기','외국어 단어 소리 내어 익히기','끝말잇기 하기']},
-cerebellum:{n:'소뇌',c:'#168aa0',g:'#9fdbe1',w:'뒤통수 아래, 주름이 촘촘한 작은 뇌',d:'움직임의 균형과 타이밍을 정밀하게 다듬어요. 자전거 타기가 몸에 익는 것도 소뇌 덕이 커요.',t:['한 발로 서기','춤이나 리듬에 맞춰 손뼉 치기','공 던지고 받기']},
-hippocampus:{n:'해마',c:'#c93f86',g:'#f4b1d1',w:'뇌 속 깊숙이, 측두엽 안쪽 (겉에서는 안 보여요)',d:'새로 겪은 일을 오래가는 기억으로 옮기고, 장소와 길을 기억해요.',t:['자기 전에 오늘 일 순서대로 떠올리기','처음 가는 길을 지도 없이 되짚기','충분히 자기 (기억 정리에 중요해요)']}
+prefrontal:{n:'전전두엽',c:'#ff7a8a',g:'#ffd3d6',k:'#7d1f3b',w:'이마 바로 뒤, 뇌의 맨 앞쪽',d:'계획 세우기, 판단, 충동 참기, 정보를 잠깐 붙잡고 다루기(작업기억)를 맡아요. 뇌의 "지휘자" 같은 곳이에요.',t:['전화번호를 거꾸로 말해보기','하루 할 일의 순서를 직접 짜보기','전략이 필요한 보드게임 하기']},
+motor:{n:'운동·감각 영역',c:'#ffb15c',g:'#ffe2bd',k:'#7f3d0a',w:'정수리에서 귀 쪽으로 내려오는 띠 자리',d:'몸을 원하는 대로 움직이고, 만지는 느낌을 받아들여요. 왼쪽 뇌가 주로 오른쪽 몸을 담당해요.',t:['평소 안 쓰는 손으로 양치하기','악기 연주나 손가락 운동','새로운 운동 동작 배우기']},
+parietal:{n:'두정엽',c:'#f4df5f',g:'#fff1a8',k:'#6a4a00',w:'머리 위쪽 뒷부분',d:'공간을 파악하고 방향과 거리를 느끼며, 주의를 옮기는 일을 해요. 숫자 양을 가늠할 때도 써요.',t:['지도를 보고 머릿속으로 길 그려보기','퍼즐·블록 맞추기','종이접기 하기']},
+occipital:{n:'후두엽',c:'#b58cff',g:'#dfd0ff',k:'#43307f',w:'뒤통수 쪽',d:'눈으로 들어온 색, 모양, 움직임을 처음 분석하는 시각의 중심이에요.',t:['틀린 그림 찾기','주변을 보고 눈 감고 떠올려 그리기','관찰 스케치 하기']},
+temporal:{n:'측두엽',c:'#5fd39a',g:'#c6f0d8',k:'#0f573a',w:'양쪽 귀 옆',d:'소리를 듣고 말을 이해하며, 단어와 사물의 뜻을 저장하는 데 관여해요.',t:['읽은 내용을 남에게 말로 설명하기','외국어 단어 소리 내어 익히기','끝말잇기 하기']},
+cerebellum:{n:'소뇌',c:'#55c8ee',g:'#c4ecfa',k:'#0c4c69',w:'뒤통수 아래쪽',d:'움직임의 균형과 타이밍을 정밀하게 다듬어요. 자전거 타기가 몸에 익는 것도 소뇌 덕이 커요.',t:['한 발로 서기','춤이나 리듬에 맞춰 손뼉 치기','공 던지고 받기']},
+hippocampus:{n:'해마',c:'#ff6fd8',g:'#ffd0f2',k:'#74165f',w:'겉에서는 안 보이는 뇌 속 깊은 곳, 측두엽 안쪽',d:'새로 겪은 일을 오래가는 기억으로 옮기고, 장소와 길을 기억해요.',t:['자기 전에 오늘 일 순서대로 떠올리기','처음 가는 길을 지도 없이 되짚기','충분히 자기 (기억 정리에 중요해요)']}
 };
 const ids=Object.keys(R);
 const $=s=>document.querySelector(s);
@@ -122,15 +118,14 @@ let sel=null,seeThrough=false;
 
 /* ---------- 3D ---------- */
 let paint=()=>{},setView=()=>{};
-const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 function init3D(){
-const stage=$('#stage'),INK='#1d1a16',PLASTER='#f8f5ef';
+const stage=$('#stage');
 const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
 renderer.setPixelRatio(Math.min(devicePixelRatio,2));
 stage.prepend(renderer.domElement);
-const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(30,1,.1,60);
-scene.add(new THREE.HemisphereLight(0xffffff,0xb9aca0,.78));
-const dl=new THREE.DirectionalLight(0xffffff,.36);dl.position.set(-3,4,3);cam.add(dl);scene.add(cam);
+const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(35,1,.1,50);
+scene.add(new THREE.HemisphereLight(0xffffff,0x39406b,.85));
+const dl=new THREE.DirectionalLight(0xffffff,.45);dl.position.set(2,3,4);cam.add(dl);scene.add(cam);
 const brain=new THREE.Group();scene.add(brain);
 const hash=(x,y,z)=>{const s=Math.sin(x*127.1+y*311.7+z*74.7)*43758.5453;return s-Math.floor(s)};
 const sm=t=>t*t*(3-2*t),mix=(a,b,t)=>a+(b-a)*t;
@@ -138,110 +133,95 @@ function noise(x,y,z){const i=Math.floor(x),j=Math.floor(y),k=Math.floor(z),u=sm
  return mix(mix(mix(h(0,0,0),h(1,0,0),u),mix(h(0,1,0),h(1,1,0),u),v),mix(mix(h(0,0,1),h(1,0,1),u),mix(h(0,1,1),h(1,1,1),u),v),w)}
 /* 주름: 노이즈의 0 지점을 따라 홈을 판다 */
 function groove(x,y,z){const wx=noise(x*2+7,y*2,z*2)-.5,wy=noise(x*2,y*2+3,z*2)-.5;
- const n=noise(x*4.6+wx*2.2,y*4.6+wy*2.2,z*4.6)-.5;return sm(Math.max(0,1-Math.abs(n)*9))}
-/* 구 위의 방향 -> 부위. 경계는 실제 고랑처럼 비스듬하고 살짝 굽는다 */
-function regionAt(lat,y,z){const b=.04*Math.sin(y*9),s=z-.16*(y-.4)+b;
- if(y<-.1+.12*z+.03*Math.sin(z*8)&&lat>.12&&z>-.6&&z<.56)return 'temporal';
- if(z<-.64+.1*y+b)return 'occipital';
- if(s>.4)return 'prefrontal';
- if(y<-.14)return z>0?'prefrontal':'occipital';
- return s>-.04?'motor':'parietal'}
-const meshes=[],hippo=[],TW=1024,TH=512;
-function add(geo,mat,data){geo.computeVertexNormals();const m=new THREE.Mesh(geo,new THREE.MeshStandardMaterial({roughness:.95,...mat}));m.userData=data;brain.add(m);meshes.push(m);return m}
-const setShade=(g,a)=>{const c=new Float32Array(a.length*3);a.forEach((v,i)=>c.fill(v,i*3,i*3+3));g.setAttribute('color',new THREE.BufferAttribute(c,3))};
-/* 대뇌 좌우 반구: 색은 텍스처, 주름 그늘은 꼭짓점 색 */
+ const n=noise(x*4.6+wx*2.2,y*4.6+wy*2.2,z*4.6)-.5;return Math.max(0,1-Math.abs(n)*11)}
+const meshes=[];
+function add(geo,regionOf,shade,opacity){
+ const n=geo.attributes.position.count;
+ geo.setAttribute('color',new THREE.BufferAttribute(new Float32Array(n*3),3));
+ geo.computeVertexNormals();
+ const m=new THREE.Mesh(geo,new THREE.MeshStandardMaterial({vertexColors:true,roughness:.7}));
+ m.userData={regionOf,shade};brain.add(m);meshes.push(m);return m}
+/* 대뇌 좌우 반구 */
 for(const side of [-1,1]){
- const g=new THREE.SphereGeometry(1,220,160),p=g.attributes.position,shade=[];
+ const g=new THREE.SphereGeometry(1,180,130),p=g.attributes.position,reg=[],shade=[];
  for(let i=0;i<p.count;i++){
   const dx=p.getX(i),dy=p.getY(i),dz=p.getZ(i),lat=dx*side;
   let x=dx*.66,y=dy*(dy>0?.86:.56),z=dz*1.28;
-  const tb=Math.max(0,lat)*Math.min(1,Math.max(0,-dy)*2.2)*Math.exp(-((dz-.05)**2)/.18);
-  y-=tb*.24;x*=1+tb*.12;if(lat<0)x*=.16;
-  const gr=groove(dx*1.1+side*3,dy,dz*1.2),f=1-gr*.06;
-  p.setXYZ(i,side*.12+x*f,y*f+.12,z*f);shade.push(1-gr*.42);
+  const low=Math.max(0,-dy),tb=Math.max(0,lat)*Math.min(1,low*2.2)*Math.exp(-((dz-.05)**2)/.18);
+  y-=tb*.24;x*=1+tb*.12;
+  if(lat<0)x*=.16;                       /* 가운데 면은 납작하게 */
+  x+=side*.12;
+  const gr=groove(dx*1.1+side*3,dy,dz*1.2),f=1-gr*.07;
+  p.setXYZ(i,side*.12+(x-side*.12)*f,y*f+.12,z*f);
+  let r;
+  if(dy<-.12&&lat>.15&&dz>-.55&&dz<.55)r='temporal';
+  else if(dz<-.66)r='occipital';
+  else if(dz>.42)r='prefrontal';
+  else if(dz>.0&&dy>-.12)r='motor';
+  else if(dy>-.12)r='parietal';
+  else r=dz>0?'prefrontal':'occipital';
+  reg.push(r);shade.push(1-gr*.38);
  }
- setShade(g,shade);
- const map=new Uint8Array(TW*TH);
- for(let r=0;r<TH;r++){const th=r/(TH-1)*Math.PI,st=Math.sin(th),y=Math.cos(th);
-  for(let c=0;c<TW;c++){const ph=c/TW*2*Math.PI;map[r*TW+c]=ids.indexOf(regionAt(-Math.cos(ph)*st*side,y,Math.sin(ph)*st))}}
- const cv=document.createElement('canvas');cv.width=TW;cv.height=TH;const tex=new THREE.CanvasTexture(cv);tex.wrapS=THREE.RepeatWrapping;tex.anisotropy=4;
- add(g,{vertexColors:true,map:tex},{map,cv,tex,side});
+ add(g,reg,shade);
 }
 /* 소뇌 */
 for(const side of [-1,1]){
- const g=new THREE.SphereGeometry(1,80,110),p=g.attributes.position,shade=[];
- for(let i=0;i<p.count;i++){const x=p.getX(i),y=p.getY(i),z=p.getZ(i),s=Math.max(0,Math.sin(y*34+x*2.4+Math.sin(z*3))),f=1-s*.035;
-  p.setXYZ(i,x*.42*f+side*.31,y*.29*f-.5,z*.42*f-.74);shade.push(1-s*.3)}
- setShade(g,shade);add(g,{vertexColors:true},{r:'cerebellum'});
+ const g=new THREE.SphereGeometry(1,80,90),p=g.attributes.position,shade=[];
+ for(let i=0;i<p.count;i++){const x=p.getX(i),y=p.getY(i),z=p.getZ(i),s=Math.max(0,Math.sin(y*38+x*3)),f=1-s*.05;
+  p.setXYZ(i,x*.43*f+side*.33,y*.29*f-.5,z*.42*f-.76);shade.push(1-s*.3)}
+ add(g,Array(p.count).fill('cerebellum'),shade);
 }
-/* 뇌줄기와 모형 받침대 */
-{const g=new THREE.CylinderGeometry(.18,.12,.72,32,1);g.rotateX(.3);g.translate(0,-.62,-.3);add(g,{color:PLASTER},{stem:1});
- const rod=new THREE.CylinderGeometry(.03,.03,.36,16);rod.translate(0,-1.08,-.4);add(rod,{color:INK},{stand:1});
- const base=new THREE.CylinderGeometry(.4,.44,.08,64);base.translate(0,-1.27,-.4);add(base,{color:INK},{stand:1})}
+/* 뇌줄기 (설명 없음) */
+{const g=new THREE.CylinderGeometry(.19,.12,.75,32,8);g.rotateX(.3);g.translate(0,-.68,-.3);
+ add(g,Array(g.attributes.position.count).fill(null),Array(g.attributes.position.count).fill(1))}
 /* 해마 */
+const hippo=[];
 for(const side of [-1,1]){
- const pts=[[.34,-.24,.36],[.45,-.27,.12],[.43,-.19,-.16],[.3,-.02,-.36],[.16,.12,-.34]].map(a=>new THREE.Vector3(a[0]*side,a[1],a[2]));
- hippo.push(add(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts),48,.08,16),{color:R.hippocampus.c},{r:'hippocampus'}));
+ const curve=new THREE.CatmullRomCurve3([[.34,-.24,.36],[.45,-.27,.12],[.43,-.19,-.16],[.3,-.02,-.36],[.16,.12,-.34]].map(a=>new THREE.Vector3(a[0]*side,a[1],a[2])));
+ const g=new THREE.TubeGeometry(curve,48,.085,16),n=g.attributes.position.count;
+ const m=add(g,Array(n).fill('hippocampus'),Array(n).fill(1));hippo.push(m);
 }
-const rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
-const inside=()=>seeThrough||sel==='hippocampus';
+const col=new THREE.Color(),grey=new THREE.Color('#a9a4a6');
 paint=()=>{
- const pal=ids.map(k=>rgb(!sel||k===sel?R[k].c:PLASTER)),line=rgb(INK),xr=inside();
- for(const m of meshes){const u=m.userData,isH=hippo.includes(m);
-  if(u.map){const cx=u.cv.getContext('2d'),im=cx.createImageData(TW,TH),d=im.data;
-   for(let i=0;i<u.map.length;i++){const k=u.map[i],e=(i%TW<TW-2&&u.map[i+2]!==k)||(i<TW*(TH-2)&&u.map[i+TW*2]!==k),c=e?line:pal[k];
-    d[i*4]=c[0];d[i*4+1]=c[1];d[i*4+2]=c[2];d[i*4+3]=255}
-   cx.putImageData(im,0,0);u.tex.needsUpdate=true}
-  else if(u.r)m.material.color.set(!sel||u.r===sel?R[u.r].c:PLASTER);
-  const fade=xr&&!isH&&!u.stand;m.material.transparent=fade;m.material.opacity=fade?.24:1;m.material.depthWrite=!fade;m.material.needsUpdate=true;
+ const xr=seeThrough||sel==='hippocampus';
+ for(const m of meshes){
+  const {regionOf,shade}=m.userData,a=m.geometry.attributes.color,isH=hippo.includes(m);
+  for(let i=0;i<a.count;i++){const r=regionOf[i];
+   col.set(r?R[r].c:'#b9a6a0');
+   if(sel&&r!==sel)col.lerp(grey,.72).multiplyScalar(.85);
+   col.multiplyScalar(shade[i]);a.setXYZ(i,col.r,col.g,col.b)}
+  a.needsUpdate=true;
+  const fade=xr&&!isH;
+  m.material.transparent=fade;m.material.opacity=fade?.16:1;m.material.depthWrite=!fade;
+  m.material.emissive.set(isH&&xr?'#5a1446':'#000000');m.material.needsUpdate=true;
  }
 };
-/* 시점: 버튼과 부위 선택은 부드럽게 돌아간다 */
-let ry=-1.57,rx=.12,ty=ry,tx=rx,dist=6.1,touched=still;
-setView=(y,x)=>{ty=ry+Math.atan2(Math.sin(y-ry),Math.cos(y-ry));tx=x;if(still){ry=ty;rx=tx}};
+let ry=-1.15,rx=.18,ty=ry,tx=rx,dist=4.6,spin=!matchMedia('(prefers-reduced-motion:reduce)').matches;
+const still=!spin;
+setView=(y,x)=>{spin=false;ty=ry+Math.atan2(Math.sin(y-ry),Math.cos(y-ry));tx=x;if(still){ry=ty;rx=tx}};
 const views={side:[-Math.PI/2,0],top:[-Math.PI/2,1.45],front:[0,0],back:[Math.PI,.05]};
-document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{touched=true;setView(...views[b.dataset.v])});
-const zoom=d=>dist=Math.min(10,Math.max(4.4,dist+d));
-$('#zin').onclick=()=>zoom(-.7);$('#zout').onclick=()=>zoom(.7);
-const el=renderer.domElement;let drag=null,moved=0;
-el.addEventListener('pointerdown',e=>{el.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY];moved=0;touched=true});
-el.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag[0],dy=e.clientY-drag[1];drag=[e.clientX,e.clientY];moved+=Math.abs(dx)+Math.abs(dy);
- ry=ty=ry+dx*.008;rx=tx=Math.max(-1.5,Math.min(1.5,rx+dy*.008))});
+document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>setView(...views[b.dataset.v]));
+const zoom=d=>dist=Math.min(9,Math.max(3.4,dist+d));
+$('#zin').onclick=()=>zoom(-.6);$('#zout').onclick=()=>zoom(.6);
+const el=renderer.domElement,pts=new Map();let moved=0,pinch=0;
+el.addEventListener('pointerdown',e=>{el.setPointerCapture(e.pointerId);pts.set(e.pointerId,[e.clientX,e.clientY]);if(pts.size===1)moved=0;else moved=99;pinch=0;spin=false});
+el.addEventListener('pointermove',e=>{const o=pts.get(e.pointerId);if(!o)return;const dx=e.clientX-o[0],dy=e.clientY-o[1];pts.set(e.pointerId,[e.clientX,e.clientY]);
+ if(pts.size===2){const [a,b]=[...pts.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(pinch)zoom((pinch-d)*.015);pinch=d;return}
+ moved+=Math.abs(dx)+Math.abs(dy);ry=ty=ry+dx*.008;rx=tx=Math.max(-1.5,Math.min(1.5,rx+dy*.008))});
 const ray=new THREE.Raycaster();
-el.addEventListener('pointerup',e=>{drag=null;if(moved>8)return;const b=el.getBoundingClientRect();
+el.addEventListener('pointerup',e=>{pts.delete(e.pointerId);if(moved>8||pts.size)return;
+ const b=el.getBoundingClientRect();
  ray.setFromCamera({x:(e.clientX-b.left)/b.width*2-1,y:-(e.clientY-b.top)/b.height*2+1},cam);
- let hits=ray.intersectObjects(meshes);if(inside()){const h=hits.find(h=>hippo.includes(h.object));if(h)hits=[h]}
- if(!hits.length)return;const u=hits[0].object.userData;let r=u.r;
- if(u.map){const c=Math.floor(((hits[0].uv.x%1)+1)%1*TW),w=Math.min(TH-1,Math.floor((1-hits[0].uv.y)*TH));r=ids[u.map[w*TW+c]]}
- if(r)select(r,false)});
-el.addEventListener('pointercancel',()=>drag=null);
+ let hits=ray.intersectObjects(meshes);
+ if(seeThrough||sel==='hippocampus'){const h=hits.find(h=>hippo.includes(h.object));if(h)hits=[h]}
+ if(hits.length){const r=hits[0].object.userData.regionOf[hits[0].face.a];if(r)select(r,false)}});
+el.addEventListener('pointercancel',e=>pts.delete(e.pointerId));
 el.addEventListener('wheel',e=>{if(!e.ctrlKey)return;e.preventDefault();zoom(e.deltaY*.02)},{passive:false});
-let W=1,H=1;
-function resize(){W=stage.clientWidth;H=stage.clientHeight;renderer.setSize(W,H,false);cam.aspect=W/H;cam.updateProjectionMatrix()}
+function resize(){const w=stage.clientWidth,h=stage.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
 new ResizeObserver(resize).observe(stage);resize();
-/* 이름표: 교과서 그림처럼 위아래 줄에 놓고 지시선으로 잇는다 */
-const PIN={prefrontal:[.42,.4,1.02],motor:[.52,.78,.26],parietal:[.5,.76,-.44],occipital:[.42,.3,-1.08],temporal:[.76,-.2,.16],hippocampus:[.44,-.23,.02],cerebellum:[.6,-.5,-.86]};
-const ROWS=[['prefrontal','motor','parietal','occipital'],['temporal','hippocampus','cerebellum']],at={},face={},v=new THREE.Vector3();
-function labels(){
- const btn={};document.querySelectorAll('#chips button').forEach(b=>btn[b.dataset.r]=b);let svg='';
- ROWS.forEach((row,ri)=>{
-  const it=row.filter(k=>btn[k]).map(k=>{const P=PIN[k];let bz=[];for(const s of [-1,1]){v.set(P[0]*s,P[1],P[2]).applyMatrix4(brain.matrixWorld);bz.push(v.z+(face[k]===s?.15:0))}
-   const s=face[k]=bz[0]>bz[1]?-1:1;v.set(P[0]*s,P[1],P[2]).applyMatrix4(brain.matrixWorld);const back=v.z<-.25;v.project(cam);
-   const x=(v.x+1)/2*W,y=(1-v.y)/2*H;return {k,x,y,back,w:btn[k].offsetWidth,h:btn[k].offsetHeight,lx:x}}).sort((a,b)=>a.x-b.x);
-  const gap=6,two=it.reduce((n,i)=>n+i.w+gap,0)>W;
-  for(const lane of two?[it.filter((_,i)=>i%2===0),it.filter((_,i)=>i%2)]:[it]){
-   let e=0;for(const i of lane){i.lx=Math.max(e+i.w/2,i.x);e=i.lx+i.w/2+gap}
-   e=W;for(const i of [...lane].reverse()){i.lx=Math.min(e-i.w/2,i.lx);e=i.lx-i.w/2-gap}}
-  it.forEach((i,n)=>{const lane=two&&n%2?i.h:0,ly=ri?H-i.h-lane:lane,o=at[i.k]||(at[i.k]=[i.lx,ly]);
-   o[0]+=(i.lx-o[0])*(still?1:.25);o[1]=ly;btn[i.k].style.transform=`translate(${(o[0]-i.w/2).toFixed(1)}px,${ly}px)`;
-   svg+=`<g stroke="${INK}" opacity="${i.back?.35:1}"><line x1="${o[0].toFixed(1)}" y1="${ri?ly:ly+i.h}" x2="${i.x.toFixed(1)}" y2="${i.y.toFixed(1)}" stroke-width="1.5"/><circle cx="${i.x.toFixed(1)}" cy="${i.y.toFixed(1)}" r="4" fill="${i.k===sel?INK:'#fff'}" stroke-width="1.5"/></g>`});
- });
- $('#lines').innerHTML=svg;
-}
-(function loop(t=0){requestAnimationFrame(loop);if($('#game').classList.contains('on')||$('#age').classList.contains('on'))return;
- ry+=(ty-ry)*.14;rx+=(tx-rx)*.14;
- brain.rotation.set(rx,ry+(touched?0:Math.sin(t/2200)*.16),0);brain.position.y=.16;brain.updateMatrixWorld();
- cam.position.set(0,0,dist*Math.max(1,1.12/cam.aspect));cam.updateMatrixWorld();renderer.render(scene,cam);labels()})();
+(function loop(){requestAnimationFrame(loop);if($('#game').classList.contains('on')||$('#age').classList.contains('on'))return;
+ if(spin)ty=ry+=.003;else{ry+=(ty-ry)*.14;rx+=(tx-rx)*.14}brain.rotation.set(rx,ry,0);
+ cam.position.set(0,0,dist*Math.max(1,1.05/cam.aspect));renderer.render(scene,cam)})();
 paint();if(sel)setView(...views3[sel]);
 }
 
@@ -262,10 +242,10 @@ const gids=Object.keys(G),MAX=10;
 /* ---------- 나이대: 화면(CSS data-age), 설명, 게임 속도가 여기서 갈린다 ---------- */
 /* slow: 시간 여유 배수, start: 첫 단계, less: 외울 개수를 줄이는 양 */
 const AGE={
-kid:{n:'어린이',s:'12세 이하',b:'#fbe37c',slow:1.5,start:1,less:1},
-teen:{n:'청소년',s:'13~18세',b:'#f6b7a2',slow:1,start:2,less:0},
-adult:{n:'성인',s:'19~64세',b:'#a8c6ef',slow:1,start:2,less:0},
-senior:{n:'시니어',s:'65세 이상',b:'#a5d8b3',slow:1.6,start:1,less:0}
+kid:{n:'어린이',s:'12세 이하',b:'#f4df5f',slow:1.5,start:1,less:1},
+teen:{n:'청소년',s:'13~18세',b:'#ff97a3',slow:1,start:2,less:0},
+adult:{n:'성인',s:'19~64세',b:'#76d0f0',slow:1,start:2,less:0},
+senior:{n:'시니어',s:'65세 이상',b:'#74d9a8',slow:1.6,start:1,less:0}
 };
 const KID={
 prefrontal:{a:'생각 대장',w:'이마 바로 뒤에 있어요',d:'무엇을 먼저 할지 정하고, 하고 싶은 걸 꾹 참게 도와줘요. 뇌의 대장이에요!',t:['가위바위보에서 일부러 져보기','"무궁화 꽃이 피었습니다" 놀이','내일 가방을 스스로 챙기기'],},
@@ -288,9 +268,10 @@ const help=g=>age==='kid'?KIDH[g]:G[g].h;
 const NOTE={kid:'열 번 중 여섯 번 맞히면 완료예요. 틀려도 괜찮아요.',
 senior:'정확도 60%를 넘으면 완료예요. 게임 점수로 기억력 상태를 판단할 수는 없어요. 걱정되는 점이 있으면 병원이나 가까운 치매안심센터에서 상담해 보세요.',
 x:'정확도 60%를 넘으면 완료예요. 연습한 과제는 늘 수 있지만, 지능이 오른다고 보장하지는 않아요.'};
-const ground=k=>{const e=document.documentElement.style;e.setProperty('--rg',k?R[k].g:'#fff');if(k)e.setProperty('--rc',R[k].c)};
-/* 첫 화면은 오늘 첫 게임의 부위를 펼쳐 둔다 */
-function intro(){const p=playedOn(dayKey(Date.now())),t=todays(),g=t.find(x=>!p.has(x))||t[0];select(G[g].r,true,g)}
+const ground=k=>{const e=document.documentElement.style;e.setProperty('--rg',k?R[k].g:'#c9efe6');e.setProperty('--dk',k?R[k].k:'#0c4f49');e.setProperty('--rc',k?R[k].c:'#ffd35c')};
+function intro(){view='intro';sel=null;ground(null);paint();
+ $('#panel').innerHTML=`<h2>${age==='kid'?'뇌를 빙글빙글 돌려봐요':'뇌를 돌려보세요'}</h2><p class="lead">${age==='kid'?'궁금한 색을 톡 누르면 뇌 대장이 나와요.':'궁금한 부위를 누르면 무슨 일을 하는 곳인지 알려드려요.'} 바로 게임부터 해도 돼요.</p><button class="go play" id="first">오늘의 게임 시작</button>`;
+ $('#first').onclick=()=>{const p=playedOn(dayKey(Date.now())),t=todays(),g=t.find(x=>!p.has(x))||t[0];select(G[g].r,true,g)}}
 function applyAge(){if(age)document.documentElement.dataset.age=age;$('#who').textContent=age?`나이대: ${A().n}`:'나이대 고르기'}
 function setAge(a){age=a;store.set('age',a);claim();store.set('log',log);applyAge();askAge(false);intro();today();chips();paint();sync();$('#who').focus()}
 function askAge(on){$('#age').classList.toggle('on',on);$('main').inert=$('#today').inert=on;$('#agex').hidden=!age;if(on)$('#age .ages button').focus()}
@@ -344,7 +325,7 @@ function saveNote(){const n=$('#saved');if(n)n.textContent=saveState==='account'
 /* ---------- 오늘의 3게임 ---------- */
 function today(){
  const t=todays(),p=playedOn(dayKey(Date.now())),n=t.filter(g=>p.has(g)).length,s=streak();
- $('#today').innerHTML=`<div><h2>${n===3?'오늘은 다 했어요':'오늘의 세 게임'}</h2>${t.map(g=>`<button data-g="${g}" class="${p.has(g)?'did':''}"><b>${G[g].n}</b><small>${p.has(g)?'했어요':R[G[g].r].n}</small></button>`).join('')}<span class="st">연속 ${s}일</span></div>`;
+ $('#today').innerHTML=`<div><h2><span>${n===3?'오늘은 다 했어요':'오늘의 세 게임'}</span><small>연속 ${s}일</small></h2>${t.map(g=>`<button data-g="${g}" style="--c:${R[G[g].r].c}" class="${p.has(g)?'did':''}"><b>${G[g].n}</b><small>${p.has(g)?'했어요':R[G[g].r].n}</small></button>`).join('')}</div>`;
 }
 $('#rec').onclick=()=>records();
 $('#today').onclick=e=>{const b=e.target.closest('[data-g]');if(b)select(G[b.dataset.g].r,true,b.dataset.g)};
@@ -353,16 +334,15 @@ $('#today').onclick=e=>{const b=e.target.closest('[data-g]');if(b)select(G[b.dat
 const views3={prefrontal:[-.6,.15],motor:[-1.4,.55],parietal:[-2.2,.55],occipital:[2.8,.1],temporal:[-1.57,0],cerebellum:[2.6,-.15],hippocampus:[-1.57,.1]};
 let view='intro';
 function chips(){
- $('#chips').innerHTML=ids.map(k=>`<button data-r="${k}" aria-pressed="${k===sel}">${age==='kid'?KID[k].a:R[k].n}${passed(k)?' ✓':''}</button>`).join('');
+ $('#chips').innerHTML=ids.map(k=>`<button data-r="${k}" aria-pressed="${k===sel}" style="--c:${R[k].c}">${age==='kid'?KID[k].a:R[k].n}${passed(k)?' ✓':''}</button>`).join('');
 }
 $('#chips').onclick=e=>{const b=e.target.closest('button');if(b)select(b.dataset.r,true)};
 function select(k,turn,first){
  sel=k;view='region';const r=say(k);ground(k);if(turn)setView(...views3[k]);paint();chips();
  const gs=gids.filter(g=>G[g].r===k);if(first)gs.sort((a,b)=>(b===first)-(a===first));
- $('#panel').innerHTML=`<h2>${r.a?`${r.a}<small>어른들은 ${r.n}${'엽역'.includes(r.n.slice(-1))?'이라고':'라고'} 불러요</small>`:r.n}</h2><p class="where">${r.w}</p><p class="lead">${r.d}</p>
- ${gs.map((g,i)=>`<div class="gcard"><div><b>${G[g].n}</b> ${level(g)}단계</div><p>${help(g)}</p><button class="play ${i?'alt':'go'}" data-play="${g}">게임으로 해보기</button></div>`).join('')}
- <h3 style="border-top:2px solid;margin-top:0;padding-top:14px">${age==='kid'?'집에서는 이렇게 놀아봐요':'생활에서는 이렇게 해보세요'}</h3><ul>${r.t.map(t=>`<li>${t}</li>`).join('')}</ul>
- <p class="note" style="margin-top:18px">${NOTE[age]||NOTE.x}</p>`;
+ $('#panel').innerHTML=`<h2>${r.a||r.n}</h2><p class="lead">${r.d}</p><p class="where">${r.a?`어른들은 ${r.n}${'엽역'.includes(r.n.slice(-1))?'이라고':'라고'} 불러요. `:''}${r.w}${age==='kid'?'':'에 있어요'}.</p>
+ ${gs.map(g=>`<div class="gm"><button class="go play" data-play="${g}"><b>${G[g].n}</b><span>${level(g)}단계 시작</span></button><p>${help(g)}</p></div>`).join('')}
+ <details><summary>${age==='kid'?'집에서 놀면서 해보기':'게임 말고 생활에서 해보기'}</summary><ul>${r.t.map(t=>`<li>${t}</li>`).join('')}</ul></details><p class="note">${NOTE[age]||NOTE.x}</p>`;
 }
 $('#panel').onclick=e=>{const b=e.target.closest('[data-play]');if(b)openGame(b.dataset.play)};
 
@@ -372,10 +352,10 @@ function chart(g){
  const W=300,H=84,x=i=>a.length<2?150:14+i*(W-46)/(a.length-1),y=l=>H-10-(l-1)*(H-22)/(MAX-1),L=a[a.length-1];
  const pts=a.map((e,i)=>x(i).toFixed(1)+','+y(e[2]).toFixed(1)).join(' ');
  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${G[g].n} 최근 ${a.length}판의 단계, 최근 ${L[2]}단계">
- <line x1="8" x2="${W-24}" y1="${y(1)}" y2="${y(1)}" stroke="#1d1a16" stroke-opacity=".3"/><line x1="8" x2="${W-24}" y1="${y(MAX)}" y2="${y(MAX)}" stroke="#1d1a16" stroke-opacity=".3"/>
+ <line x1="8" x2="${W-24}" y1="${y(1)}" y2="${y(1)}" stroke="currentColor" stroke-opacity=".3"/><line x1="8" x2="${W-24}" y1="${y(MAX)}" y2="${y(MAX)}" stroke="currentColor" stroke-opacity=".3"/>
  <text x="${W-18}" y="${y(1)+4}">1</text><text x="${W-18}" y="${y(MAX)+4}">10</text>
- <polyline points="${pts}" fill="none" stroke="#1d1a16" stroke-width="2" stroke-linejoin="round"/>
- ${a.map((e,i)=>{const d=new Date(e[0]),t=`${d.getMonth()+1}월 ${d.getDate()}일, ${e[2]}단계, 정확도 ${e[3]}%`;return `<g class="pt" data-t="${t}"><circle cx="${x(i)}" cy="${y(e[2])}" r="12" fill="transparent"/><circle cx="${x(i)}" cy="${y(e[2])}" r="4" fill="#1d1a16" stroke="#fff" stroke-width="2"/></g>`}).join('')}</svg>`;
+ <polyline points="${pts}" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>
+ ${a.map((e,i)=>{const d=new Date(e[0]),t=`${d.getMonth()+1}월 ${d.getDate()}일, ${e[2]}단계, 정확도 ${e[3]}%`;return `<g class="pt" data-t="${t}"><circle cx="${x(i)}" cy="${y(e[2])}" r="12" fill="transparent"/><circle cx="${x(i)}" cy="${y(e[2])}" r="4" fill="currentColor" stroke-width="2"/></g>`}).join('')}</svg>`;
 }
 function records(){
  view='records';sel=null;ground(null);paint();chips();
@@ -453,7 +433,7 @@ parietal(L){const turns=L<4?4:8,limit=Math.round((16-L)*A().slow);
   body.innerHTML=`<div class="shapes"><canvas id="a" width="200" height="200"></canvas></div><p style="margin:8px">돌리기만 한 것은? (${limit}초)</p><div class="pick">${[0,1,2,3].map(i=>`<button aria-label="${i+1}번"><canvas width="200" height="200"></canvas></button>`).join('')}</div>`;
   drawShape($('#a'),s,a0,false);
   body.querySelectorAll('.pick button').forEach((b,i)=>{const k=i===right?0:i<right?i+1:i;drawShape(b.firstChild,s,a0+angs[k]*2*Math.PI/turns,i!==right);
-   b.onclick=()=>{body.querySelectorAll('.pick button')[right].style.outline='5px solid var(--rc)';answer(i===right)}});
+   b.onclick=()=>{body.querySelectorAll('.pick button')[right].style.outline='6px solid var(--fg)';answer(i===right)}});
   later(()=>answer(false,'시간이 지났어요'),limit*1000)})},
 speed(L){const ms=[800,620,480,370,280,210,160,120,90,60][L-1]*A().slow,noise=Math.min(7,(L-1)>>0);
  const pos=i=>{const a=i*Math.PI/4;return `left:${50+40*Math.sin(a)}%;top:${50-40*Math.cos(a)}%`};
@@ -470,7 +450,7 @@ speed(L){const ms=[800,620,480,370,280,210,160,120,90,60][L-1]*A().slow,noise=Ma
 occipital(L){const n=Math.min(6,2+Math.ceil(L/2)),diff=Math.max(3,21-2*L);
  rounds(10,answer=>{const odd=rnd(n*n),h=rnd(360);
   body.innerHTML=`<div class="grid" style="grid-template-columns:repeat(${n},1fr)">${Array.from({length:n*n},(_,i)=>`<button aria-label="${i+1}번 칸" style="background:hsl(${h} 60% ${50+(i===odd?diff:0)}%);border:0"></button>`).join('')}</div>`;
-  const c=body.querySelectorAll('.grid button');const show=()=>c[odd].style.outline='4px solid var(--ink)';
+  const c=body.querySelectorAll('.grid button');const show=()=>c[odd].style.outline='5px solid var(--fg)';
   c.forEach((b,i)=>b.onclick=()=>{show();answer(i===odd)});later(()=>{show();answer(false,'시간이 지났어요')},8000*A().slow)})},
 temporal(L){const n=5+L-A().less*2,all=shuffle([...WORDS]),target=all.slice(0,n),mixed=shuffle(all.slice(0,n*2));let t=Math.round(n*1.3*A().slow);
  stat(`외우세요, ${t}초`);body.innerHTML=`<div class="words">${target.map(w=>`<span>${w}</span>`).join('')}</div>`;
@@ -496,9 +476,9 @@ hippocampus(L){const k=2+L-A().less,n=L<4?4:L<8?5:6;
 
 applyAge();intro();today();if(!age)askAge(true);
 chips();
-if(!window.THREE||!window.WebGLRenderingContext)$('#stage').style.height='auto';
-if(window.THREE){try{init3D()}catch(e){$('#hint').textContent='이 기기에서는 3D를 표시할 수 없어요. 그림 자리의 이름을 눌러 부위를 골라주세요.'}}
-else $('#hint').textContent='3D를 불러오지 못했어요. 그림 자리의 이름을 눌러 부위를 골라주세요.';
+if(!window.THREE)$('#stage').style.height='auto';
+if(window.THREE){try{init3D()}catch(e){$('#hint').textContent='이 기기에서는 3D를 표시할 수 없어요. 아래 이름을 눌러 부위를 골라주세요.'}}
+else $('#hint').textContent='3D를 불러오지 못했어요. 아래 이름을 눌러 부위를 골라주세요.';
 </script>
 </body>
 </html>
