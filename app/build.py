@@ -8,9 +8,10 @@ html, a = re.subn(r'<link rel="stylesheet" href="https://fonts\.googleapis\.com[
 html, b = re.subn(r'<script src="https://cdnjs[^>]*three\.min\.js">', '<script src="three.min.js">', html)
 html, c = re.subn(r'<meta name="claude:search"[^>]*>\n?', '', html)
 assert (a, b) == (1, 1) and 'https://' not in html, '바깥 주소가 남아 있다'
+html = html.replace('<meta charset="utf-8">', '<meta charset="utf-8"><script src="keep.js"></script>', 1)
 i = html.rindex('</body>'); html = html[:i] + '<script src="app.js"></script>\n' + html[i:]
 (SITE / 'index.html').write_text(html, 'utf-8')
-for f in ('app.js', 'app.css', 'privacy.html'): shutil.copy(HERE / f, SITE)
+for f in ('app.js', 'app.css', 'privacy.html', 'keep.js'): shutil.copy(HERE / f, SITE)
 shutil.copy(NM / 'three/build/three.min.js', SITE)
 css = ''
 for name, ws in (('do-hyeon', (400,)), ('jua', (400,)), ('ibm-plex-sans-kr', (400, 600, 700))):

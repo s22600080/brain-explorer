@@ -22,3 +22,14 @@
 ## 알아둘 점
 
 뇌 모양과 부위 경계는 이해를 돕기 위해 단순화한 것입니다. 연습한 과제의 실력은 늘 수 있지만 지능 향상이나 치매 예방을 보장하지 않으며, 의료용 검사가 아닙니다.
+
+## 안드로이드 앱
+
+`app/`에 있습니다. `index.html`을 그대로 쓰고, 3D 라이브러리와 글꼴을 안에 담아 인터넷 없이 켜집니다.
+
+```bash
+npm i --prefix app/fonts && python app/build.py   # app/android/site 만들기
+gradle -p app/android assembleDebug
+```
+
+GitHub가 올릴 때마다 안드로이드 14와 16 가상 폰에서 써 보고, 서명 안 된 앱을 `app-build` 가지에 둡니다. 스토어 문구는 [docs/STORE.md](docs/STORE.md)에 있습니다.

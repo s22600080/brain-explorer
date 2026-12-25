@@ -9,7 +9,8 @@ addEventListener('brain:back',()=>{if($('#game').classList.contains('on'))closeG
 /* 전화가 오거나 다른 앱으로 가면 하던 판을 처음으로 돌린다. 안 본 사이에 틀리지 않게. */
 let playing=false;const run=begin;begin=g=>{playing=true;run(g)};
 const fin=end;end=(a,b)=>{playing=false;fin(a,b);tell()};
-document.addEventListener('visibilitychange',()=>{if(document.hidden&&playing&&$('#game').classList.contains('on')){playing=false;openGame(cur)}});
+const pause=()=>{if(playing&&$('#game').classList.contains('on')){playing=false;openGame(cur)}};
+document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});addEventListener('brain:leave',pause);
 /* 오늘의 세 게임을 마친 날에는 알림을 보내지 않는다 */
 const z=n=>String(n).padStart(2,'0'),tell=()=>{const d=new Date();P?.done(playedOn(dayKey(d.getTime())).size>=3?`${d.getFullYear()}-${z(d.getMonth()+1)}-${z(d.getDate())}`:'')};
 /* 부위를 고르면 설명이 보이게 내려간다 */

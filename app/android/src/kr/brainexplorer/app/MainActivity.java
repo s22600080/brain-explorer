@@ -234,6 +234,7 @@ public class MainActivity extends Activity {
         super.onResume();
         if (web != null) {
             web.onResume();
+            tell("brain:leave"); // 다녀온 사이에 게임이 흘러가지 않았게 처음으로 돌린다
             tell("focus");
         }
         Reminder.prefs(this).edit().putLong("opened", System.currentTimeMillis()).apply();
@@ -361,6 +362,17 @@ public class MainActivity extends Activity {
                 int icons = View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR | View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR;
                 v.setSystemUiVisibility(light ? v.getSystemUiVisibility() | icons : v.getSystemUiVisibility() & ~icons);
             });
+        }
+
+        /** 웹 저장소를 통째로 베껴 둔다. keep.js와 짝이다. */
+        @JavascriptInterface
+        public void keep(String json) {
+            Reminder.prefs(MainActivity.this).edit().putString("web", json).apply();
+        }
+
+        @JavascriptInterface
+        public String kept() {
+            return Reminder.prefs(MainActivity.this).getString("web", "");
         }
 
         @JavascriptInterface
