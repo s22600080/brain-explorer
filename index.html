@@ -32,7 +32,7 @@ main>section{align-self:start;position:sticky;top:0}
 #stage canvas{display:block;width:100%;height:100%;touch-action:pan-y;cursor:grab}#stage canvas:active{cursor:grabbing}
 #chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
 #chips button{padding:0 14px}#chips button[aria-pressed=true]{outline:4px solid var(--fg);outline-offset:2px}
-#tools{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;margin-top:8px;font-size:.95rem}#tools button[aria-pressed=true]{font-weight:700;text-decoration-thickness:3px}
+#tools{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;margin-top:8px;font-size:1rem}#tools button[aria-pressed=true]{font-weight:700;text-decoration-thickness:3px}
 #panel{padding-block:16px}
 #panel h2{font:400 clamp(2.8rem,5.2vw,4.8rem)/1.05 var(--show);margin-bottom:12px}:root[data-age=senior] #panel h2{font-weight:700;font-size:clamp(2.2rem,3.6vw,3.2rem)}
 .lead{font-size:1.15rem;line-height:1.65}.where{margin-top:6px}
@@ -46,7 +46,7 @@ details{margin-top:20px}summary{cursor:pointer;font-weight:700;min-height:44px;d
 #today>div{max-width:1320px;margin:auto;display:grid;grid-template-columns:auto repeat(3,minmax(0,1fr));gap:12px 18px;align-items:center}
 #today h2{font:400 1.4rem/1.2 var(--show);padding-right:14px}:root[data-age=senior] #today h2{font-weight:700;font-size:1.05rem}#today h2 small{display:block;font:400 .95rem/1.5 "IBM Plex Sans KR",sans-serif}
 #today button{padding:9px 14px;line-height:1.35}#today button b{display:block}#today button small{font-weight:400;font-size:.875rem}#today .did{--c:#cfcac4}
-@media(max-width:860px){main{grid-template-columns:minmax(0,1fr)}main>section{position:static}#stage{height:clamp(280px,44vh,480px)}
+@media(max-width:860px){main{grid-template-columns:minmax(0,1fr)}main>section{position:static}#stage{height:clamp(200px,33vh,420px)}
 #today>div{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}#today h2{grid-column:1/-1;display:flex;justify-content:space-between;align-items:baseline}#today button{padding:9px 8px;align-self:stretch}}
 @media(max-width:520px){#chips{gap:6px}#chips button{padding:0 11px;font-size:.95rem}#hint{display:none}}
 </style>
@@ -286,7 +286,7 @@ x:'정확도 60%를 넘으면 완료예요. 연습한 과제는 늘 수 있지�
 const ground=k=>{const e=document.documentElement.style;e.setProperty('--rg',k?R[k].g:'#c9efe6');e.setProperty('--dk',k?R[k].k:'#0c4f49');e.setProperty('--rc',k?R[k].c:'#ffd35c')};
 function intro(){view='intro';sel=null;ground(null);paint();
  $('#panel').innerHTML=`<h2>${age==='kid'?'뇌를 빙글빙글 돌려봐요':'뇌를 돌려보세요'}</h2><p class="lead">${age==='kid'?'궁금한 색을 톡 누르면 뇌 대장이 나와요.':'궁금한 부위를 누르면 무슨 일을 하는 곳인지 알려드려요.'} 바로 게임부터 해도 돼요.</p><button class="go play" id="first">오늘의 게임 시작</button>`;
- $('#first').onclick=()=>{const p=playedOn(dayKey(Date.now())),t=todays(),g=t.find(x=>!p.has(x))||t[0];select(G[g].r,true,g)}}
+ $('#first').onclick=()=>{const p=playedOn(dayKey(Date.now())),t=todays(),g=t.find(x=>!p.has(x))||t[0];startGame(g)}}
 function applyAge(){if(age)document.documentElement.dataset.age=age;$('#who').textContent=age?`나이대: ${A().n}`:'나이대 고르기'}
 function setAge(a){age=a;store.set('age',a);claim();store.set('log',log);applyAge();askAge(false);intro();today();chips();paint();sync();$('#who').focus()}
 function askAge(on){$('#age').classList.toggle('on',on);$('main').inert=$('#today').inert=on;$('#agex').hidden=!age;if(on)$('#age .ages button').focus()}
@@ -333,7 +333,9 @@ function today(){
  $('#today').innerHTML=`<div><h2><span>${n===3?'오늘은 다 했어요':'오늘의 세 게임'}</span><small>연속 ${s}일</small></h2>${t.map(g=>`<button data-g="${g}" style="--c:${R[G[g].r].c}" class="${p.has(g)?'did':''}"><b>${G[g].n}</b><small>${p.has(g)?'했어요':R[G[g].r].n}</small></button>`).join('')}</div>`;
 }
 $('#rec').onclick=()=>records();
-$('#today').onclick=e=>{const b=e.target.closest('[data-g]');if(b)select(G[b.dataset.g].r,true,b.dataset.g)};
+$('#today').onclick=e=>{const b=e.target.closest('[data-g]');if(b)startGame(b.dataset.g)};
+/* 게임 이름을 눌렀으면 바로 게임을 연다. 끝내고 나오면 그 부위 설명이 보인다 */
+function startGame(g){select(G[g].r,true,g);openGame(g)}
 
 /* ---------- 설명 패널 ---------- */
 const views3={prefrontal:[-.6,.15],motor:[-1.4,.55],parietal:[-2.2,.55],occipital:[2.8,.1],temporal:[-1.57,0],cerebellum:[2.6,-.15],hippocampus:[-1.57,.1]};
@@ -409,7 +411,7 @@ function end(good,total){
 function rounds(n,ask){let i=0,good=0;
  (function go(){stop();if(i>=n)return end(good,n);let done=false;
   stat(`${i+1} / ${n}, ${good}개 맞힘`);
-  ask((ok,msg,wait=750)=>{if(done)return;done=true;stop();i++;if(ok)good++;stat(msg||(ok?'맞았어요':'틀렸어요'));later(go,wait)})})()}
+  ask((ok,msg,wait=750)=>{if(done)return;done=true;stop();i++;if(ok)good++;stat(msg||(ok?'맞았어요':'틀렸어요'));later(go,ok?wait:Math.max(1200,wait)*A().slow)})})()}
 const SH=[[[1,0],[2,0],[0,1],[1,1],[1,2]],[[0,0],[0,1],[0,2],[0,3],[1,3]],[[1,0],[1,1],[1,2],[0,2],[0,3]],[[0,0],[1,0],[0,1],[1,1],[0,2]],[[1,0],[0,1],[1,1],[1,2],[1,3]]];
 function drawShape(c,s,ang,flip){const x=c.getContext('2d');x.translate(100,100);x.rotate(ang);if(flip)x.scale(-1,1);
  const cx=(Math.max(...s.map(p=>p[0]))+1)/2,cy=(Math.max(...s.map(p=>p[1]))+1)/2;
@@ -529,7 +531,7 @@ path(L){const n=L<3?3:L<7?4:5,len=Math.min(n*n-2,3+L-A().less),step=(620-30*L)*A
   p.forEach((j,q)=>later(()=>on(j,q),400+q*step));
   later(()=>{c.forEach(b=>{b.style.background='';b.textContent=''});c[p[0]].textContent='출발';open=true;stat(`출발부터 ${len}칸을 따라가세요`)},400+len*step+700*A().slow);
   c.forEach((b,j)=>b.onclick=()=>{if(!open||p.indexOf(j)>-1&&p.indexOf(j)<i)return;if(j===p[i]){on(j,i);if(++i===len){open=false;answer(true)}}
-   else{open=false;b.style.background='#666';p.forEach(on);answer(false,'아쉬워요. 이 길이었어요',1700)}})})}
+   else{open=false;b.style.background='#666';p.forEach(on);answer(false,'아쉬워요. 이 길이었어요',2400)}})})}
 };
 
 applyAge();intro();today();if(!age)askAge(true);
