@@ -41,7 +41,7 @@ main>section{align-self:start;position:sticky;top:0}
 .gm p{margin-top:8px;font-size:.95rem}
 details{margin-top:20px}summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center;text-decoration:underline;text-underline-offset:5px}
 #panel ul{list-style:none}.note{font-size:.85rem;margin-top:8px}
-.rec{padding:12px 0}.rec svg{width:100%;max-width:420px;display:block;margin-top:6px}.rec text{fill:currentColor;font-size:12px}.pt{cursor:pointer}
+#tip{min-height:1.6em}.rec{padding:12px 0}.rec svg{width:100%;max-width:420px;display:block;margin-top:6px}.rec text{fill:currentColor;font-size:12px}.pt{cursor:pointer}
 #today{background:rgb(0 0 0/.2);padding:16px clamp(16px,3vw,40px)}:root[data-age=kid] #today,:root[data-age=senior] #today{background:rgb(0 0 0/.07)}
 #today>div{max-width:1320px;margin:auto;display:grid;grid-template-columns:auto repeat(3,minmax(0,1fr));gap:12px 18px;align-items:center}
 #today h2{font:400 1.4rem/1.2 var(--show);padding-right:14px}:root[data-age=senior] #today h2{font-weight:700;font-size:1.05rem}#today h2 small{display:block;font:400 .95rem/1.5 "IBM Plex Sans KR",sans-serif}
@@ -281,18 +281,23 @@ const A=()=>AGE[age]||AGE.adult;
 const say=k=>({...R[k],...(age==='kid'?KID[k]:TIPS[age]?{t:TIPS[age][k]}:{})});
 const help=g=>age==='kid'?KIDH[g]:G[g].h;
 const NOTE={kid:'열 번 중 여섯 번 맞히면 완료예요. 틀려도 괜찮아요.',
-senior:'정확도 60%를 넘으면 완료예요. 게임 점수로 기억력 상태를 판단할 수는 없어요. 걱정되는 점이 있으면 병원이나 가까운 치매안심센터에서 상담해 보세요.',
-x:'정확도 60%를 넘으면 완료예요. 연습한 과제는 늘 수 있지만, 지능이 오른다고 보장하지는 않아요.'};
+senior:'정확도 60% 이상이면 완료예요. 게임 점수로 기억력 상태를 판단할 수는 없어요. 걱정되는 점이 있으면 병원이나 가까운 치매안심센터에서 상담해 보세요.',
+x:'정확도 60% 이상이면 완료예요. 연습한 과제는 늘 수 있지만, 지능이 오른다고 보장하지는 않아요.'};
 const ground=k=>{const e=document.documentElement.style;e.setProperty('--rg',k?R[k].g:'#c9efe6');e.setProperty('--dk',k?R[k].k:'#0c4f49');e.setProperty('--rc',k?R[k].c:'#ffd35c')};
+/* 처음 화면으로. 뒤로 가기로도 온다: 처음 화면이 아닐 때만 발자국을 하나 남겨 두고, 뒤로 가면 한 겹씩 닫는다 */
+function home(){intro();chips();scrollTo(0,0)}
+const HOME='<button class="txt" data-home>‹ 처음 화면</button>';
+const step=()=>{if(!(history.state&&history.state.in))history.pushState({in:1},'')};
+addEventListener('popstate',()=>{if($('#game').classList.contains('on')){closeGame();step()}else if(age&&$('#age').classList.contains('on')){askAge(false);if(view!=='intro')step()}else if(view!=='intro')home()});
 function intro(){view='intro';sel=null;ground(null);paint();
- $('#panel').innerHTML=`<h2>${age==='kid'?'뇌를 빙글빙글 돌려봐요':'뇌를 돌려보세요'}</h2><p class="lead">${age==='kid'?'궁금한 색을 톡 누르면 뇌 대장이 나와요.':'궁금한 부위를 누르면 무슨 일을 하는 곳인지 알려드려요.'} 바로 게임부터 해도 돼요.</p><button class="go play" id="first">오늘의 게임 시작</button>`;
+ $('#panel').innerHTML=`<h2>${no3d?'어디가 궁금해요?':age==='kid'?'뇌를 빙글빙글 돌려봐요':'뇌를 돌려보세요'}</h2><p class="lead">${age==='kid'?'궁금한 색을 톡 누르면 뇌 대장이 나와요.':'궁금한 부위를 누르면 무슨 일을 하는 곳인지 알려드려요.'} 바로 게임부터 해도 돼요.</p><button class="go play" id="first">${todays().every(x=>playedOn(dayKey(Date.now())).has(x))?'한 판 더 하기':'오늘의 게임 시작'}</button>`;
  $('#first').onclick=()=>{const p=playedOn(dayKey(Date.now())),t=todays(),g=t.find(x=>!p.has(x))||t[0];startGame(g)}}
 function applyAge(){if(age)document.documentElement.dataset.age=age;$('#who').textContent=age?`나이대: ${A().n}`:'나이대 고르기'}
 function setAge(a){age=a;store.set('age',a);claim();store.set('log',log);applyAge();askAge(false);intro();today();chips();paint();sync();$('#who').focus()}
 function askAge(on){$('#age').classList.toggle('on',on);$('main').inert=$('#today').inert=on;$('#agex').hidden=!age;if(on)$('#age .ages button').focus()}
 $('#age .ages').innerHTML=Object.entries(AGE).map(([k,v])=>`<button data-a="${k}" style="--b:${v.b}"><b>${v.n}</b><span>${v.s}</span></button>`).join('');
 $('#age .ages').onclick=e=>{const b=e.target.closest('button');if(b)setAge(b.dataset.a)};
-$('#agex').onclick=()=>askAge(false);$('#who').onclick=()=>askAge(true);
+$('#agex').onclick=()=>askAge(false);$('#who').onclick=()=>{askAge(true);step()};
 
 /* ---------- 기록: 한 판 = [시각, 게임, 단계, 정확도(0~100), 다음 단계] ---------- */
 let log=[];
@@ -339,19 +344,19 @@ function startGame(g){select(G[g].r,true,g);openGame(g)}
 
 /* ---------- 설명 패널 ---------- */
 const views3={prefrontal:[-.6,.15],motor:[-1.4,.55],parietal:[-2.2,.55],occipital:[2.8,.1],temporal:[-1.57,0],cerebellum:[2.6,-.15],hippocampus:[-1.57,.1]};
-let view='intro';
+let view='intro',no3d=false;
 function chips(){
  $('#chips').innerHTML=ids.map(k=>`<button data-r="${k}" aria-pressed="${k===sel}" style="--c:${R[k].c}">${age==='kid'?KID[k].a:R[k].n}${passed(k)?' ✓':''}</button>`).join('');
 }
 $('#chips').onclick=e=>{const b=e.target.closest('button');if(b)select(b.dataset.r,true)};
 function select(k,turn,first){
- sel=k;view='region';const r=say(k);ground(k);if(turn)setView(...views3[k]);paint();chips();
+ sel=k;view='region';step();const r=say(k);ground(k);if(turn)setView(...views3[k]);paint();chips();
  const gs=gids.filter(g=>G[g].r===k);if(first)gs.sort((a,b)=>(b===first)-(a===first));
- $('#panel').innerHTML=`<h2>${r.a||r.n}</h2><p class="lead">${r.d}</p><p class="where">${r.a?`어른들은 ${r.n}${'엽역'.includes(r.n.slice(-1))?'이라고':'라고'} 불러요. `:''}${r.w}${age==='kid'?'':'에 있어요'}.</p>
+ $('#panel').innerHTML=`${HOME}<h2>${r.a||r.n}</h2><p class="lead">${r.d}</p><p class="where">${r.a?`어른들은 ${r.n}${'엽역'.includes(r.n.slice(-1))?'이라고':'라고'} 불러요. `:''}${r.w}${age==='kid'?'':'에 있어요'}.</p>
  ${gs.map(g=>`<div class="gm"><button class="go play" data-play="${g}"><b>${G[g].n}</b><span>${level(g)}단계 시작</span></button><p>${help(g)}</p></div>`).join('')}
  <details><summary>${age==='kid'?'집에서 놀면서 해보기':'게임 말고 생활에서 해보기'}</summary><ul>${r.t.map(t=>`<li>${t}</li>`).join('')}</ul></details><p class="note">${NOTE[age]||NOTE.x}</p>`;
 }
-$('#panel').onclick=e=>{const b=e.target.closest('[data-play]');if(b)openGame(b.dataset.play)};
+$('#panel').onclick=e=>{if(e.target.closest('[data-home]')){if(history.state&&history.state.in)history.back();else home();return}const b=e.target.closest('[data-play]');if(b)openGame(b.dataset.play)};
 
 /* ---------- 내 기록 ---------- */
 function chart(g){
@@ -365,12 +370,12 @@ function chart(g){
  ${a.map((e,i)=>{const d=new Date(e[0]),t=`${d.getMonth()+1}월 ${d.getDate()}일, ${e[2]}단계, 정확도 ${e[3]}%`;return `<g class="pt" data-t="${t}"><circle cx="${x(i)}" cy="${y(e[2])}" r="12" fill="transparent"/><circle cx="${x(i)}" cy="${y(e[2])}" r="4" fill="currentColor" stroke-width="2"/></g>`}).join('')}</svg>`;
 }
 function records(){
- view='records';sel=null;ground(null);paint();chips();
- $('#panel').innerHTML=`<h2>${A().n} 기록</h2><p class="where">부위 ${ids.length}곳 중 ${ids.filter(passed).length}곳 완료, 지금까지 ${mine().filter(e=>e[0]>1e6).length}판</p>
+ view='records';sel=null;step();ground(null);paint();chips();
+ $('#panel').innerHTML=`${HOME}<h2>${A().n} 기록</h2><p class="where">부위 ${ids.length}곳 중 ${ids.filter(passed).length}곳 완료, 지금까지 ${mine().filter(e=>e[0]>1e6).length}판</p>
  <p>하루에 서로 다른 게임 3개를 하면 연속 기록이 이어져요. 아래는 최근 20판의 단계예요.</p><p id="tip" class="where" aria-live="off">점을 누르면 날짜와 정확도가 나와요.</p>
- ${gids.map(g=>{const a=plays(g);return `<div class="rec"><b>${G[g].n}</b> <small>${a.length?'최고 '+Math.max(...a.map(e=>e[2]))+'단계, ':''}다음 판 ${level(g)}단계</small>${chart(g)}</div>`}).join('')}
+ ${[...gids].sort((a,b)=>!!plays(b).length-!!plays(a).length).map(g=>{const a=plays(g);return `<div class="rec"><b>${G[g].n}</b> <small>${a.length?'최고 '+Math.max(...a.map(e=>e[2]))+'단계, ':''}다음 판 ${level(g)}단계</small>${chart(g)}</div>`}).join('')}
  <p class="note" id="saved"></p>`;saveNote();linkBox();
- $('#panel').querySelectorAll('.pt').forEach(p=>p.onpointerenter=p.onclick=()=>$('#tip').textContent=p.dataset.t);
+ $('#panel').querySelectorAll('.pt').forEach(p=>p.onpointerenter=p.onclick=()=>{const t=$('#tip');t.textContent=p.dataset.t;p.closest('.rec').append(t)});
  if(innerWidth<=860)$('#panel').scrollIntoView();
 }
 function refresh(){today();chips();if($('#game').classList.contains('on'))return;if(view==='records')records();else if(sel)select(sel,false);else intro()}
@@ -400,12 +405,12 @@ function end(good,total){
  log=merge(log,[[Date.now(),g,l,Math.round(acc*100),nx,age||'adult']]);store.set('log',log);sync();today();chips();
  const p=playedOn(dayKey(Date.now())),t=todays(),left=t.find(x=>!p.has(x)),un=ids.find(r=>!passed(r));
  const next=left||(un&&gids.find(x=>G[x].r===un&&x!==g));
- stat(ok?'잘했어요!':`${age==='kid'?'괜찮아요! 한 번 더 해볼까요?':'조금만 더! 60%를 넘으면 완료예요'}`);
- body.innerHTML=`<div class="big">${good} / ${total}</div><p>${nx>l?`다음 판은 ${nx}단계`:nx<l?`다음 판은 ${nx}단계로 조금 쉽게`:`다음 판도 ${nx}단계`}</p>
+ stat(ok?'잘했어요!':`${age==='kid'?'괜찮아요! 한 번 더 해볼까요?':'조금만 더! 60% 이상이면 완료예요'}`);
+ body.innerHTML=`<div class="big" style="white-space:nowrap;font-size:clamp(3.2rem,17vw,5.5rem)">${good} / ${total}</div><p>${nx>l?`다음 판은 ${nx}단계`:nx<l?`다음 판은 ${nx}단계로 조금 쉽게`:`다음 판도 ${nx}단계`}</p>
  ${!left&&t.includes(g)?'<p>오늘의 3게임을 모두 했어요!</p>':''}
  <div class="row"><button id="again" class="alt">다시 하기</button><button id="nx" class="go">${next?`다음: ${age==='kid'?KID[G[next].r].a+' 만나기':R[G[next].r].n+' 알아보기'}`:'뇌로 돌아가기'}</button></div>`;
  $('#again').onclick=()=>begin(g);
- $('#nx').onclick=()=>{closeGame();if(next)select(G[next].r,true,next)};
+ $('#nx').onclick=()=>{closeGame();if(next){select(G[next].r,true,next);scrollTo(0,0)}else home()};
 }
 /* 문제 n개를 차례로 내는 공통 진행 */
 function rounds(n,ask){let i=0,good=0;
@@ -463,7 +468,7 @@ speed(L){const ms=[800,620,480,370,280,210,160,120,90,60][L-1]*A().slow,noise=Ma
        answer(a&&z,a&&z?'':a?'별 위치가 달라요':z?'가운데 모양이 달라요':'둘 다 달라요',900)})})},200)},ms)},900)})},
 occipital(L){const n=Math.min(6,2+Math.ceil(L/2)),diff=Math.max(3,21-2*L);
  rounds(10,answer=>{const odd=rnd(n*n),h=rnd(360);
-  body.innerHTML=`<div class="grid" style="grid-template-columns:repeat(${n},1fr)">${Array.from({length:n*n},(_,i)=>`<button aria-label="${i+1}번 칸" style="background:hsl(${h} 60% ${50+(i===odd?diff:0)}%);border:0"></button>`).join('')}</div>`;
+  body.innerHTML=`<p style="margin-bottom:10px">색이 다른 한 칸은? (${Math.round(8*A().slow)}초)</p><div class="grid" style="grid-template-columns:repeat(${n},1fr)">${Array.from({length:n*n},(_,i)=>`<button aria-label="${i+1}번 칸" style="background:hsl(${h} 60% ${50+(i===odd?diff:0)}%);border:0"></button>`).join('')}</div>`;
   const c=body.querySelectorAll('.grid button');const show=()=>c[odd].style.outline='5px solid var(--fg)';
   c.forEach((b,i)=>b.onclick=()=>{show();answer(i===odd)});later(()=>{show();answer(false,'시간이 지났어요')},8000*A().slow)})},
 temporal(L){const n=5+L-A().less*2,all=shuffle([...WORDS]),target=all.slice(0,n),mixed=shuffle(all.slice(0,n*2));let t=Math.round(n*1.3*A().slow);
@@ -536,9 +541,8 @@ path(L){const n=L<3?3:L<7?4:5,len=Math.min(n*n-2,3+L-A().less),step=(620-30*L)*A
 
 applyAge();intro();today();if(!age)askAge(true);
 chips();
-if(!window.THREE)$('#stage').style.height='auto';
-if(window.THREE){try{init3D()}catch(e){$('#hint').textContent='이 기기에서는 3D를 표시할 수 없어요. 아래 이름을 눌러 부위를 골라주세요.'}}
-else $('#hint').textContent='3D를 불러오지 못했어요. 아래 이름을 눌러 부위를 골라주세요.';
+if(window.THREE){try{init3D()}catch(e){flat('이 기기에서는 뇌 그림을 표시할 수 없어요.')}}else flat('뇌 그림을 불러오지 못했어요.');
+function flat(t){no3d=true;$('#stage').style.height='auto';$('#tools').innerHTML='<span></span>';$('#tools span').textContent=t+' 위의 이름을 눌러 부위를 골라 주세요.';if(view==='intro')intro()}
 </script>
 </body>
 </html>
