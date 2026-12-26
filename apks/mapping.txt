@@ -1,0 +1,490 @@
+# compiler: R8
+# compiler_version: 8.13.6
+# min_api: 26
+# common_typos_disable
+# {"id":"com.android.tools.r8.mapping","version":"2.2"}
+# pg_map_id: f0b485a0522e725b0e6023506952a20c016d5b082956faad7c75a3fdfb276012
+# pg_map_hash: SHA-256 f0b485a0522e725b0e6023506952a20c016d5b082956faad7c75a3fdfb276012
+kr.brainexplorer.app.MainActivity -> kr.brainexplorer.app.MainActivity:
+# {"id":"sourceFile","fileName":"MainActivity.java"}
+    android.widget.FrameLayout root -> a
+    android.webkit.WebView web -> b
+    android.webkit.ValueCallback picking -> c
+    byte[] saving -> d
+    boolean denied -> e
+    boolean canBack -> f
+    android.window.OnBackInvokedCallback back -> g
+      # {"id":"com.android.tools.r8.residualsignature","signature":"La/h;"}
+    int $r8$clinit -> h
+      # {"id":"com.android.tools.r8.synthesized"}
+    1:4:void <init>():43:43 -> <init>
+    1:6:void watchBack():189:189 -> a
+      # {"id":"com.android.tools.r8.residualsignature","signature":"(Lkr/brainexplorer/app/MainActivity;)V"}
+    7:11:void watchBack():189:189 -> a
+    12:19:void watchBack():190:190 -> a
+    20:26:void watchBack():191:191 -> a
+    27:38:void watchBack():192:192 -> a
+    39:42:void watchBack():193:193 -> a
+    43:52:void watchBack():194:194 -> a
+    53:55:void watchBack():195:195 -> a
+    1:5:void goBack():207:207 -> b
+    6:47:void goBack():208:208 -> b
+    48:53:void goBack():209:209 -> b
+    1:10:void start():112:112 -> c
+    11:17:void start():113:113 -> c
+    18:24:void start():114:114 -> c
+    25:27:void start():115:115 -> c
+    28:31:void start():116:116 -> c
+    32:34:void start():117:117 -> c
+    35:37:void start():118:118 -> c
+    38:45:void start():119:119 -> c
+    46:65:void textSize(android.content.res.Configuration):216:216 -> c
+    46:65:void start():119 -> c
+    66:68:void start():120:120 -> c
+    69:80:void start():121:121 -> c
+    81:90:void start():122:122 -> c
+    91:100:void start():157:157 -> c
+    101:114:void start():182:182 -> c
+    1:28:void tell(java.lang.String):267:267 -> d
+    1:9:void onActivityResult(int,int,android.content.Intent):297:297 -> onActivityResult
+    10:18:void onActivityResult(int,int,android.content.Intent):298:298 -> onActivityResult
+    19:26:void onActivityResult(int,int,android.content.Intent):299:299 -> onActivityResult
+    27:34:void onActivityResult(int,int,android.content.Intent):300:300 -> onActivityResult
+    35:42:void onActivityResult(int,int,android.content.Intent):301:301 -> onActivityResult
+    43:44:void onActivityResult(int,int,android.content.Intent):303:303 -> onActivityResult
+    45:46:void onActivityResult(int,int,android.content.Intent):304:304 -> onActivityResult
+    47:56:void onActivityResult(int,int,android.content.Intent):305:305 -> onActivityResult
+    57:60:void onActivityResult(int,int,android.content.Intent):319:319 -> onActivityResult
+    1:8:void onBackPressed():202:202 -> onBackPressed
+    9:12:void onBackPressed():203:203 -> onBackPressed
+    1:3:void onConfigurationChanged(android.content.res.Configuration):221:221 -> onConfigurationChanged
+    4:24:void textSize(android.content.res.Configuration):216:216 -> onConfigurationChanged
+    4:24:void onConfigurationChanged(android.content.res.Configuration):222 -> onConfigurationChanged
+    1:3:void onCreate(android.os.Bundle):57:57 -> onCreate
+    4:13:void onCreate(android.os.Bundle):58:58 -> onCreate
+    14:20:void onCreate(android.os.Bundle):59:59 -> onCreate
+    21:25:void onCreate(android.os.Bundle):60:60 -> onCreate
+    26:31:void onCreate(android.os.Bundle):61:61 -> onCreate
+    32:41:void onCreate(android.os.Bundle):63:63 -> onCreate
+    42:48:void onCreate(android.os.Bundle):69:69 -> onCreate
+    49:50:void onCreate(android.os.Bundle):70:70 -> onCreate
+    51:71:int major(java.lang.String):81:81 -> onCreate
+    51:71:void onCreate(android.os.Bundle):70 -> onCreate
+    72:76:void onCreate(android.os.Bundle):74:74 -> onCreate
+    77:94:void onCreate(android.os.Bundle):75:75 -> onCreate
+    95:98:java.lang.String target(android.content.Intent):106:106 -> onCreate
+    95:98:void onCreate(android.os.Bundle):75 -> onCreate
+    99:111:java.lang.String target(android.content.Intent):107:107 -> onCreate
+    99:111:void onCreate(android.os.Bundle):75 -> onCreate
+    112:116:void onCreate(android.os.Bundle):75:75 -> onCreate
+    117:120:void onCreate(android.os.Bundle):76:76 -> onCreate
+    121:134:void tooOld():88:88 -> onCreate
+    121:134:void onCreate(android.os.Bundle):71 -> onCreate
+    135:140:void tooOld():89:89 -> onCreate
+    135:140:void onCreate(android.os.Bundle):71 -> onCreate
+    141:145:void tooOld():90:90 -> onCreate
+    141:145:void onCreate(android.os.Bundle):71 -> onCreate
+    146:148:void tooOld():91:91 -> onCreate
+    146:148:void onCreate(android.os.Bundle):71 -> onCreate
+    149:151:void tooOld():92:92 -> onCreate
+    149:151:void onCreate(android.os.Bundle):71 -> onCreate
+    152:159:void tooOld():93:93 -> onCreate
+    152:159:void onCreate(android.os.Bundle):71 -> onCreate
+    160:164:void tooOld():94:94 -> onCreate
+    160:164:void onCreate(android.os.Bundle):71 -> onCreate
+    165:167:void tooOld():95:95 -> onCreate
+    165:167:void onCreate(android.os.Bundle):71 -> onCreate
+    168:170:void tooOld():96:96 -> onCreate
+    168:170:void onCreate(android.os.Bundle):71 -> onCreate
+    171:178:void tooOld():97:97 -> onCreate
+    171:178:void onCreate(android.os.Bundle):71 -> onCreate
+    179:181:void tooOld():98:98 -> onCreate
+    179:181:void onCreate(android.os.Bundle):71 -> onCreate
+    182:189:void tooOld():99:99 -> onCreate
+    182:189:void onCreate(android.os.Bundle):71 -> onCreate
+    190:192:void tooOld():100:100 -> onCreate
+    190:192:void onCreate(android.os.Bundle):71 -> onCreate
+    193:195:void tooOld():101:101 -> onCreate
+    193:195:void onCreate(android.os.Bundle):71 -> onCreate
+    196:201:void tooOld():102:102 -> onCreate
+    196:201:void onCreate(android.os.Bundle):71 -> onCreate
+    1:4:void onDestroy():258:258 -> onDestroy
+    5:9:void onDestroy():259:259 -> onDestroy
+    10:15:void onDestroy():260:260 -> onDestroy
+    16:17:void onDestroy():261:261 -> onDestroy
+    18:21:void onDestroy():263:263 -> onDestroy
+    1:3:void onNewIntent(android.content.Intent):227:227 -> onNewIntent
+    4:6:void onNewIntent(android.content.Intent):228:228 -> onNewIntent
+    7:22:void onNewIntent(android.content.Intent):229:229 -> onNewIntent
+    23:26:java.lang.String target(android.content.Intent):106:106 -> onNewIntent
+    23:26:void onNewIntent(android.content.Intent):229 -> onNewIntent
+    27:39:java.lang.String target(android.content.Intent):107:107 -> onNewIntent
+    27:39:void onNewIntent(android.content.Intent):229 -> onNewIntent
+    40:43:void onNewIntent(android.content.Intent):229:229 -> onNewIntent
+    1:7:void onPause():246:246 -> onPause
+    8:11:void onPause():247:247 -> onPause
+    5:20:void onRequestPermissionsResult(int,java.lang.String[],int[]):326:326 -> onRequestPermissionsResult
+    21:22:void onRequestPermissionsResult(int,java.lang.String[],int[]):327:327 -> onRequestPermissionsResult
+    23:28:android.content.SharedPreferences kr.brainexplorer.app.Reminder.prefs(android.content.Context):29:29 -> onRequestPermissionsResult
+    23:28:void onRequestPermissionsResult(int,java.lang.String[],int[]):327 -> onRequestPermissionsResult
+    29:41:void onRequestPermissionsResult(int,java.lang.String[],int[]):327:327 -> onRequestPermissionsResult
+    42:44:void onRequestPermissionsResult(int,java.lang.String[],int[]):328:328 -> onRequestPermissionsResult
+    45:50:void onRequestPermissionsResult(int,java.lang.String[],int[]):329:329 -> onRequestPermissionsResult
+    1:3:void onResume():234:234 -> onResume
+    4:7:void onResume():235:235 -> onResume
+    8:10:void onResume():236:236 -> onResume
+    11:15:void onResume():237:237 -> onResume
+    16:20:void onResume():238:238 -> onResume
+    21:22:void onResume():240:240 -> onResume
+    23:29:android.content.SharedPreferences kr.brainexplorer.app.Reminder.prefs(android.content.Context):29:29 -> onResume
+    23:29:void onResume():240 -> onResume
+    30:46:void onResume():240:240 -> onResume
+    47:59:void kr.brainexplorer.app.Reminder.clear(android.content.Context):62:62 -> onResume
+    47:59:void onResume():241 -> onResume
+    1:3:void onSaveInstanceState(android.os.Bundle):252:252 -> onSaveInstanceState
+    4:11:void onSaveInstanceState(android.os.Bundle):253:253 -> onSaveInstanceState
+kr.brainexplorer.app.MainActivity$$ExternalSyntheticApiModelOutline0 -> a.a:
+# {"id":"sourceFile","fileName":"R8$$SyntheticClass"}
+# {"id":"com.android.tools.r8.synthesized"}
+    1:5:int a.MainActivity$$ExternalSyntheticApiModelOutline0.m():0:0 -> a
+      # {"id":"com.android.tools.r8.synthesized"}
+    1:5:android.graphics.Insets a.MainActivity$$ExternalSyntheticApiModelOutline0.m(android.view.WindowInsets,int):0:0 -> b
+      # {"id":"com.android.tools.r8.synthesized"}
+    1:3:android.view.WindowInsets a.MainActivity$$ExternalSyntheticApiModelOutline0.m():0:0 -> c
+      # {"id":"com.android.tools.r8.synthesized"}
+    1:5:int a.MainActivity$$ExternalSyntheticApiModelOutline0.m$1():0:0 -> d
+      # {"id":"com.android.tools.r8.synthesized"}
+    1:5:int a.MainActivity$$ExternalSyntheticApiModelOutline0.m$2():0:0 -> e
+      # {"id":"com.android.tools.r8.synthesized"}
+kr.brainexplorer.app.MainActivity$$ExternalSyntheticApiModelOutline10 -> a.b:
+# {"id":"sourceFile","fileName":"R8$$SyntheticClass"}
+# {"id":"com.android.tools.r8.synthesized"}
+    1:5:android.window.OnBackInvokedDispatcher a.MainActivity$$ExternalSyntheticApiModelOutline10.m(kr.brainexplorer.app.MainActivity):0:0 -> a
+      # {"id":"com.android.tools.r8.synthesized"}
+    1:5:void a.MainActivity$$ExternalSyntheticApiModelOutline10.m(android.window.OnBackInvokedDispatcher,a.MainActivity$$ExternalSyntheticLambda16):0:0 -> b
+      # {"id":"com.android.tools.r8.synthesized"}
+      # {"id":"com.android.tools.r8.residualsignature","signature":"(Landroid/window/OnBackInvokedDispatcher;La/h;)V"}
+    1:4:void a.MainActivity$$ExternalSyntheticApiModelOutline10.m$1(android.window.OnBackInvokedDispatcher,a.MainActivity$$ExternalSyntheticLambda16):0:0 -> c
+      # {"id":"com.android.tools.r8.synthesized"}
+      # {"id":"com.android.tools.r8.residualsignature","signature":"(Landroid/window/OnBackInvokedDispatcher;La/h;)V"}
+kr.brainexplorer.app.MainActivity$$ExternalSyntheticApiModelOutline4 -> a.c:
+# {"id":"sourceFile","fileName":"R8$$SyntheticClass"}
+# {"id":"com.android.tools.r8.synthesized"}
+    1:3:int a.MainActivity$$ExternalSyntheticApiModelOutline4.m(android.graphics.Insets):0:0 -> a
+      # {"id":"com.android.tools.r8.synthesized"}
+    1:3:int a.MainActivity$$ExternalSyntheticApiModelOutline4.m$1(android.graphics.Insets):0:0 -> b
+      # {"id":"com.android.tools.r8.synthesized"}
+    1:3:int a.MainActivity$$ExternalSyntheticApiModelOutline4.m$2(android.graphics.Insets):0:0 -> c
+      # {"id":"com.android.tools.r8.synthesized"}
+    1:3:int a.MainActivity$$ExternalSyntheticApiModelOutline4.m$3(android.graphics.Insets):0:0 -> d
+      # {"id":"com.android.tools.r8.synthesized"}
+kr.brainexplorer.app.MainActivity$$ExternalSyntheticLambda12 -> a.d:
+# {"id":"sourceFile","fileName":"R8$$SyntheticClass"}
+# {"id":"com.android.tools.r8.synthesized"}
+    3:20:android.view.WindowInsets kr.brainexplorer.app.MainActivity.lambda$onCreate$0(android.view.View,android.view.WindowInsets):64:64 -> onApplyWindowInsets
+    21:39:android.view.WindowInsets kr.brainexplorer.app.MainActivity.lambda$onCreate$0(android.view.View,android.view.WindowInsets):65:65 -> onApplyWindowInsets
+    40:44:android.view.WindowInsets kr.brainexplorer.app.MainActivity.lambda$onCreate$0(android.view.View,android.view.WindowInsets):66:66 -> onApplyWindowInsets
+kr.brainexplorer.app.MainActivity$$ExternalSyntheticLambda13 -> a.e:
+# {"id":"sourceFile","fileName":"R8$$SyntheticClass"}
+# {"id":"com.android.tools.r8.synthesized"}
+    kr.brainexplorer.app.MainActivity kr.brainexplorer.app.MainActivity$$InternalSyntheticLambda$1$d364050460dc563d1e28a93e5d95a070c2e3cd7a02d7216abbef3baa686e2a1f$0.f$0 -> a
+      # {"id":"com.android.tools.r8.synthesized"}
+    byte[] kr.brainexplorer.app.MainActivity$$InternalSyntheticLambda$1$d364050460dc563d1e28a93e5d95a070c2e3cd7a02d7216abbef3baa686e2a1f$0.f$1 -> b
+      # {"id":"com.android.tools.r8.synthesized"}
+    android.net.Uri kr.brainexplorer.app.MainActivity$$InternalSyntheticLambda$1$d364050460dc563d1e28a93e5d95a070c2e3cd7a02d7216abbef3baa686e2a1f$0.f$2 -> c
+      # {"id":"com.android.tools.r8.synthesized"}
+    1:10:void a.MainActivity$$ExternalSyntheticLambda13.<init>(kr.brainexplorer.app.MainActivity,byte[],android.net.Uri):0:0 -> <init>
+      # {"id":"com.android.tools.r8.synthesized"}
+    5:13:void kr.brainexplorer.app.MainActivity.lambda$onActivityResult$3(byte[],android.net.Uri):307:307 -> run
+      # {"id":"com.android.tools.r8.residualsignature","signature":"()V"}
+    14:25:void kr.brainexplorer.app.MainActivity.lambda$onActivityResult$3(byte[],android.net.Uri):308:308 -> run
+    26:33:void kr.brainexplorer.app.MainActivity.lambda$onActivityResult$3(byte[],android.net.Uri):310:310 -> run
+    34:44:void kr.brainexplorer.app.MainActivity.lambda$onActivityResult$3(byte[],android.net.Uri):308:308 -> run
+    45:47:void kr.brainexplorer.app.MainActivity.lambda$onActivityResult$3(byte[],android.net.Uri):313:313 -> run
+    48:56:void kr.brainexplorer.app.MainActivity.lambda$onActivityResult$3(byte[],android.net.Uri):318:318 -> run
+kr.brainexplorer.app.MainActivity$$ExternalSyntheticLambda14 -> a.f:
+# {"id":"sourceFile","fileName":"R8$$SyntheticClass"}
+# {"id":"com.android.tools.r8.synthesized"}
+    kr.brainexplorer.app.MainActivity kr.brainexplorer.app.MainActivity$$InternalSyntheticLambda$2$1fa1d0c812e3dac7c76d204d551a66a245601b5fbe90ed17dddde0817b46a6da$0.f$0 -> a
+      # {"id":"com.android.tools.r8.synthesized"}
+    int kr.brainexplorer.app.MainActivity$$InternalSyntheticLambda$2$1fa1d0c812e3dac7c76d204d551a66a245601b5fbe90ed17dddde0817b46a6da$0.f$1 -> b
+      # {"id":"com.android.tools.r8.synthesized"}
+    1:8:void a.MainActivity$$ExternalSyntheticLambda14.<init>(kr.brainexplorer.app.MainActivity,int):0:0 -> <init>
+      # {"id":"com.android.tools.r8.synthesized"}
+    4:15:void kr.brainexplorer.app.MainActivity.toast(int):292:292 -> run
+    4:15:void kr.brainexplorer.app.MainActivity.lambda$onActivityResult$2(int):318 -> run
+      # {"id":"com.android.tools.r8.residualsignature","signature":"()V"}
+kr.brainexplorer.app.MainActivity$$ExternalSyntheticLambda15 -> a.g:
+# {"id":"sourceFile","fileName":"R8$$SyntheticClass"}
+# {"id":"com.android.tools.r8.synthesized"}
+    kr.brainexplorer.app.MainActivity kr.brainexplorer.app.MainActivity$$InternalSyntheticLambda$2$698e6fed13db06ec83ff59ad573e91f7742bb9b3d291bef7c0815d4bd46cc727$0.f$0 -> a
+      # {"id":"com.android.tools.r8.synthesized"}
+    1:6:void a.MainActivity$$ExternalSyntheticLambda15.<init>(kr.brainexplorer.app.MainActivity):0:0 -> <init>
+      # {"id":"com.android.tools.r8.synthesized"}
+    5:10:void kr.brainexplorer.app.MainActivity.lambda$tooOld$1(android.view.View):99:99 -> onClick
+    11:25:void kr.brainexplorer.app.MainActivity.view(android.net.Uri):285:285 -> onClick
+    11:25:void kr.brainexplorer.app.MainActivity.lambda$tooOld$1(android.view.View):99 -> onClick
+    26:33:void kr.brainexplorer.app.MainActivity.toast(int):292:292 -> onClick
+    26:33:void kr.brainexplorer.app.MainActivity.view(android.net.Uri):287 -> onClick
+    26:33:void kr.brainexplorer.app.MainActivity.lambda$tooOld$1(android.view.View):99 -> onClick
+kr.brainexplorer.app.MainActivity$$ExternalSyntheticLambda16 -> a.h:
+# {"id":"sourceFile","fileName":"R8$$SyntheticClass"}
+# {"id":"com.android.tools.r8.synthesized"}
+    kr.brainexplorer.app.MainActivity kr.brainexplorer.app.MainActivity$$InternalSyntheticLambda$3$ac232f4b6f6569a5d865d6e90cb01bda5f1b1ad7c5aabfe9530dba25c576a720$0.f$0 -> a
+      # {"id":"com.android.tools.r8.synthesized"}
+    1:6:void a.MainActivity$$ExternalSyntheticLambda16.<init>(kr.brainexplorer.app.MainActivity):0:0 -> <init>
+      # {"id":"com.android.tools.r8.synthesized"}
+    1:8:void a.MainActivity$$ExternalSyntheticLambda16.onBackInvoked():0:0 -> onBackInvoked
+      # {"id":"com.android.tools.r8.synthesized"}
+kr.brainexplorer.app.MainActivity$1 -> a.i:
+# {"id":"sourceFile","fileName":"MainActivity.java"}
+    kr.brainexplorer.app.MainActivity this$0 -> a
+    1:6:void <init>(kr.brainexplorer.app.MainActivity):122:122 -> <init>
+    1:17:void doUpdateVisitedHistory(android.webkit.WebView,java.lang.String,boolean):140:140 -> doUpdateVisitedHistory
+    18:21:void doUpdateVisitedHistory(android.webkit.WebView,java.lang.String,boolean):141:141 -> doUpdateVisitedHistory
+    22:25:void doUpdateVisitedHistory(android.webkit.WebView,java.lang.String,boolean):142:142 -> doUpdateVisitedHistory
+    1:7:boolean onRenderProcessGone(android.webkit.WebView,android.webkit.RenderProcessGoneDetail):149:149 -> onRenderProcessGone
+    8:11:boolean onRenderProcessGone(android.webkit.WebView,android.webkit.RenderProcessGoneDetail):150:150 -> onRenderProcessGone
+    12:13:boolean onRenderProcessGone(android.webkit.WebView,android.webkit.RenderProcessGoneDetail):151:151 -> onRenderProcessGone
+    14:16:boolean onRenderProcessGone(android.webkit.WebView,android.webkit.RenderProcessGoneDetail):152:152 -> onRenderProcessGone
+    17:25:boolean onRenderProcessGone(android.webkit.WebView,android.webkit.RenderProcessGoneDetail):153:153 -> onRenderProcessGone
+    1:3:android.webkit.WebResourceResponse shouldInterceptRequest(android.webkit.WebView,android.webkit.WebResourceRequest):125:127 -> shouldInterceptRequest
+    4:4:boolean kr.brainexplorer.app.Site.vault(android.net.Uri):18:18 -> shouldInterceptRequest
+    4:4:android.webkit.WebResourceResponse kr.brainexplorer.app.Site.get(android.content.res.AssetManager,android.net.Uri):27 -> shouldInterceptRequest
+    4:4:android.webkit.WebResourceResponse shouldInterceptRequest(android.webkit.WebView,android.webkit.WebResourceRequest):127 -> shouldInterceptRequest
+    5:6:android.webkit.WebResourceResponse kr.brainexplorer.app.Site.get(android.content.res.AssetManager,android.net.Uri):28:29 -> shouldInterceptRequest
+    5:6:android.webkit.WebResourceResponse shouldInterceptRequest(android.webkit.WebView,android.webkit.WebResourceRequest):127 -> shouldInterceptRequest
+    7:9:java.lang.String kr.brainexplorer.app.Site.file(java.lang.String):41:43 -> shouldInterceptRequest
+    7:9:android.webkit.WebResourceResponse kr.brainexplorer.app.Site.get(android.content.res.AssetManager,android.net.Uri):29 -> shouldInterceptRequest
+    7:9:android.webkit.WebResourceResponse shouldInterceptRequest(android.webkit.WebView,android.webkit.WebResourceRequest):127 -> shouldInterceptRequest
+    10:10:java.lang.String kr.brainexplorer.app.Site.file(java.lang.String):42:42 -> shouldInterceptRequest
+    10:10:android.webkit.WebResourceResponse kr.brainexplorer.app.Site.get(android.content.res.AssetManager,android.net.Uri):29 -> shouldInterceptRequest
+    10:10:android.webkit.WebResourceResponse shouldInterceptRequest(android.webkit.WebView,android.webkit.WebResourceRequest):127 -> shouldInterceptRequest
+    11:11:android.webkit.WebResourceResponse kr.brainexplorer.app.Site.get(android.content.res.AssetManager,android.net.Uri):31:31 -> shouldInterceptRequest
+    11:11:android.webkit.WebResourceResponse shouldInterceptRequest(android.webkit.WebView,android.webkit.WebResourceRequest):127 -> shouldInterceptRequest
+    12:12:android.webkit.WebResourceResponse kr.brainexplorer.app.Site.get(android.content.res.AssetManager,android.net.Uri):36:36 -> shouldInterceptRequest
+    12:12:android.webkit.WebResourceResponse shouldInterceptRequest(android.webkit.WebView,android.webkit.WebResourceRequest):127 -> shouldInterceptRequest
+    1:12:boolean shouldOverrideUrlLoading(android.webkit.WebView,android.webkit.WebResourceRequest):132:132 -> shouldOverrideUrlLoading
+    13:36:boolean shouldOverrideUrlLoading(android.webkit.WebView,android.webkit.WebResourceRequest):133:133 -> shouldOverrideUrlLoading
+    37:50:void kr.brainexplorer.app.MainActivity.view(android.net.Uri):285:285 -> shouldOverrideUrlLoading
+    37:50:boolean shouldOverrideUrlLoading(android.webkit.WebView,android.webkit.WebResourceRequest):133 -> shouldOverrideUrlLoading
+    51:59:void kr.brainexplorer.app.MainActivity.toast(int):292:292 -> shouldOverrideUrlLoading
+    51:59:void kr.brainexplorer.app.MainActivity.view(android.net.Uri):287 -> shouldOverrideUrlLoading
+    51:59:boolean shouldOverrideUrlLoading(android.webkit.WebView,android.webkit.WebResourceRequest):133 -> shouldOverrideUrlLoading
+kr.brainexplorer.app.MainActivity$2 -> a.m:
+# {"id":"sourceFile","fileName":"MainActivity.java"}
+    kr.brainexplorer.app.MainActivity this$0 -> a
+    1:6:void <init>(kr.brainexplorer.app.MainActivity):157:157 -> <init>
+    1:1:boolean onJsAlert(android.webkit.WebView,java.lang.String,java.lang.String,android.webkit.JsResult):160:160 -> onJsAlert
+    1:5:boolean onJsConfirm(android.webkit.WebView,java.lang.String,java.lang.String,android.webkit.JsResult):166:170 -> onJsConfirm
+    1:10:boolean onShowFileChooser(android.webkit.WebView,android.webkit.ValueCallback,android.webkit.WebChromeClient$FileChooserParams):176:176 -> onShowFileChooser
+    11:12:boolean onShowFileChooser(android.webkit.WebView,android.webkit.ValueCallback,android.webkit.WebChromeClient$FileChooserParams):177:177 -> onShowFileChooser
+    13:32:boolean onShowFileChooser(android.webkit.WebView,android.webkit.ValueCallback,android.webkit.WebChromeClient$FileChooserParams):179:179 -> onShowFileChooser
+    33:40:boolean kr.brainexplorer.app.MainActivity.go(android.content.Intent,int):274:274 -> onShowFileChooser
+    33:40:boolean onShowFileChooser(android.webkit.WebView,android.webkit.ValueCallback,android.webkit.WebChromeClient$FileChooserParams):179 -> onShowFileChooser
+    41:47:void kr.brainexplorer.app.MainActivity.toast(int):292:292 -> onShowFileChooser
+    41:47:boolean kr.brainexplorer.app.MainActivity.go(android.content.Intent,int):277 -> onShowFileChooser
+    41:47:boolean onShowFileChooser(android.webkit.WebView,android.webkit.ValueCallback,android.webkit.WebChromeClient$FileChooserParams):179 -> onShowFileChooser
+    48:50:boolean kr.brainexplorer.app.MainActivity.go(android.content.Intent,int):278:278 -> onShowFileChooser
+    48:50:boolean onShowFileChooser(android.webkit.WebView,android.webkit.ValueCallback,android.webkit.WebChromeClient$FileChooserParams):179 -> onShowFileChooser
+kr.brainexplorer.app.MainActivity$2$$ExternalSyntheticLambda0 -> a.j:
+# {"id":"sourceFile","fileName":"R8$$SyntheticClass"}
+# {"id":"com.android.tools.r8.synthesized"}
+    boolean[] kr.brainexplorer.app.MainActivity$2$$InternalSyntheticLambda$2$b788173d0ba36db8e91b50c96f0e19a92d01a94a21654d7880a83d55d786bb37$0.f$0 -> a
+      # {"id":"com.android.tools.r8.synthesized"}
+    1:6:void a.MainActivity$2$$ExternalSyntheticLambda0.<init>(boolean[]):0:0 -> <init>
+      # {"id":"com.android.tools.r8.synthesized"}
+    3:7:void kr.brainexplorer.app.MainActivity$2.lambda$onJsConfirm$1(boolean[],android.content.DialogInterface,int):168:168 -> onClick
+      # {"id":"com.android.tools.r8.residualsignature","signature":"(Landroid/content/DialogInterface;I)V"}
+kr.brainexplorer.app.MainActivity$2$$ExternalSyntheticLambda1 -> a.k:
+# {"id":"sourceFile","fileName":"R8$$SyntheticClass"}
+# {"id":"com.android.tools.r8.synthesized"}
+    boolean[] kr.brainexplorer.app.MainActivity$2$$InternalSyntheticLambda$2$b788173d0ba36db8e91b50c96f0e19a92d01a94a21654d7880a83d55d786bb37$1.f$0 -> a
+      # {"id":"com.android.tools.r8.synthesized"}
+    android.webkit.JsResult kr.brainexplorer.app.MainActivity$2$$InternalSyntheticLambda$2$b788173d0ba36db8e91b50c96f0e19a92d01a94a21654d7880a83d55d786bb37$1.f$1 -> b
+      # {"id":"com.android.tools.r8.synthesized"}
+    1:8:void a.MainActivity$2$$ExternalSyntheticLambda1.<init>(boolean[],android.webkit.JsResult):0:0 -> <init>
+      # {"id":"com.android.tools.r8.synthesized"}
+    2:17:void kr.brainexplorer.app.MainActivity$2.lambda$onJsConfirm$2(boolean[],android.webkit.JsResult,android.content.DialogInterface):170:170 -> onDismiss
+      # {"id":"com.android.tools.r8.residualsignature","signature":"(Landroid/content/DialogInterface;)V"}
+kr.brainexplorer.app.MainActivity$2$$ExternalSyntheticLambda2 -> a.l:
+# {"id":"sourceFile","fileName":"R8$$SyntheticClass"}
+# {"id":"com.android.tools.r8.synthesized"}
+    android.webkit.JsResult kr.brainexplorer.app.MainActivity$2$$InternalSyntheticLambda$2$c773eb2107b804f4eda4d39b6a4fb36e45d08fcc89655f2910ca41ccf1ff2a92$0.f$0 -> a
+      # {"id":"com.android.tools.r8.synthesized"}
+    1:6:void a.MainActivity$2$$ExternalSyntheticLambda2.<init>(android.webkit.JsResult):0:0 -> <init>
+      # {"id":"com.android.tools.r8.synthesized"}
+    3:6:void kr.brainexplorer.app.MainActivity$2.lambda$onJsAlert$0(android.webkit.JsResult,android.content.DialogInterface):160:160 -> onDismiss
+      # {"id":"com.android.tools.r8.residualsignature","signature":"(Landroid/content/DialogInterface;)V"}
+kr.brainexplorer.app.MainActivity$Bridge -> a.s:
+# {"id":"sourceFile","fileName":"MainActivity.java"}
+    kr.brainexplorer.app.MainActivity this$0 -> a
+    1:6:void <init>(kr.brainexplorer.app.MainActivity):337:337 -> <init>
+    1:4:void bar(java.lang.String,boolean):356:356 -> bar
+    5:15:void bar(java.lang.String,boolean):357:357 -> bar
+    1:11:void buzz():407:407 -> buzz
+    1:12:void canBack(boolean):340:340 -> canBack
+    1:22:boolean dark():349:349 -> dark
+    1:2:void done(java.lang.String):401:401 -> done
+    3:11:android.content.SharedPreferences kr.brainexplorer.app.Reminder.prefs(android.content.Context):29:29 -> done
+    3:11:void done(java.lang.String):401 -> done
+    12:24:void done(java.lang.String):401:401 -> done
+    25:30:void done(java.lang.String):402:402 -> done
+    31:43:void kr.brainexplorer.app.Reminder.clear(android.content.Context):62:62 -> done
+    31:43:void done(java.lang.String):402 -> done
+    1:20:void keep(java.lang.String):370:370 -> keep
+    1:15:java.lang.String kept():375:375 -> kept
+    1:2:java.lang.String reminder():412:412 -> reminder
+    3:11:android.content.SharedPreferences kr.brainexplorer.app.Reminder.prefs(android.content.Context):29:29 -> reminder
+    3:11:java.lang.String reminder():412 -> reminder
+    12:16:java.lang.String reminder():413:413 -> reminder
+    17:29:java.lang.String reminder():414:414 -> reminder
+    30:44:boolean kr.brainexplorer.app.MainActivity.allowed():333:333 -> reminder
+    30:44:java.lang.String reminder():414 -> reminder
+    45:50:java.lang.String reminder():414:414 -> reminder
+    51:70:java.lang.String reminder():415:415 -> reminder
+    71:72:java.lang.String reminder():416:416 -> reminder
+    73:84:boolean kr.brainexplorer.app.MainActivity.allowed():333:333 -> reminder
+    73:84:java.lang.String reminder():416 -> reminder
+    85:106:java.lang.String reminder():416:416 -> reminder
+    2:5:void saveFile(java.lang.String,java.lang.String,java.lang.String):390:390 -> saveFile
+    6:16:void saveFile(java.lang.String,java.lang.String,java.lang.String):391:391 -> saveFile
+    14:15:void setReminder(boolean,int,int):422:422 -> setReminder
+    16:24:android.content.SharedPreferences kr.brainexplorer.app.Reminder.prefs(android.content.Context):29:29 -> setReminder
+    16:24:void setReminder(boolean,int,int):422 -> setReminder
+    25:49:void setReminder(boolean,int,int):422:422 -> setReminder
+    50:58:void setReminder(boolean,int,int):423:423 -> setReminder
+    1:11:void share(java.lang.String):385:385 -> share
+    1:3:java.lang.String version():380:380 -> version
+kr.brainexplorer.app.MainActivity$Bridge$$ExternalSyntheticLambda0 -> a.n:
+# {"id":"sourceFile","fileName":"R8$$SyntheticClass"}
+# {"id":"com.android.tools.r8.synthesized"}
+    int a.MainActivity$Bridge$$ExternalSyntheticLambda0.$r8$classId -> a
+      # {"id":"com.android.tools.r8.synthesized"}
+    kr.brainexplorer.app.MainActivity$Bridge kr.brainexplorer.app.MainActivity$Bridge$$InternalSyntheticLambda$2$1c515848236000017507652955e50a41c9f20cdcdf56cc545d62a48ceaf0062f$0.f$0 -> b
+      # {"id":"com.android.tools.r8.residualsignature","signature":"La/s;"}
+      # {"id":"com.android.tools.r8.synthesized"}
+    boolean kr.brainexplorer.app.MainActivity$Bridge$$InternalSyntheticLambda$2$1c515848236000017507652955e50a41c9f20cdcdf56cc545d62a48ceaf0062f$0.f$1 -> c
+      # {"id":"com.android.tools.r8.synthesized"}
+    1:10:void a.MainActivity$Bridge$$ExternalSyntheticLambda0.<init>(int,a.MainActivity$Bridge,boolean):0:0 -> <init>
+      # {"id":"com.android.tools.r8.synthesized"}
+      # {"id":"com.android.tools.r8.residualsignature","signature":"(ILa/s;Z)V"}
+    6:13:void kr.brainexplorer.app.MainActivity$Bridge.lambda$canBack$0(boolean):341:341 -> run
+      # {"id":"com.android.tools.r8.residualsignature","signature":"()V"}
+    14:17:void kr.brainexplorer.app.MainActivity$Bridge.lambda$canBack$0(boolean):342:342 -> run
+    18:24:void kr.brainexplorer.app.MainActivity$Bridge.lambda$setReminder$5(boolean):424:424 -> run
+    25:28:void kr.brainexplorer.app.MainActivity$Bridge.lambda$setReminder$5(boolean):425:425 -> run
+    29:42:boolean kr.brainexplorer.app.MainActivity.allowed():333:333 -> run
+    29:42:void kr.brainexplorer.app.MainActivity$Bridge.lambda$setReminder$5(boolean):425 -> run
+    43:48:void kr.brainexplorer.app.MainActivity$Bridge.lambda$setReminder$5(boolean):426:426 -> run
+    49:60:void kr.brainexplorer.app.MainActivity$Bridge.lambda$setReminder$5(boolean):427:427 -> run
+    61:62:void kr.brainexplorer.app.MainActivity$Bridge.lambda$setReminder$5(boolean):430:430 -> run
+    63:65:void kr.brainexplorer.app.MainActivity$Bridge.lambda$setReminder$5(boolean):432:432 -> run
+    66:72:void kr.brainexplorer.app.MainActivity$Bridge.lambda$setReminder$5(boolean):433:433 -> run
+kr.brainexplorer.app.MainActivity$Bridge$$ExternalSyntheticLambda1 -> a.o:
+# {"id":"sourceFile","fileName":"R8$$SyntheticClass"}
+# {"id":"com.android.tools.r8.synthesized"}
+    kr.brainexplorer.app.MainActivity$Bridge kr.brainexplorer.app.MainActivity$Bridge$$InternalSyntheticLambda$2$52dd9577b958f0562d093e6639108063b0fa72e14644d1086185dea0a563842e$0.f$0 -> a
+      # {"id":"com.android.tools.r8.residualsignature","signature":"La/s;"}
+      # {"id":"com.android.tools.r8.synthesized"}
+    1:6:void a.MainActivity$Bridge$$ExternalSyntheticLambda1.<init>(a.MainActivity$Bridge):0:0 -> <init>
+      # {"id":"com.android.tools.r8.synthesized"}
+      # {"id":"com.android.tools.r8.residualsignature","signature":"(La/s;)V"}
+    3:11:void kr.brainexplorer.app.MainActivity$Bridge.lambda$buzz$4():407:407 -> run
+kr.brainexplorer.app.MainActivity$Bridge$$ExternalSyntheticLambda2 -> a.p:
+# {"id":"sourceFile","fileName":"R8$$SyntheticClass"}
+# {"id":"com.android.tools.r8.synthesized"}
+    kr.brainexplorer.app.MainActivity$Bridge kr.brainexplorer.app.MainActivity$Bridge$$InternalSyntheticLambda$2$531ba03422876543207a2a3c456bf94d8cfc036f34a229deb6821a0ac2ce04fb$0.f$0 -> a
+      # {"id":"com.android.tools.r8.residualsignature","signature":"La/s;"}
+      # {"id":"com.android.tools.r8.synthesized"}
+    int kr.brainexplorer.app.MainActivity$Bridge$$InternalSyntheticLambda$2$531ba03422876543207a2a3c456bf94d8cfc036f34a229deb6821a0ac2ce04fb$0.f$1 -> b
+      # {"id":"com.android.tools.r8.synthesized"}
+    boolean kr.brainexplorer.app.MainActivity$Bridge$$InternalSyntheticLambda$2$531ba03422876543207a2a3c456bf94d8cfc036f34a229deb6821a0ac2ce04fb$0.f$2 -> c
+      # {"id":"com.android.tools.r8.synthesized"}
+    1:10:void a.MainActivity$Bridge$$ExternalSyntheticLambda2.<init>(int,a.MainActivity$Bridge,boolean):0:0 -> <init>
+      # {"id":"com.android.tools.r8.synthesized"}
+      # {"id":"com.android.tools.r8.residualsignature","signature":"(ILa/s;Z)V"}
+    1:11:void kr.brainexplorer.app.MainActivity$Bridge.lambda$bar$1(int,boolean):358:358 -> run
+      # {"id":"com.android.tools.r8.residualsignature","signature":"()V"}
+    12:18:void kr.brainexplorer.app.MainActivity$Bridge.lambda$bar$1(int,boolean):359:359 -> run
+    19:25:void kr.brainexplorer.app.MainActivity$Bridge.lambda$bar$1(int,boolean):360:360 -> run
+    26:33:void kr.brainexplorer.app.MainActivity$Bridge.lambda$bar$1(int,boolean):361:361 -> run
+    34:54:void kr.brainexplorer.app.MainActivity$Bridge.lambda$bar$1(int,boolean):363:363 -> run
+kr.brainexplorer.app.MainActivity$Bridge$$ExternalSyntheticLambda3 -> a.q:
+# {"id":"sourceFile","fileName":"R8$$SyntheticClass"}
+# {"id":"com.android.tools.r8.synthesized"}
+    kr.brainexplorer.app.MainActivity$Bridge kr.brainexplorer.app.MainActivity$Bridge$$InternalSyntheticLambda$2$6cd4f9f154eb282ca88a4ce203ddc233f6f9401919f06288dd2068a9aa5eebe7$0.f$0 -> a
+      # {"id":"com.android.tools.r8.residualsignature","signature":"La/s;"}
+      # {"id":"com.android.tools.r8.synthesized"}
+    java.lang.String kr.brainexplorer.app.MainActivity$Bridge$$InternalSyntheticLambda$2$6cd4f9f154eb282ca88a4ce203ddc233f6f9401919f06288dd2068a9aa5eebe7$0.f$1 -> b
+      # {"id":"com.android.tools.r8.synthesized"}
+    1:8:void a.MainActivity$Bridge$$ExternalSyntheticLambda3.<init>(a.MainActivity$Bridge,java.lang.String):0:0 -> <init>
+      # {"id":"com.android.tools.r8.synthesized"}
+      # {"id":"com.android.tools.r8.residualsignature","signature":"(La/s;Ljava/lang/String;)V"}
+    1:34:void kr.brainexplorer.app.MainActivity$Bridge.lambda$share$2(java.lang.String):385:385 -> run
+      # {"id":"com.android.tools.r8.residualsignature","signature":"()V"}
+kr.brainexplorer.app.MainActivity$Bridge$$ExternalSyntheticLambda5 -> a.r:
+# {"id":"sourceFile","fileName":"R8$$SyntheticClass"}
+# {"id":"com.android.tools.r8.synthesized"}
+    kr.brainexplorer.app.MainActivity$Bridge kr.brainexplorer.app.MainActivity$Bridge$$InternalSyntheticLambda$2$f20b32477eab28154eef8f7c81d74da4ce272fb783345537bae58c9df47a82b3$0.f$0 -> a
+      # {"id":"com.android.tools.r8.residualsignature","signature":"La/s;"}
+      # {"id":"com.android.tools.r8.synthesized"}
+    byte[] kr.brainexplorer.app.MainActivity$Bridge$$InternalSyntheticLambda$2$f20b32477eab28154eef8f7c81d74da4ce272fb783345537bae58c9df47a82b3$0.f$1 -> b
+      # {"id":"com.android.tools.r8.synthesized"}
+    java.lang.String kr.brainexplorer.app.MainActivity$Bridge$$InternalSyntheticLambda$2$f20b32477eab28154eef8f7c81d74da4ce272fb783345537bae58c9df47a82b3$0.f$2 -> c
+      # {"id":"com.android.tools.r8.synthesized"}
+    java.lang.String kr.brainexplorer.app.MainActivity$Bridge$$InternalSyntheticLambda$2$f20b32477eab28154eef8f7c81d74da4ce272fb783345537bae58c9df47a82b3$0.f$3 -> d
+      # {"id":"com.android.tools.r8.synthesized"}
+    1:1:void a.MainActivity$Bridge$$ExternalSyntheticLambda5.<init>(a.MainActivity$Bridge,byte[],java.lang.String,java.lang.String):0:0 -> <init>
+      # {"id":"com.android.tools.r8.synthesized"}
+      # {"id":"com.android.tools.r8.residualsignature","signature":"(La/s;[BLjava/lang/String;Ljava/lang/String;)V"}
+    1:8:void kr.brainexplorer.app.MainActivity$Bridge.lambda$saveFile$3(byte[],java.lang.String,java.lang.String):392:392 -> run
+      # {"id":"com.android.tools.r8.residualsignature","signature":"()V"}
+    9:19:void kr.brainexplorer.app.MainActivity$Bridge.lambda$saveFile$3(byte[],java.lang.String,java.lang.String):393:393 -> run
+    20:53:void kr.brainexplorer.app.MainActivity$Bridge.lambda$saveFile$3(byte[],java.lang.String,java.lang.String):394:394 -> run
+    54:60:boolean kr.brainexplorer.app.MainActivity.go(android.content.Intent,int):274:274 -> run
+    54:60:void kr.brainexplorer.app.MainActivity$Bridge.lambda$saveFile$3(byte[],java.lang.String,java.lang.String):394 -> run
+    61:68:void kr.brainexplorer.app.MainActivity.toast(int):292:292 -> run
+    61:68:boolean kr.brainexplorer.app.MainActivity.go(android.content.Intent,int):277 -> run
+    61:68:void kr.brainexplorer.app.MainActivity$Bridge.lambda$saveFile$3(byte[],java.lang.String,java.lang.String):394 -> run
+kr.brainexplorer.app.Reminder -> kr.brainexplorer.app.Reminder:
+# {"id":"sourceFile","fileName":"Reminder.java"}
+    int $r8$clinit -> a
+      # {"id":"com.android.tools.r8.synthesized"}
+    1:4:void <init>():17:17 -> <init>
+    1:8:android.content.SharedPreferences prefs(android.content.Context):29:29 -> a
+    1:4:void schedule(android.content.Context):33:33 -> b
+    5:13:void schedule(android.content.Context):34:34 -> b
+    14:33:void schedule(android.content.Context):35:35 -> b
+    34:41:void schedule(android.content.Context):36:36 -> b
+    42:45:void schedule(android.content.Context):37:37 -> b
+    46:49:void schedule(android.content.Context):40:40 -> b
+    50:71:void schedule(android.content.Context):41:41 -> b
+    72:83:void schedule(android.content.Context):42:42 -> b
+    84:107:void schedule(android.content.Context):43:43 -> b
+    1:1:void onReceive(android.content.Context,android.content.Intent):24:24 -> onReceive
+    2:13:void ring(android.content.Context):47:58 -> onReceive
+    2:13:void onReceive(android.content.Context,android.content.Intent):24 -> onReceive
+    14:14:void ring(android.content.Context):51:51 -> onReceive
+    14:14:void onReceive(android.content.Context,android.content.Intent):24 -> onReceive
+    15:15:void onReceive(android.content.Context,android.content.Intent):25:25 -> onReceive
+kr.brainexplorer.app.Site -> a.t:
+# {"id":"sourceFile","fileName":"Site.java"}
+    java.util.Map TYPES -> a
+    1:126:java.util.Map java.util.Map.of(java.lang.Object,java.lang.Object,java.lang.Object,java.lang.Object,java.lang.Object,java.lang.Object,java.lang.Object,java.lang.Object,java.lang.Object,java.lang.Object,java.lang.Object,java.lang.Object,java.lang.Object,java.lang.Object,java.lang.Object,java.lang.Object,java.lang.Object,java.lang.Object,java.lang.Object,java.lang.Object):0:0 -> <clinit>
+    1:126:void <clinit>():13 -> <clinit>
+    127:182:java.util.Map java.util.Map.ofEntries(java.util.Map$Entry[]):0:0 -> <clinit>
+    127:182:java.util.Map java.util.Map.of(java.lang.Object,java.lang.Object,java.lang.Object,java.lang.Object,java.lang.Object,java.lang.Object,java.lang.Object,java.lang.Object,java.lang.Object,java.lang.Object,java.lang.Object,java.lang.Object,java.lang.Object,java.lang.Object,java.lang.Object,java.lang.Object,java.lang.Object,java.lang.Object,java.lang.Object,java.lang.Object):0 -> <clinit>
+    127:182:void <clinit>():13 -> <clinit>
+    183:185:void <clinit>():13:13 -> <clinit>
+    3:30:boolean mine(android.net.Uri):22:22 -> a
+    1:3:android.webkit.WebResourceResponse reply(int,java.lang.String,java.lang.String,java.io.InputStream):47:49 -> b
+    4:4:java.util.Map java.util.Map.of(java.lang.Object,java.lang.Object):0:0 -> b
+    4:4:android.webkit.WebResourceResponse reply(int,java.lang.String,java.lang.String,java.io.InputStream):49 -> b
+    5:5:java.util.Map java.util.Map.ofEntries(java.util.Map$Entry[]):0:0 -> b
+    5:5:java.util.Map java.util.Map.of(java.lang.Object,java.lang.Object):0 -> b
+    5:5:android.webkit.WebResourceResponse reply(int,java.lang.String,java.lang.String,java.io.InputStream):49 -> b
+    6:6:android.webkit.WebResourceResponse reply(int,java.lang.String,java.lang.String,java.io.InputStream):49:49 -> b
+    7:7:java.util.Map java.util.Map.ofEntries(java.util.Map$Entry[]):0:0 -> b
+    7:7:java.util.Map java.util.Map.of(java.lang.Object,java.lang.Object):0 -> b
+    7:7:android.webkit.WebResourceResponse reply(int,java.lang.String,java.lang.String,java.io.InputStream):49 -> b
