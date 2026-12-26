@@ -98,6 +98,7 @@ details{margin-top:20px}summary{cursor:pointer;font-weight:700;min-height:44px;d
 .snd{grid-template-columns:1fr 1fr;max-width:320px}.snd button{background:color-mix(in srgb,var(--c) 55%,#000)}.snd button.on{background:var(--c);outline:5px solid var(--fg)}
 .beats{display:flex;justify-content:center;gap:clamp(6px,2vw,14px);margin:26px 0}.beats i{width:28px;height:28px;border-radius:50%;border:3px solid currentColor}.beats i:nth-child(4){margin-right:12px}.beats .on{background:var(--rc)}.beats .no{opacity:.35}
 .link{margin-top:26px}.link .row{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}.link .alt{padding:12px 16px;font-size:1.05rem}.link input,.link textarea{width:100%;box-sizing:border-box;font:600 1.05rem/1.5 ui-monospace,monospace;padding:12px;border-radius:12px;border:2px solid currentColor;background:#fff;color:var(--ink);text-transform:uppercase}
+.calm{display:flex;align-items:center;justify-content:center;gap:10px;min-height:52px;margin-top:10px;font-size:1.05rem}.calm input{width:24px;height:24px;accent-color:var(--ink)}
 #mark{position:absolute;width:6px;top:0;bottom:0;background:var(--ink);margin-left:-3px}
 </style>
 <div id="age" role="dialog" aria-modal="true" aria-labelledby="aget"><div><h2 id="aget">누가 할 건가요?</h2><p>나이대에 맞춰 화면과 설명, 게임 속도가 바뀌어요.</p></div><div class="ages"></div><div id="agef"><small>나이대만 저장하고, 기록은 나이대별로 따로 모아요.</small><button id="agex" class="txt" hidden>그대로 두기</button></div></div>
@@ -241,17 +242,32 @@ prefrontal:{r:'prefrontal',n:'숫자 거꾸로 기억하기',h:'나타나는 숫
 motor:{r:'motor',n:'빠르게 터치하기',h:'점이 사라지기 전에 누르세요. 다른 칸을 누르면 그 점은 놓친 거예요. 점 20개.',p:.6},
 parietal:{r:'parietal',n:'도형 돌려보기',h:'위 도형을 돌리기만 한 것을 넷 중에 고르세요. 나머지는 거울처럼 뒤집힌 모양이에요. 10문제.',p:.6},
 speed:{r:'parietal',n:'동시에 보기',h:'가운데 모양과 바깥쪽 별이 동시에 잠깐 나타나요. 가운데 모양이 무엇이었는지, 별이 어디 있었는지 둘 다 맞히세요. 10문제.',p:.6},
-occipital:{r:'occipital',n:'다른 색 찾기',h:'밝기가 살짝 다른 칸을 시간 안에 찾으세요. 10문제.',p:.6},
+occipital:{r:'occipital',n:'다른 색 찾기',h:'밝기가 살짝 다른 칸을 찾으세요. 10문제.',p:.6},
 temporal:{r:'temporal',n:'단어 기억하기',h:'단어를 외운 뒤, 섞인 단어 중에서 본 것만 골라내세요. 틀린 단어를 고르면 점수가 깎여요.',p:.6},
 cerebellum:{r:'cerebellum',n:'타이밍 맞추기',h:'검은 선이 색칠된 칸 안에 들어올 때 멈추세요. 10번.',p:.6},
 hippocampus:{r:'hippocampus',n:'위치 기억하기',h:'빛난 칸을 기억해 모두 누르세요. 5문제.',p:.6},
 stroop:{r:'prefrontal',n:'글자 색 맞추기',h:'글자의 뜻은 무시하고, 글자가 칠해진 색을 고르세요. 단계가 오르면 가끔 뜻을 물어요. 12문제.',p:.6},
-arrows:{r:'motor',n:'화살표 따라 누르기',h:'화살표가 가리키는 쪽을 빨리 누르세요. "반대로"라고 나오면 반대쪽이에요. 20번.',p:.6},
+arrows:{r:'motor',n:'화살표 따라 누르기',h:'화살표가 가리키는 쪽을 누르세요. "반대로"라고 나오면 반대쪽이에요. 20번.',p:.6},
 change:{r:'occipital',n:'바뀐 그림 찾기',h:'그림들을 잘 보세요. 잠깐 사라졌다가 하나만 바뀌어 나와요. 바뀐 것을 누르세요. 8문제.',p:.6},
 echo:{r:'temporal',n:'소리 따라 하기',h:'소리와 함께 켜지는 순서를 기억했다가 그대로 누르세요. 소리를 꺼도 불빛을 보고 할 수 있어요. 5문제.',p:.6},
 rhythm:{r:'cerebellum',n:'박자 이어 치기',h:'박자가 네 번 나와요. 멈춘 뒤에도 같은 빠르기로 네 번 이어서 치세요. 세 번 해요.',p:.6},
 path:{r:'hippocampus',n:'길 기억하기',h:'길이 한 칸씩 나타나요. 다 사라지면 첫 칸부터 순서대로 따라가세요. 5문제.',p:.6}
 };
+// 결과 화면에서 방금 한 일을 뇌 부위와 이어 준다
+const DID={"prefrontal": "숫자를 머릿속에 잠깐 붙잡아 두고 차례를 뒤집었어요.",
+"motor": "점을 보고 손가락을 재빨리 정확한 자리로 움직였어요.",
+"parietal": "도형을 머릿속에서 돌려 보며 방향을 견주었어요.",
+"speed": "가운데와 바깥쪽을 한꺼번에 살피며 자리를 알아냈어요.",
+"occipital": "아주 작은 밝기 차이를 눈으로 가려냈어요.",
+"temporal": "본 낱말을 떠올려 처음 보는 낱말과 구별했어요.",
+"cerebellum": "움직이는 선에 맞춰 멈출 때를 맞췄어요.",
+"hippocampus": "불이 켜진 자리를 기억했다가 다시 찾아냈어요.",
+"stroop": "먼저 읽히는 글자의 뜻을 누르고 색을 골랐어요.",
+"arrows": "화살표를 보고 어느 쪽을 누를지 정해 손을 움직였어요.",
+"change": "두 그림을 견주어 달라진 곳을 눈으로 찾았어요.",
+"echo": "소리의 차례를 듣고 기억했어요.",
+"rhythm": "들은 박자를 같은 빠르기로 손으로 이어 갔어요.",
+"path": "지나간 길의 차례를 기억해 다시 따라갔어요."};
 const gids=Object.keys(G),MAX=10;
 
 /* ---------- 나이대: 화면(CSS data-age), 설명, 게임 속도가 여기서 갈린다 ---------- */
@@ -384,6 +400,11 @@ $('#xray').onclick=e=>{seeThrough=!seeThrough;e.target.setAttribute('aria-presse
 /* ---------- 게임 틀 ---------- */
 let timers=[],cur=null;
 const later=(f,ms)=>timers.push(setTimeout(f,ms));
+/* 천천히 하기: 켜면 시간이 지났다고 틀리지 않는다. 시니어는 처음부터 켜져 있다 */
+const TIMED=['parietal','occipital','stroop','arrows'];
+const calm=()=>{const v=store.get('calm');return typeof v==='boolean'?v:age==='senior'};
+const limitOf=(f,ms)=>{if(!calm())later(f,ms)};
+const sec=n=>calm()?'':` (${n}초)`;
 const every=(f,ms)=>timers.push(setInterval(f,ms));
 const stop=()=>{timers.forEach(t=>{clearTimeout(t);clearInterval(t)});timers=[]};
 const body=$('#gbody'),stat=t=>$('#gstat').textContent=t;
@@ -391,7 +412,8 @@ const rnd=n=>Math.random()*n|0;
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
 function openGame(g){
  cur=g;stop();ground(G[g].r);$('#game').classList.add('on');$('#gtitle').textContent=`${G[g].n} ${level(g)}단계`;stat('');
- body.innerHTML=`<p style="margin:10px 0 24px;font-size:1.25rem">${help(g)}</p><button class="go" id="go" style="width:100%;padding:13px">시작</button>`;
+ body.innerHTML=`<p style="margin:10px 0 24px;font-size:1.25rem">${help(g)}</p><button class="go" id="go" style="width:100%;padding:13px">시작</button>${TIMED.includes(g)?`<label class="calm"><input type="checkbox" id="calm"${calm()?' checked':''}> 시간 제한 없이 천천히 하기</label>`:''}`;
+ if($('#calm'))$('#calm').onchange=e=>store.set('calm',e.target.checked);
  $('#go').onclick=()=>begin(g);$('#go').focus();
 }
 function begin(g){stop();const l=level(g);$('#gtitle').textContent=`${G[g].n} ${l}단계`;games[g](l)}
@@ -405,8 +427,9 @@ function end(good,total){
  log=merge(log,[[Date.now(),g,l,Math.round(acc*100),nx,age||'adult']]);store.set('log',log);sync();today();chips();
  const p=playedOn(dayKey(Date.now())),t=todays(),left=t.find(x=>!p.has(x)),un=ids.find(r=>!passed(r));
  const next=left||(un&&gids.find(x=>G[x].r===un&&x!==g));
- stat(ok?'잘했어요!':`${age==='kid'?'괜찮아요! 한 번 더 해볼까요?':'조금만 더! 60% 이상이면 완료예요'}`);
- body.innerHTML=`<div class="big" style="white-space:nowrap;font-size:clamp(3.2rem,17vw,5.5rem)">${good} / ${total}</div><p>${nx>l?`다음 판은 ${nx}단계`:nx<l?`다음 판은 ${nx}단계로 조금 쉽게`:`다음 판도 ${nx}단계`}</p>
+ stat(ok?'잘했어요!':`${age==='kid'?'괜찮아요! 한 번 더 해볼까요?':'아직 어려웠죠? 60% 이상이면 완료예요. 쉬운 단계로 다시 해도 좋아요'}`);
+ body.innerHTML=`<div class="big" style="white-space:nowrap;font-size:clamp(3.2rem,17vw,5.5rem)">${good} / ${total}</div><p>${nx>l+1?`모두 맞혀서 두 단계 올라가요. 다음 판은 ${nx}단계`:nx>l?`다음 판은 ${nx}단계`:nx<l?`다음 판은 ${nx}단계로 조금 쉽게`:`다음 판도 ${nx}단계`}</p>
+ <p class="note" style="margin-top:14px">방금 ${DID[g]} 이런 일과 관련이 깊은 곳은 <b>${say(G[g].r).a||say(G[g].r).n}</b>. ${say(G[g].r).d}</p>
  ${!left&&t.includes(g)?'<p>오늘의 3게임을 모두 했어요!</p>':''}
  <div class="row"><button id="again" class="alt">다시 하기</button><button id="nx" class="go">${next?`다음: ${age==='kid'?KID[G[next].r].a+' 만나기':R[G[next].r].n+' 알아보기'}`:'뇌로 돌아가기'}</button></div>`;
  $('#again').onclick=()=>begin(g);
@@ -449,11 +472,11 @@ motor(L){const n=L<4?4:5,limit=Math.max(420,1300-95*(L-1))*A().slow;let i=0,hit=
 parietal(L){const turns=L<4?4:8,limit=Math.round((16-L)*A().slow);
  rounds(10,answer=>{const s=SH[rnd(SH.length)],a0=rnd(4)*Math.PI/2,right=rnd(4);
   const angs=shuffle(Array.from({length:turns},(_,i)=>i).filter(i=>i>0)).concat(0);
-  body.innerHTML=`<div class="shapes"><canvas id="a" width="200" height="200"></canvas></div><p style="margin:8px">돌리기만 한 것은? (${limit}초)</p><div class="pick">${[0,1,2,3].map(i=>`<button aria-label="${i+1}번"><canvas width="200" height="200"></canvas></button>`).join('')}</div>`;
+  body.innerHTML=`<div class="shapes"><canvas id="a" width="200" height="200"></canvas></div><p style="margin:8px">돌리기만 한 것은?${sec(limit)}</p><div class="pick">${[0,1,2,3].map(i=>`<button aria-label="${i+1}번"><canvas width="200" height="200"></canvas></button>`).join('')}</div>`;
   drawShape($('#a'),s,a0,false);
   body.querySelectorAll('.pick button').forEach((b,i)=>{const k=i===right?0:i<right?i+1:i;drawShape(b.firstChild,s,a0+angs[k]*2*Math.PI/turns,i!==right);
    b.onclick=()=>{body.querySelectorAll('.pick button')[right].style.outline='6px solid var(--fg)';answer(i===right)}});
-  later(()=>answer(false,'시간이 지났어요'),limit*1000)})},
+  limitOf(()=>answer(false,'시간이 지났어요'),limit*1000)})},
 speed(L){const ms=[800,620,480,370,280,210,160,120,90,60][L-1]*A().slow,noise=Math.min(7,(L-1)>>0);
  const pos=i=>{const a=i*Math.PI/4;return `left:${50+40*Math.sin(a)}%;top:${50-40*Math.cos(a)}%`};
  rounds(10,answer=>{const mid=rnd(2),star=rnd(8),others=shuffle([0,1,2,3,4,5,6,7].filter(i=>i!==star)).slice(0,noise);
@@ -468,9 +491,9 @@ speed(L){const ms=[800,620,480,370,280,210,160,120,90,60][L-1]*A().slow,noise=Ma
        answer(a&&z,a&&z?'':a?'별 위치가 달라요':z?'가운데 모양이 달라요':'둘 다 달라요',900)})})},200)},ms)},900)})},
 occipital(L){const n=Math.min(6,2+Math.ceil(L/2)),diff=Math.max(3,21-2*L);
  rounds(10,answer=>{const odd=rnd(n*n),h=rnd(360);
-  body.innerHTML=`<p style="margin-bottom:10px">색이 다른 한 칸은? (${Math.round(8*A().slow)}초)</p><div class="grid" style="grid-template-columns:repeat(${n},1fr)">${Array.from({length:n*n},(_,i)=>`<button aria-label="${i+1}번 칸" style="background:hsl(${h} 60% ${50+(i===odd?diff:0)}%);border:0"></button>`).join('')}</div>`;
+  body.innerHTML=`<p style="margin-bottom:10px">색이 다른 한 칸은?${sec(Math.round(8*A().slow))}</p><div class="grid" style="grid-template-columns:repeat(${n},1fr)">${Array.from({length:n*n},(_,i)=>`<button aria-label="${i+1}번 칸" style="background:hsl(${h} 60% ${50+(i===odd?diff:0)}%);border:0"></button>`).join('')}</div>`;
   const c=body.querySelectorAll('.grid button');const show=()=>c[odd].style.outline='5px solid var(--fg)';
-  c.forEach((b,i)=>b.onclick=()=>{show();answer(i===odd)});later(()=>{show();answer(false,'시간이 지났어요')},8000*A().slow)})},
+  c.forEach((b,i)=>b.onclick=()=>{show();answer(i===odd)});limitOf(()=>{show();answer(false,'시간이 지났어요')},8000*A().slow)})},
 temporal(L){const n=5+L-A().less*2,all=shuffle([...WORDS]),target=all.slice(0,n),mixed=shuffle(all.slice(0,n*2));let t=Math.round(n*1.3*A().slow);
  stat(`외우세요, ${t}초`);body.innerHTML=`<div class="words">${target.map(w=>`<span>${w}</span>`).join('')}</div>`;
  every(()=>{t--;stat(`외우세요, ${t}초`);if(t>0)return;stop();stat(`보았던 단어 ${n}개를 고르세요`);
@@ -495,14 +518,14 @@ stroop(L){const n=L<4?3:L<7?4:5,ms=Math.max(1400,5200-420*L)*A().slow;
  rounds(12,answer=>{const w=rnd(n),same=Math.random()<.2,c=same?w:(w+1+rnd(n-1))%n,mean=L>=6&&Math.random()<.35,want=mean?w:c;
   body.innerHTML=`<p class="ask">${mean?'글자의 <b>뜻</b>은?':'칠해진 <b>색</b>은?'}</p><div class="big ink" data-w="${want}" style="color:${INK[c][1]}">${INK[w][0]}</div><div class="cols">${INK.slice(0,n).map(k=>`<button class="alt">${k[0]}</button>`).join('')}</div>`;
   body.querySelectorAll('.cols button').forEach((b,i)=>b.onclick=()=>answer(i===want,i===want?'':`아쉬워요. ${INK[want][0]}이에요`,i===want?450:1200));
-  later(()=>answer(false,'시간이 지났어요'),ms)})},
+  limitOf(()=>answer(false,'시간이 지났어요'),ms)})},
 arrows(L){const ms=Math.max(560,1750-130*(L-1))*A().slow;
  body.innerHTML=`<div class="big" id="ar" aria-live="off"></div><p class="ask" id="op"></p><div class="pad">${DIR.map((d,i)=>`<button class="alt d${i}" aria-label="${d[0]}">${d[1]}</button>`).join('')}</div>`;
  const b=[...body.querySelectorAll('.pad button')];
  rounds(20,answer=>{$('#ar').textContent='';$('#op').textContent='';b.forEach(x=>x.onpointerdown=x.onkeydown=null);
   later(()=>{const d=rnd(4),op=L>=4&&Math.random()<.35,want=op?(d+2)%4:d;$('#ar').textContent=DIR[d][1];$('#ar').dataset.w=want;$('#op').textContent=op?'반대로!':'';
    b.forEach((x,i)=>{const f=()=>answer(i===want,'',220);x.onpointerdown=f;x.onkeydown=e=>{if(e.key==='Enter'||e.key===' ')f()}});
-   later(()=>answer(false,'조금 늦었어요',300),ms)},250+rnd(450))})},
+   limitOf(()=>answer(false,'조금 늦었어요',300),ms)},250+rnd(450))})},
 change(L){const n=L<5?3:4,k=Math.min(n*n,3+L-A().less),S='●■▲◆★',C=['#c62f3b','#1d5fd1','#1b8a3a','#8a4fc9'];
  rounds(8,answer=>{const at=shuffle([...Array(n*n).keys()]).slice(0,k),it=at.map(()=>[rnd(5),rnd(4)]),odd=rnd(k);
   const draw=on=>{body.innerHTML=`<div class="grid pics" style="grid-template-columns:repeat(${n},1fr)">${Array.from({length:n*n},(_,i)=>{const j=at.indexOf(i);return j<0?'<i></i>':`<button ${on?'':'disabled'} aria-label="${i+1}번 칸 ${['동그라미','네모','세모','마름모','별'][it[j][0]]}" style="color:${C[it[j][1]]}">${S[it[j][0]]}</button>`}).join('')}</div>`};
