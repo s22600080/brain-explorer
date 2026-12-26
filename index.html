@@ -247,12 +247,27 @@ temporal:{r:'temporal',n:'단어 기억하기',h:'단어를 외운 뒤, 섞인 �
 cerebellum:{r:'cerebellum',n:'타이밍 맞추기',h:'검은 선이 색칠된 칸 안에 들어올 때 멈추세요. 10번.',p:.6},
 hippocampus:{r:'hippocampus',n:'위치 기억하기',h:'빛난 칸을 기억해 모두 누르세요. 5문제.',p:.6},
 stroop:{r:'prefrontal',n:'글자 색 맞추기',h:'글자의 뜻은 무시하고, 글자가 칠해진 색을 고르세요. 단계가 오르면 가끔 뜻을 물어요. 12문제.',p:.6},
-arrows:{r:'motor',n:'화살표 따라 누르기',h:'화살표가 가리키는 쪽을 빨리 누르세요. "반대로"라고 나오면 반대쪽이에요. 20번.',p:.6},
+arrows:{r:'motor',n:'화살표 따라 누르기',h:'화살표가 가리키는 쪽을 누르세요. "반대로"라고 나오면 반대쪽이에요. 20번.',p:.6},
 change:{r:'occipital',n:'바뀐 그림 찾기',h:'그림들을 잘 보세요. 잠깐 사라졌다가 하나만 바뀌어 나와요. 바뀐 것을 누르세요. 8문제.',p:.6},
 echo:{r:'temporal',n:'소리 따라 하기',h:'소리와 함께 켜지는 순서를 기억했다가 그대로 누르세요. 소리를 꺼도 불빛을 보고 할 수 있어요. 5문제.',p:.6},
 rhythm:{r:'cerebellum',n:'박자 이어 치기',h:'박자가 네 번 나와요. 멈춘 뒤에도 같은 빠르기로 네 번 이어서 치세요. 세 번 해요.',p:.6},
 path:{r:'hippocampus',n:'길 기억하기',h:'길이 한 칸씩 나타나요. 다 사라지면 첫 칸부터 순서대로 따라가세요. 5문제.',p:.6}
 };
+// 결과 화면에서 방금 한 일을 뇌 부위와 이어 준다
+const DID={"prefrontal": "숫자를 머릿속에 잠깐 붙잡아 두고 차례를 뒤집었어요.",
+"motor": "점을 보고 손가락을 재빨리 정확한 자리로 움직였어요.",
+"parietal": "도형을 머릿속에서 돌려 보며 방향을 견주었어요.",
+"speed": "가운데와 바깥쪽을 한꺼번에 살피며 자리를 알아냈어요.",
+"occipital": "아주 작은 밝기 차이를 눈으로 가려냈어요.",
+"temporal": "본 낱말을 떠올려 처음 보는 낱말과 구별했어요.",
+"cerebellum": "움직이는 선에 맞춰 멈출 때를 맞췄어요.",
+"hippocampus": "불이 켜진 자리를 기억했다가 다시 찾아냈어요.",
+"stroop": "먼저 읽히는 글자의 뜻을 누르고 색을 골랐어요.",
+"arrows": "화살표를 보고 어느 쪽을 누를지 정해 손을 움직였어요.",
+"change": "두 그림을 견주어 달라진 곳을 눈으로 찾았어요.",
+"echo": "소리의 차례를 듣고 기억했어요.",
+"rhythm": "들은 박자를 같은 빠르기로 손으로 이어 갔어요.",
+"path": "지나간 길의 차례를 기억해 다시 따라갔어요."};
 const gids=Object.keys(G),MAX=10;
 
 /* ---------- 나이대: 화면(CSS data-age), 설명, 게임 속도가 여기서 갈린다 ---------- */
@@ -412,9 +427,9 @@ function end(good,total){
  log=merge(log,[[Date.now(),g,l,Math.round(acc*100),nx,age||'adult']]);store.set('log',log);sync();today();chips();
  const p=playedOn(dayKey(Date.now())),t=todays(),left=t.find(x=>!p.has(x)),un=ids.find(r=>!passed(r));
  const next=left||(un&&gids.find(x=>G[x].r===un&&x!==g));
- stat(ok?'잘했어요!':`${age==='kid'?'괜찮아요! 한 번 더 해볼까요?':'조금만 더! 60% 이상이면 완료예요'}`);
+ stat(ok?'잘했어요!':`${age==='kid'?'괜찮아요! 한 번 더 해볼까요?':'아직 어려웠죠? 60% 이상이면 완료예요. 쉬운 단계로 다시 해도 좋아요'}`);
  body.innerHTML=`<div class="big" style="white-space:nowrap;font-size:clamp(3.2rem,17vw,5.5rem)">${good} / ${total}</div><p>${nx>l+1?`모두 맞혀서 두 단계 올라가요. 다음 판은 ${nx}단계`:nx>l?`다음 판은 ${nx}단계`:nx<l?`다음 판은 ${nx}단계로 조금 쉽게`:`다음 판도 ${nx}단계`}</p>
- <p class="note" style="margin-top:14px">이 게임과 관련이 깊은 곳은 <b>${say(G[g].r).a||say(G[g].r).n}</b>. ${say(G[g].r).d}</p>
+ <p class="note" style="margin-top:14px">방금 ${DID[g]} 이런 일과 관련이 깊은 곳은 <b>${say(G[g].r).a||say(G[g].r).n}</b>. ${say(G[g].r).d}</p>
  ${!left&&t.includes(g)?'<p>오늘의 3게임을 모두 했어요!</p>':''}
  <div class="row"><button id="again" class="alt">다시 하기</button><button id="nx" class="go">${next?`다음: ${age==='kid'?KID[G[next].r].a+' 만나기':R[G[next].r].n+' 알아보기'}`:'뇌로 돌아가기'}</button></div>`;
  $('#again').onclick=()=>begin(g);
