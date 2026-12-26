@@ -19,7 +19,7 @@ BOT = """([g,L,age,bad])=>new Promise((res,rej)=>{
   if(g==='arrows'){const a=$('#ar');if(a&&a.textContent&&!mark){mark=1;const w=+a.dataset.w;tapit(B()[bad?(w+1)%4:w])}if(a&&!a.textContent)mark=null}
   if(g==='change'){const p=$('.pics');if(!p){mark=null;return}const c=[...p.children],now=c.map(x=>x.textContent+x.style.color);if(c.some(x=>x.disabled)){first=now}else if(p!==mark){mark=p;const o=now.findIndex((x,i)=>x!==first[i]);if(now.filter((x,i)=>x!==first[i]).length!==1){clearInterval(iv);return rej(new Error('하나만 바뀌지 않음'))}c[bad?c.findIndex((x,i)=>i!==o&&x.tagName==='BUTTON'):o].click()}}
   if(g==='echo'){const p=$('.snd');if(p!==mark){mark=p;seen=[];lit=null;done=0}if(!p)return;const b=B(),i=b.findIndex(x=>x.classList.contains('on'));if(done)return;if($('#gstat').textContent.startsWith('이제')){done=1;(bad?[(seen[0]+1)%4]:seen).forEach(x=>b[x].click())}else if(i!==lit){lit=i;if(i>=0)seen.push(i)}}
-  if(g==='path'){const p=$('.grid');if(p!==mark){mark=p;done=0}if(p&&!done&&$('#gstat').textContent.startsWith('출발')){done=1;const w=p.dataset.p.split(',').map(Number),b=B();if(bad)b.find((x,i)=>!w.includes(i)).click();else w.forEach(x=>b[x].click())}}
+  if(g==='path'){const p=$('.grid');if(p!==mark){mark=p;done=0}if(p&&!done&&$('#gstat').textContent.startsWith('‘출발’')){done=1;const w=p.dataset.p.split(',').map(Number),b=B();if(bad)b.find((x,i)=>!w.includes(i)).click();else w.forEach(x=>b[x].click())}}
   if(g==='rhythm'){const t=$('#tap');if(!t||!t.dataset.t0)return;if(t!==mark){mark=t;beat=0}const G=+t.dataset.gap,at=+t.dataset.t0+(4+beat+(bad?.42:0))*G;if(beat<4&&performance.now()>=at){beat++;t.dispatchEvent(new PointerEvent('pointerdown'))}}
  },8)})"""
 async def main():

@@ -31,7 +31,7 @@ main>section{align-self:start;position:sticky;top:0}
 #stage{height:clamp(320px,calc(100vh - 330px),680px)}
 #stage canvas{display:block;width:100%;height:100%;touch-action:pan-y;cursor:grab}#stage canvas:active{cursor:grabbing}
 #chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
-#chips button{padding:0 14px}#chips button[aria-pressed=true]{outline:4px solid var(--fg);outline-offset:2px}
+#chips button{padding:4px 14px}#chips small{display:block;font-weight:500;font-size:.78em;line-height:1.2}#chips button[aria-pressed=true]{outline:4px solid var(--fg);outline-offset:2px}
 #tools{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;margin-top:8px;font-size:1rem}#tools button[aria-pressed=true]{font-weight:700;text-decoration-thickness:3px}
 #panel{padding-block:16px}
 #panel h2{font:400 clamp(2.8rem,5.2vw,4.8rem)/1.05 var(--show);margin-bottom:12px}:root[data-age=senior] #panel h2{font-weight:700;font-size:clamp(2.2rem,3.6vw,3.2rem)}
@@ -310,7 +310,7 @@ function intro(){view='intro';sel=null;ground(null);paint();
  $('#first').onclick=()=>{const p=playedOn(dayKey(Date.now())),t=todays(),g=t.find(x=>!p.has(x))||t[0];startGame(g)}}
 function applyAge(){if(age)document.documentElement.dataset.age=age;$('#who').textContent=age?`나이대: ${A().n}`:'나이대 고르기'}
 function setAge(a){age=a;store.set('age',a);claim();store.set('log',log);applyAge();askAge(false);intro();today();chips();paint();sync();$('#who').focus()}
-function askAge(on){$('#age').classList.toggle('on',on);$('main').inert=$('#today').inert=on;$('#agex').hidden=!age;if(on)$('#age .ages button').focus()}
+function askAge(on){$('#age').classList.toggle('on',on);$('main').inert=$('#today').inert=$('header').inert=on;$('#agex').hidden=!age;if(on)$('#age .ages button').focus()}
 $('#age .ages').innerHTML=Object.entries(AGE).map(([k,v])=>`<button data-a="${k}" style="--b:${v.b}"><b>${v.n}</b><span>${v.s}</span></button>`).join('');
 $('#age .ages').onclick=e=>{const b=e.target.closest('button');if(b)setAge(b.dataset.a)};
 $('#agex').onclick=()=>askAge(false);$('#who').onclick=()=>{askAge(true);step()};
@@ -361,8 +361,9 @@ function startGame(g){select(G[g].r,true,g);openGame(g)}
 /* ---------- 설명 패널 ---------- */
 const views3={prefrontal:[-.6,.15],motor:[-1.4,.55],parietal:[-2.2,.55],occipital:[2.8,.1],temporal:[-1.57,0],cerebellum:[2.6,-.15],hippocampus:[-1.57,.1]};
 let view='intro',no3d=false;
+const JOB={prefrontal:'계획·집중',motor:'움직임·촉감',parietal:'공간·방향',occipital:'보기',temporal:'듣기·말뜻',cerebellum:'균형·박자',hippocampus:'기억'};
 function chips(){
- $('#chips').innerHTML=ids.map(k=>`<button data-r="${k}" aria-pressed="${k===sel}" style="--c:${R[k].c}">${age==='kid'?KID[k].a:R[k].n}${passed(k)?' ✓':''}</button>`).join('');
+ $('#chips').innerHTML=ids.map(k=>`<button data-r="${k}" aria-pressed="${k===sel}" style="--c:${R[k].c}">${age==='kid'?KID[k].a:`${R[k].n}<small>${JOB[k]}</small>`}${passed(k)?' ✓':''}</button>`).join('');
 }
 $('#chips').onclick=e=>{const b=e.target.closest('button');if(b)select(b.dataset.r,true)};
 function select(k,turn,first){
@@ -402,7 +403,7 @@ let timers=[],cur=null;
 const later=(f,ms)=>timers.push(setTimeout(f,ms));
 /* 천천히 하기: 켜면 시간이 지났다고 틀리지 않는다. 시니어는 처음부터 켜져 있다 */
 const TIMED=['parietal','occipital','stroop','arrows'];
-const calm=()=>{const v=store.get('calm');return typeof v==='boolean'?v:age==='senior'};
+const calm=()=>{const v=store.get('calm');return typeof v==='boolean'?v:age==='senior'||age==='kid'};
 const limitOf=(f,ms)=>{if(!calm())later(f,ms)};
 const sec=n=>calm()?'':` (${n}초)`;
 const every=(f,ms)=>timers.push(setInterval(f,ms));
@@ -416,13 +417,16 @@ function openGame(g){
  if($('#calm'))$('#calm').onchange=e=>store.set('calm',e.target.checked);
  $('#go').onclick=()=>begin(g);$('#go').focus();
 }
-function begin(g){stop();const l=level(g);$('#gtitle').textContent=`${G[g].n} ${l}단계`;games[g](l)}
-function closeGame(){stop();$('#game').classList.remove('on');body.innerHTML='';today();if(cur)select(G[cur].r,false,cur)}
+// 시간을 재는 게임을 하다 다른 탭으로 가면 그 판은 처음부터 다시 한다
+let timing=false;
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&timing&&$('#game').classList.contains('on')){timing=false;openGame(cur)}});
+function begin(g){timing=TIMED.includes(g)&&!calm();stop();const l=level(g);$('#gtitle').textContent=`${G[g].n} ${l}단계`;games[g](l)}
+function closeGame(){timing=false;stop();$('#game').classList.remove('on');body.innerHTML='';today();if(cur)select(G[cur].r,false,cur)}
 $('#close').onclick=closeGame;
 addEventListener('keydown',e=>{if(e.key==='Escape'&&age&&$('#age').classList.contains('on'))askAge(false);else if(e.key==='Escape'&&$('#game').classList.contains('on'))closeGame()});
 /* 잘하면 올리고, 절반도 못 맞히면 내린다 */
 function end(good,total){
- stop();const g=cur,l=level(g),acc=Math.max(0,good/total),ok=acc>=G[g].p;
+ timing=false;stop();const g=cur,l=level(g),acc=Math.max(0,good/total),ok=acc>=G[g].p;
  const nx=Math.min(MAX,Math.max(1,l+(acc===1?2:acc>=.8?1:acc<.5?-1:0)));
  log=merge(log,[[Date.now(),g,l,Math.round(acc*100),nx,age||'adult']]);store.set('log',log);sync();today();chips();
  const p=playedOn(dayKey(Date.now())),t=todays(),left=t.find(x=>!p.has(x)),un=ids.find(r=>!passed(r));
@@ -489,7 +493,7 @@ speed(L){const ms=[800,620,480,370,280,210,160,120,90,60][L-1]*A().slow,noise=Ma
       f.innerHTML=[0,1,2,3,4,5,6,7].map(i=>`<button class="loc" aria-label="${['위','오른쪽 위','오른쪽','오른쪽 아래','아래','왼쪽 아래','왼쪽','왼쪽 위'][i]}" style="${pos(i)}"></button>`).join('');
       f.querySelectorAll('.loc').forEach((q,i)=>q.onclick=()=>{f.children[star].textContent='★';const a=m===mid,z=i===star;
        answer(a&&z,a&&z?'':a?'별 위치가 달라요':z?'가운데 모양이 달라요':'둘 다 달라요',900)})})},200)},ms)},900)})},
-occipital(L){const n=Math.min(6,2+Math.ceil(L/2)),diff=Math.max(3,21-2*L);
+occipital(L){const n=Math.min(6,2+Math.ceil(L/2)),diff=Math.max(3,21-2*L)+(age==='kid'?7:age==='senior'?4:0);
  rounds(10,answer=>{const odd=rnd(n*n),h=rnd(360);
   body.innerHTML=`<p style="margin-bottom:10px">색이 다른 한 칸은?${sec(Math.round(8*A().slow))}</p><div class="grid" style="grid-template-columns:repeat(${n},1fr)">${Array.from({length:n*n},(_,i)=>`<button aria-label="${i+1}번 칸" style="background:hsl(${h} 60% ${50+(i===odd?diff:0)}%);border:0"></button>`).join('')}</div>`;
   const c=body.querySelectorAll('.grid button');const show=()=>c[odd].style.outline='5px solid var(--fg)';
@@ -557,9 +561,9 @@ path(L){const n=L<3?3:L<7?4:5,len=Math.min(n*n-2,3+L-A().less),step=(620-30*L)*A
   body.innerHTML=`<div class="grid" data-p="${p}" style="grid-template-columns:repeat(${n},1fr)">${Array.from({length:n*n},(_,j)=>`<button aria-label="${j+1}번 칸"></button>`).join('')}</div>`;
   const c=[...body.querySelectorAll('button')],on=(j,q)=>{c[j].style.background=R.hippocampus.c;c[j].textContent=q+1};
   p.forEach((j,q)=>later(()=>on(j,q),400+q*step));
-  later(()=>{c.forEach(b=>{b.style.background='';b.textContent=''});c[p[0]].textContent='출발';open=true;stat(`출발부터 ${len}칸을 따라가세요`)},400+len*step+700*A().slow);
-  c.forEach((b,j)=>b.onclick=()=>{if(!open||p.indexOf(j)>-1&&p.indexOf(j)<i)return;if(j===p[i]){on(j,i);if(++i===len){open=false;answer(true)}}
-   else{open=false;b.style.background='#666';p.forEach(on);answer(false,'아쉬워요. 이 길이었어요',2400)}})})}
+  later(()=>{c.forEach(b=>{b.style.background='';b.textContent=''});c[p[0]].textContent='출발';c[p[0]].style.outline='5px solid var(--fg)';open=true;stat(`‘출발’ 칸부터 차례로 ${len}칸을 누르세요`)},400+len*step+700*A().slow);
+  c.forEach((b,j)=>b.onclick=()=>{if(!open||p.indexOf(j)>-1&&p.indexOf(j)<i)return;c[p[0]].style.outline='';if(j===p[i]){on(j,i);if(++i===len){open=false;answer(true)}}
+   else{open=false;b.style.background='#666';p.forEach(on);answer(false,'아쉬워요. 이 길이었어요. 잠시 뒤 넘어가요',2400)}})})}
 };
 
 applyAge();intro();today();if(!age)askAge(true);
