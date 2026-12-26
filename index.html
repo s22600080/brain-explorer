@@ -417,13 +417,16 @@ function openGame(g){
  if($('#calm'))$('#calm').onchange=e=>store.set('calm',e.target.checked);
  $('#go').onclick=()=>begin(g);$('#go').focus();
 }
-function begin(g){stop();const l=level(g);$('#gtitle').textContent=`${G[g].n} ${l}단계`;games[g](l)}
-function closeGame(){stop();$('#game').classList.remove('on');body.innerHTML='';today();if(cur)select(G[cur].r,false,cur)}
+// 시간을 재는 게임을 하다 다른 탭으로 가면 그 판은 처음부터 다시 한다
+let timing=false;
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&timing&&$('#game').classList.contains('on')){timing=false;openGame(cur)}});
+function begin(g){timing=TIMED.includes(g)&&!calm();stop();const l=level(g);$('#gtitle').textContent=`${G[g].n} ${l}단계`;games[g](l)}
+function closeGame(){timing=false;stop();$('#game').classList.remove('on');body.innerHTML='';today();if(cur)select(G[cur].r,false,cur)}
 $('#close').onclick=closeGame;
 addEventListener('keydown',e=>{if(e.key==='Escape'&&age&&$('#age').classList.contains('on'))askAge(false);else if(e.key==='Escape'&&$('#game').classList.contains('on'))closeGame()});
 /* 잘하면 올리고, 절반도 못 맞히면 내린다 */
 function end(good,total){
- stop();const g=cur,l=level(g),acc=Math.max(0,good/total),ok=acc>=G[g].p;
+ timing=false;stop();const g=cur,l=level(g),acc=Math.max(0,good/total),ok=acc>=G[g].p;
  const nx=Math.min(MAX,Math.max(1,l+(acc===1?2:acc>=.8?1:acc<.5?-1:0)));
  log=merge(log,[[Date.now(),g,l,Math.round(acc*100),nx,age||'adult']]);store.set('log',log);sync();today();chips();
  const p=playedOn(dayKey(Date.now())),t=todays(),left=t.find(x=>!p.has(x)),un=ids.find(r=>!passed(r));
