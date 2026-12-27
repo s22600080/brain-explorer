@@ -1363,3 +1363,118 @@ main>.hero {
 #panel:has(.gm) {
   border-top-color:var(--rc);
 }
+
+/* Risograph Scientific Field Guide / second edition.
+   Existing layout contracts remain shared with the offline Android package. */
+:root,:root[data-age=kid],:root[data-age=senior]{
+  --g:#f8f6ef;--fg:#171b24;--ink:#171b24;--surface:#fffdf7;
+  --line:#171b24;--muted:#515760;--cyan:#007b70;--bio:#00a896;
+  --indigo:#6543d6;--emerald:#007b58;--citron:#dcf763;--violet:#7b5cff;
+  --r:4px;--shadow:3px 3px 0 var(--line);
+  --show:"IBM Plex Sans KR","Apple SD Gothic Neo",sans-serif;color-scheme:light;
+}
+:root[data-age=kid]{--show:"Jua","IBM Plex Sans KR",sans-serif}
+:root[data-theme=dark]{--g:#171b24;--fg:#f8f6ef;--surface:#242b34;--line:#b8c6bd;--muted:#c0c9c4;--cyan:#64dbc8;--indigo:#baa6ff;--emerald:#81dfad;color-scheme:dark}
+body{background:radial-gradient(circle,#78877926 .7px,transparent .8px) 0 0/7px 7px,var(--g)}
+button:focus-visible,summary:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline-color:var(--indigo)}
+header{border-bottom:2px solid var(--line);flex-wrap:wrap}
+.brand-mark{background:var(--citron);color:var(--ink);border:2px solid var(--line);border-radius:50%;box-shadow:var(--shadow)}
+.brand h1{font-weight:700}
+.brand small,.eyebrow,.panel-kicker,.stage-number,.section-count,.viewport-head b,.site-footer span{font-family:ui-monospace,monospace;font-weight:700}
+.hr{flex-wrap:wrap}
+.txt,.alt,.go{border:2px solid var(--line);border-radius:3px;box-shadow:var(--shadow);text-decoration:none}
+.txt{background:var(--surface)}
+.txt:hover,.alt:hover{background:color-mix(in srgb,var(--bio) 12%,var(--surface));border-color:var(--line)}
+.mode-dock{border:2px solid var(--line);border-radius:4px;gap:4px}
+.mode-dock button{border-radius:2px;min-height:40px;color:var(--fg)}
+.mode-dock button[aria-pressed=true]{background:var(--citron);color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink);font-weight:700}
+.eyebrow{font-size:.7rem;letter-spacing:.13em}
+.eyebrow:before{width:10px;height:10px;border:2px solid var(--line);background:var(--citron);border-radius:0;box-shadow:none;flex:none}
+.hero h2{font-weight:700;font-size:clamp(1.8rem,3.5vw,3.1rem);line-height:1.35}
+.hero h2 span,:root[data-age=kid] .hero h2 span,:root[data-age=senior] .hero h2 span{color:var(--cyan);text-decoration:underline;text-decoration-color:var(--bio);text-decoration-thickness:3px;text-underline-offset:8px}
+.hero p{margin-top:18px}
+.hero-index{border-top:2px solid var(--line);padding:14px 0 0;gap:22px}
+.hero-index b{font:700 2.1rem/1.2 ui-monospace,monospace}
+main{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:24px;align-items:stretch}
+main>section:not(.library){background:var(--surface);border:2px solid var(--line);border-radius:5px;box-shadow:var(--shadow)}
+.viewport-head{position:static;inset:auto;flex-wrap:wrap;gap:8px;padding:14px 18px;background:var(--citron);color:var(--ink);border-bottom:2px solid var(--line);pointer-events:auto}
+.viewport-head b{color:var(--ink);font-size:.66rem}
+.live-badge,:root[data-age=senior] .live-badge{color:var(--ink);border-color:var(--ink);border-radius:2px}
+.live-badge:before{background:var(--bio)}
+#stage{height:390px;margin:14px;border:2px solid var(--line);border-radius:3px;background:linear-gradient(#74867d16 1px,transparent 1px) 0 0/32px 32px,linear-gradient(90deg,#74867d16 1px,transparent 1px) 0 0/32px 32px,var(--g)}
+#stage:before{inset:13% 18%;border:1px dashed var(--muted);transform:none}
+#stage:after{content:"FIG. 01 / HUMAN BRAIN / L ↔ R";bottom:10px;left:12px;right:12px;font:600 .58rem/1.5 ui-monospace,monospace}
+#chips{counter-reset:anatomy;padding:0 14px 16px;gap:8px}
+#chips button{counter-increment:anatomy;flex:1 1 27%;background:var(--surface);color:var(--fg);border:2px solid var(--line);border-radius:3px;box-shadow:2px 2px 0 var(--line);padding:9px;font-size:.76rem;min-height:58px}
+#chips button:before{content:counter(anatomy,decimal-leading-zero);display:inline-grid;place-items:center;width:24px;height:24px;margin-right:6px;background:var(--c);color:var(--ink);border:1px solid var(--line);border-radius:50%;font:700 .62rem ui-monospace,monospace}
+#chips small{margin-left:0;font-size:.8em}
+#chips button[aria-pressed=true]{background:color-mix(in srgb,var(--c) 22%,var(--surface));border-color:var(--line);box-shadow:inset 0 -4px 0 var(--c),2px 2px 0 var(--line)}
+#tools{border-top:2px solid var(--line);gap:8px;background:var(--g)}
+#tools .txt{min-height:44px;border-radius:3px}
+#tools button[aria-pressed=true]{background:var(--citron);color:var(--ink);border-color:var(--line)}
+#panel{background:var(--surface);border:2px solid var(--line);border-top:8px solid var(--bio);border-radius:4px;box-shadow:var(--shadow);backdrop-filter:none;padding:26px}
+#panel:has(.gm){border-top-color:var(--rc)}
+#panel h2{font-weight:700}
+.intro-steps span{width:34px;height:34px;border:2px solid var(--line);background:var(--citron);color:var(--ink);border-radius:50%;font-weight:700}
+.go,:root[data-age=senior] .go{background:var(--citron);color:var(--ink);font-weight:700}
+.go:hover,:root[data-age=senior] .go:hover{background:color-mix(in srgb,var(--citron) 75%,var(--bio));box-shadow:var(--shadow)}
+.alt{background:var(--surface);color:var(--fg)}
+.go:active,.alt:active,.txt:active,#today button:active,#chips button:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--line)}
+.gm{border:2px solid var(--line);border-left:6px solid var(--rc);border-radius:3px;background:var(--g)}
+.gm .play{border:0;box-shadow:none;background:none;color:var(--fg)}
+.play{flex-wrap:wrap}.play b{font-weight:700}.play span{background:var(--citron);color:var(--ink);border:1px solid var(--line);border-radius:2px}
+.gm:hover{border-color:var(--line);border-left-color:var(--bio)}
+.gm p,.note,.micro-note{font-size:.8rem}
+details,.link{border-top:2px solid var(--line)}
+.rec{border:2px solid var(--line);border-radius:3px;background:var(--g)}
+.rec .where{border-radius:0}
+.link input,.link textarea{border:2px solid var(--line);border-radius:3px;background:var(--g);color:var(--fg)}
+main>#today{border:2px solid var(--line);border-radius:4px;box-shadow:var(--shadow);background:var(--surface)!important}
+#today button{background:var(--g);border:2px solid var(--line);border-top:5px solid var(--c);border-radius:3px;box-shadow:2px 2px 0 var(--line);min-height:80px}
+#today button:hover{background:color-mix(in srgb,var(--c) 15%,var(--surface));border-color:var(--line);border-top-color:var(--c)}
+#today .did{border-top-color:var(--bio)}
+.section-head{border-bottom:2px solid var(--line);padding-bottom:16px}
+.section-head h2{font-weight:700}
+.section-count{background:var(--citron);color:var(--ink);border:2px solid var(--line);border-radius:2px;transform:rotate(-3deg)}
+.game-catalog{gap:16px}
+.stage-card,:root[data-age=kid] .stage-card,:root[data-age=senior] .stage-card{border:2px solid var(--line);border-radius:4px;box-shadow:var(--shadow);background:var(--surface);overflow:visible;min-height:190px}
+.stage-card:hover{border-color:var(--line);transform:translate(-1px,-3px);box-shadow:4px 6px 0 var(--line);background:color-mix(in srgb,var(--c) 10%,var(--surface))}
+.stage-top{gap:6px;flex-wrap:wrap}
+.stage-icon,:root[data-age=senior] .stage-icon{width:34px;height:34px;flex:none;background:var(--c);color:var(--ink);border:2px solid var(--line);border-radius:50%}
+.stage-card strong{font-size:.9rem;font-weight:700}
+.stage-level,:root[data-age=senior] .stage-level{color:var(--cyan);margin-top:auto;padding:18px 14px 0 0;font-size:.7rem}
+.stage-region,:root[data-age=senior] .stage-region,.stage-number,:root[data-age=senior] .stage-number{color:var(--muted)}
+.site-footer{border-top:2px solid var(--line);font-size:.7rem}
+.site-footer span{flex:0 1 auto}
+#age{background:var(--g);color:var(--fg);backdrop-filter:none}
+#age h2{font-weight:700}
+#age h2:before{content:"FIELD GUIDE / 02";display:block;font:700 .7rem/1.5 ui-monospace,monospace;letter-spacing:.15em;color:var(--cyan);margin-bottom:18px}
+#age .ages{gap:16px}
+.ages button{border:2px solid var(--line);border-top:8px solid var(--b);border-radius:4px;box-shadow:var(--shadow)}
+.ages b{color:var(--fg);font-weight:700}
+.ages button:hover{background:color-mix(in srgb,var(--b) 20%,var(--surface));border-color:var(--line);border-top-color:var(--b)}
+#game{background:var(--g)}
+#ghead{border-bottom:2px solid var(--line)}
+#box{border:2px solid var(--line);border-top:8px solid var(--rc);border-radius:4px;box-shadow:var(--shadow)}
+.ink{background:#171b24;border-radius:4px}
+.grid button,.words button,.pick button,.shapes canvas{border-radius:4px}
+.words button[aria-pressed=true]{background:var(--citron);color:var(--ink);border-color:var(--ink)}
+.row{flex-wrap:wrap}.row button{flex:1 1 140px}
+.flat-view .viewport-head{margin:0}.flat-view #stage{display:none}
+@media(max-width:1100px){.mode-dock{order:3;width:100%;justify-content:center}.mode-dock button{flex:1}.hero-index{gap:14px}}
+@media(max-width:860px){main{grid-template-columns:minmax(0,1fr);gap:20px}#stage{height:330px}}
+@media(max-width:600px){
+  header{padding:16px;gap:14px}.hr,:root[data-age=senior] .hr{width:100%;margin:0;gap:8px}.hr .txt{flex:1 1 70px;padding:7px;font-size:.75rem}
+  .mode-dock{order:0}.mode-dock button,:root[data-age=senior] .mode-dock button{flex:1 1 40%;font-size:.8rem;padding:5px 8px}
+  main{gap:18px}.hero h2{font-size:1.85rem}.hero p{font-size:.85rem}.hero h2 span{text-underline-offset:6px}
+  #stage{height:280px;margin:10px}.viewport-head{padding:10px}#chips{padding:0 10px 14px}#chips button{flex:1 1 40%;font-size:.75rem}
+  #tools{gap:8px}#panel{padding:20px}#today>div{grid-template-columns:1fr;gap:12px}#today button{min-height:68px}
+  .game-catalog{gap:12px}.stage-card{padding:14px 11px}.stage-card strong{font-size:.85rem}.stage-region{font-size:.72rem}
+  .section-head{align-items:start}.section-count{white-space:normal;max-width:80px}.stage-number{font-size:.6rem}
+  #age{padding:24px 18px;align-content:start}.ages button{padding:18px}#box{padding:20px 12px}
+}
+@media(max-width:360px){.game-catalog{grid-template-columns:1fr}#age .ages{grid-template-columns:1fr}.ages button{min-height:95px}}
+
+/* Scores must fit even with senior text (125%) × Android font scale (150%). */
+.big.score{white-space:normal;font-size:clamp(2rem,14vw,5.5rem);overflow-wrap:anywhere;max-width:100%}
+.specimen-index{margin-top:20px;padding-bottom:8px;border-bottom:1px dashed var(--muted)}

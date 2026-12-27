@@ -96,6 +96,19 @@ await check('어린이와 시니어 화면, 1.5배 글자', async () => {
   sh('settings put system font_scale 1.5'); await wait(800); await reopen(); await wait(1000); shot('10-senior-big'); await page.evaluate(() => openGame('prefrontal')); await wait(400); shot('11-big-game');
   const over = await page.evaluate(() => Math.max(document.documentElement.scrollWidth - innerWidth, document.querySelector('#game').scrollWidth - innerWidth)); sh('settings put system font_scale 1.0'); await wait(800); await reopen(); if (over > 1) throw new Error(`${over}px 넘침`);
 });
+await check('다크 실험실 모드는 나이대 변경과 재시작 후에도 유지된다', async () => {
+  await page.locator('#theme').click();
+  if (await page.locator('#theme').getAttribute('aria-pressed') !== 'true') throw new Error('다크 모드 선택 실패');
+  await page.evaluate(() => setAge('adult')); await reopen();
+  if (await page.evaluate(() => document.documentElement.dataset.theme) !== 'dark') throw new Error('다크 모드 저장 실패');
+  if (await page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('--g').trim()) !== '#171b24') throw new Error('다크 배경 실패');
+  sh('settings put system font_scale 1.5'); await wait(800); await reopen();
+  await page.evaluate(() => openGame('prefrontal'));
+  const over = await page.evaluate(() => Math.max(document.documentElement.scrollWidth - innerWidth, document.querySelector('#game').scrollWidth - innerWidth));
+  sh('settings put system font_scale 1.0'); await wait(800); await reopen();
+  if (over > 1) throw new Error(`${over}px 다크 모드 넘침`);
+  await page.locator('#theme').click(); shot('12-light-guide');
+});
 await check('자바스크립트 오류가 없다', () => { if (errors.length) throw new Error(errors.slice(0, 5).join(' | ')); });
 await check('앱이 멈추거나 꺼지지 않았다', () => {
   const m = sh('logcat -d -b crash,main,system').match(new RegExp(`(FATAL EXCEPTION[^\\n]*\\n[^\\n]*${PKG}[^\\n]*\\n[^\\n]*|ANR in ${PKG}[^\\n]*)`));

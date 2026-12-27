@@ -2,6 +2,8 @@ name: app
 on:
   push:
     branches: [main, phone-app, checkup]
+  pull_request:
+    branches: [main]
   workflow_dispatch:
 permissions: { contents: read }
 concurrency:
@@ -17,6 +19,12 @@ jobs:
       - uses: actions/setup-python@v5
         with: { python-version: '3.12' }
       - run: npm i --prefix app/fonts --silent && python app/build.py
+      - run: node --test app/test/link.test.mjs
+      - run: |
+          pip install playwright==1.66.0
+          python -m playwright install --with-deps chromium
+          python app/test/ui.py
+          python app/test/games.py
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: 21 }
       - uses: gradle/actions/setup-gradle@v4
@@ -65,7 +73,7 @@ jobs:
   # 서명 안 된 앱과 시험 결과를 app-build 가지에 둔다. 서명은 키를 가진 사람이 키가 있는 컴퓨터에서 한다.
   publish:
     needs: [build, device]
-    if: always()
+    if: github.event_name != 'pull_request' && needs.build.result == 'success' && needs.device.result == 'success'
     runs-on: ubuntu-latest
     permissions: { contents: write }
     steps:
