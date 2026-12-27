@@ -56,8 +56,26 @@ await check('비행기 모드에서 켜지고 3D 뇌가 그려진다', async () 
   return `WebView ${(await page.evaluate(() => navigator.userAgent)).match(/Chrome\/(\d+)/)[1]}`;
 });
 await check('손가락으로 뇌를 돌리고 부위를 고른다', async () => {
-  const y = await page.evaluate(() => { const b = document.querySelector('#stage').getBoundingClientRect(); return (b.top + b.height / 2) * devicePixelRatio; });
-  const a = Buffer.from(execFileSync('adb', ['exec-out', 'screencap'], { maxBuffer: 1 << 27 })); sh(`input swipe 300 ${Math.round(y + 140)} 800 ${Math.round(y + 140)} 500`); await wait(900);
+  await page.locator('#stage').scrollIntoViewIfNeeded();
+  let xml = '';
+  for (let k = 0; k < 6 && !xml.includes('<hierarchy'); k += 1) {
+    if (k) await wait(1000);
+    sh(`rm -f /sdcard/u.xml; uiautomator dump ${k % 2 ? '--compressed ' : ''}/sdcard/u.xml >/dev/null 2>&1; true`);
+    xml = sh('cat /sdcard/u.xml 2>/dev/null; true');
+  }
+  const bounds = xml.match(/class="android\.webkit\.WebView"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"/);
+  const b = await page.locator('#stage').boundingBox();
+  const [vw, dpr] = await page.evaluate(() => [innerWidth, devicePixelRatio]);
+  let x1 = 300, x2 = 800, y = Math.round((b.y + b.height * 0.5) * dpr);
+  if (bounds && b) {
+    const [left, top, right] = bounds.slice(1, 4).map(Number);
+    const scale = (right - left) / vw;
+    x1 = Math.round(left + (b.x + b.width * 0.25) * scale);
+    x2 = Math.round(left + (b.x + b.width * 0.75) * scale);
+    y = Math.round(top + (b.y + b.height * 0.5) * scale);
+  }
+  const a = Buffer.from(execFileSync('adb', ['exec-out', 'screencap'], { maxBuffer: 1 << 27 }));
+  sh(`input swipe ${x1} ${y} ${x2} ${y} 500`); await wait(900);
   if (Buffer.compare(a, Buffer.from(execFileSync('adb', ['exec-out', 'screencap'], { maxBuffer: 1 << 27 }))) === 0) throw new Error('안 돌아갔다'); shot('03-turned');
   for (const [r, n] of [['hippocampus', '해마'], ['occipital', '후두엽']]) { await page.locator(`#chips [data-r=${r}]`).click(); await until(n, () => page.evaluate((t) => document.querySelector('#panel h2').textContent === t, n)); await wait(1200); shot(`04-${r}`); }
 });
@@ -95,6 +113,19 @@ await check('어린이와 시니어 화면, 1.5배 글자', async () => {
   for (const a of ['kid', 'senior']) { await page.evaluate((x) => setAge(x), a); await wait(1200); shot(`09-${a}`); }
   sh('settings put system font_scale 1.5'); await wait(800); await reopen(); await wait(1000); shot('10-senior-big'); await page.evaluate(() => openGame('prefrontal')); await wait(400); shot('11-big-game');
   const over = await page.evaluate(() => Math.max(document.documentElement.scrollWidth - innerWidth, document.querySelector('#game').scrollWidth - innerWidth)); sh('settings put system font_scale 1.0'); await wait(800); await reopen(); if (over > 1) throw new Error(`${over}px 넘침`);
+});
+await check('다크 실험실 모드는 나이대 변경과 재시작 후에도 유지된다', async () => {
+  await page.locator('#theme').click();
+  if (await page.locator('#theme').getAttribute('aria-pressed') !== 'true') throw new Error('다크 모드 선택 실패');
+  await page.evaluate(() => setAge('adult')); await reopen();
+  if (await page.evaluate(() => document.documentElement.dataset.theme) !== 'dark') throw new Error('다크 모드 저장 실패');
+  if (await page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('--g').trim()) !== '#171b24') throw new Error('다크 배경 실패');
+  sh('settings put system font_scale 1.5'); await wait(800); await reopen();
+  await page.evaluate(() => openGame('prefrontal'));
+  const over = await page.evaluate(() => Math.max(document.documentElement.scrollWidth - innerWidth, document.querySelector('#game').scrollWidth - innerWidth));
+  sh('settings put system font_scale 1.0'); await wait(800); await reopen();
+  if (over > 1) throw new Error(`${over}px 다크 모드 넘침`);
+  await page.locator('#theme').click(); shot('12-light-guide');
 });
 await check('자바스크립트 오류가 없다', () => { if (errors.length) throw new Error(errors.slice(0, 5).join(' | ')); });
 await check('앱이 멈추거나 꺼지지 않았다', () => {

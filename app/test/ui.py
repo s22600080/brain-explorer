@@ -20,6 +20,11 @@ class Handler(http.server.SimpleHTTPRequestHandler):
     def log_message(self, *_args):
         pass
 
+    def translate_path(self, path):
+        if path.startswith('/brain-explorer/'):
+            path = path[len('/brain-explorer'):]
+        return super().translate_path(path)
+
     def end_headers(self):
         self.send_header('Content-Security-Policy', CSP)
         super().end_headers()
@@ -52,7 +57,7 @@ async def main():
                                  lambda r: r.fulfill(path=ROOT / 'app/android/site/three.min.js', content_type='text/javascript'))
                 await page.route('https://fonts.googleapis.com/**',
                                  lambda r: r.fulfill(body='', content_type='text/css'))
-            url = '/app/android/site/' if packaged else '/'
+            url = '/app/android/site/' if packaged else '/brain-explorer/'
             await page.goto(f'http://127.0.0.1:{server.server_port}{url}')
             await page.locator('#age.on').wait_for()
             assert await page.locator('main').evaluate('(e) => e.inert')
@@ -92,6 +97,37 @@ async def main():
                 await page.keyboard.press('Escape')
                 assert not await page.locator('#age.on').count()
                 print('PASS', 'offline' if packaged else 'web CSP', age, '4 widths / 7 lobes / 14 games / records', flush=True)
+            # 150% root text simulates the WebView font-scale layout contract.
+            for theme in ('light', 'dark'):
+                await page.evaluate("(t) => {store.set('theme', t);applyTheme()}", theme)
+                assert await page.locator('#theme').get_attribute('aria-pressed') == str(theme == 'dark').lower()
+                for age in ('kid', 'teen', 'adult', 'senior'):
+                    await page.evaluate("(a) => setAge(a)", age)
+                    await page.evaluate("""document.documentElement.style.fontSize = '';
+                        document.documentElement.style.fontSize =
+                            parseFloat(getComputedStyle(document.documentElement).fontSize) * 1.5 + 'px'""")
+                    for width in (320, 390, 768, 1440):
+                        await page.set_viewport_size({'width': width, 'height': 900})
+                        overflow = await page.evaluate('document.documentElement.scrollWidth - innerWidth')
+                        assert overflow <= 1, (packaged, theme, age, width, overflow)
+                    await page.set_viewport_size({'width': 320, 'height': 900})
+                    for game in games:
+                        await page.evaluate('(g) => openGame(g)', game)
+                        overflow = await page.locator('#game').evaluate('(e) => e.scrollWidth - innerWidth')
+                        assert overflow <= 1, (theme, age, game, overflow)
+                        await page.locator('#close').click()
+                    await page.evaluate("openGame('motor');end(20,20)")
+                    assert await page.locator('#game').evaluate('(e) => e.scrollWidth - innerWidth') <= 1
+                    await page.locator('#close').click()
+                    await page.locator('#rec').click()
+                    assert await page.evaluate('document.documentElement.scrollWidth - innerWidth') <= 1
+                await page.evaluate("document.documentElement.style.fontSize = ''")
+                print('PASS', 'offline' if packaged else 'Pages subpath', theme, '150% text / all ages / all game dialogs', flush=True)
+            await page.reload()
+            assert await page.evaluate('document.documentElement.dataset.theme') == 'dark'
+            assert await page.locator('#theme').get_attribute('aria-pressed') == 'true'
+            await page.locator('#theme').click()
+            assert await page.evaluate('document.documentElement.dataset.theme') == 'light'
             await page.evaluate("setAge('adult');intro();chips()")
             await page.locator('#xray').click()
             assert await page.locator('#xray').get_attribute('aria-pressed') == 'true'

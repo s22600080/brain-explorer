@@ -11,6 +11,7 @@ html = html.replace('<meta charset="utf-8">', '<meta charset="utf-8"><script src
 i = html.rindex('</body>'); html = html[:i] + '<script src="app.js"></script>\n' + html[i:]
 (SITE / 'index.html').write_text(html, 'utf-8')
 for f in ('app.js', 'app.css', 'privacy.html', 'keep.js'): shutil.copy(HERE / f, SITE)
+(SITE / 'privacy.html').write_text((SITE / 'privacy.html').read_text('utf-8').replace('href="../redesign.css"', 'href="redesign.css"'), 'utf-8')
 shutil.copy(HERE.parent / 'redesign.css', SITE)
 shutil.copy(NM / 'three/build/three.min.js', SITE); shutil.copy(HERE.parent / 'link.js', SITE)
 css = ''
