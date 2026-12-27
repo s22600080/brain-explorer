@@ -56,8 +56,26 @@ await check('비행기 모드에서 켜지고 3D 뇌가 그려진다', async () 
   return `WebView ${(await page.evaluate(() => navigator.userAgent)).match(/Chrome\/(\d+)/)[1]}`;
 });
 await check('손가락으로 뇌를 돌리고 부위를 고른다', async () => {
-  const y = await page.evaluate(() => { const b = document.querySelector('#stage').getBoundingClientRect(); return (b.top + b.height / 2) * devicePixelRatio; });
-  const a = Buffer.from(execFileSync('adb', ['exec-out', 'screencap'], { maxBuffer: 1 << 27 })); sh(`input swipe 300 ${Math.round(y + 140)} 800 ${Math.round(y + 140)} 500`); await wait(900);
+  await page.locator('#stage').scrollIntoViewIfNeeded();
+  let xml = '';
+  for (let k = 0; k < 6 && !xml.includes('<hierarchy'); k += 1) {
+    if (k) await wait(1000);
+    sh(`rm -f /sdcard/u.xml; uiautomator dump ${k % 2 ? '--compressed ' : ''}/sdcard/u.xml >/dev/null 2>&1; true`);
+    xml = sh('cat /sdcard/u.xml 2>/dev/null; true');
+  }
+  const bounds = xml.match(/class="android\.webkit\.WebView"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"/);
+  const b = await page.locator('#stage').boundingBox();
+  const [vw, dpr] = await page.evaluate(() => [innerWidth, devicePixelRatio]);
+  let x1 = 300, x2 = 800, y = Math.round((b.y + b.height * 0.5) * dpr);
+  if (bounds && b) {
+    const [left, top, right] = bounds.slice(1, 4).map(Number);
+    const scale = (right - left) / vw;
+    x1 = Math.round(left + (b.x + b.width * 0.25) * scale);
+    x2 = Math.round(left + (b.x + b.width * 0.75) * scale);
+    y = Math.round(top + (b.y + b.height * 0.5) * scale);
+  }
+  const a = Buffer.from(execFileSync('adb', ['exec-out', 'screencap'], { maxBuffer: 1 << 27 }));
+  sh(`input swipe ${x1} ${y} ${x2} ${y} 500`); await wait(900);
   if (Buffer.compare(a, Buffer.from(execFileSync('adb', ['exec-out', 'screencap'], { maxBuffer: 1 << 27 }))) === 0) throw new Error('안 돌아갔다'); shot('03-turned');
   for (const [r, n] of [['hippocampus', '해마'], ['occipital', '후두엽']]) { await page.locator(`#chips [data-r=${r}]`).click(); await until(n, () => page.evaluate((t) => document.querySelector('#panel h2').textContent === t, n)); await wait(1200); shot(`04-${r}`); }
 });
