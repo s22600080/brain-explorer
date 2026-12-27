@@ -27,7 +27,7 @@ $('#rec').onclick=()=>{records();scrollTo(0,0);if(innerWidth<=860)$('#panel').sc
 addEventListener('brain:reminder',()=>{if(view==='records')records()});
 let day=dayKey(Date.now());addEventListener('focus',()=>{if(day!==dayKey(Date.now())){day=dayKey(Date.now());refresh();tell()}});
 /* 상태 막대를 화면 색에 맞춘다 */
-const hex=()=>{const c=document.createElement('canvas').getContext('2d',{willReadFrequently:true}),open=$('#age').classList.contains('on');c.fillStyle='#fff';if(!open){c.fillStyle=getComputedStyle(document.documentElement).getPropertyValue(age==='kid'||age==='senior'?'--rg':'--dk').trim();if(age==='senior'){c.fillRect(0,0,1,1);const d=c.getImageData(0,0,1,1).data;c.fillStyle=`rgb(${[0,1,2].map(i=>Math.round(d[i]*.45+255*.55))})`}}return c.fillStyle};
+const hex=()=>{const c=document.createElement('canvas').getContext('2d');c.fillStyle=getComputedStyle(document.documentElement).getPropertyValue('--g').trim();return c.fillStyle};
 let last='';const paintBar=()=>{const h=hex(),l=parseInt(h.slice(1,3),16)*.3+parseInt(h.slice(3,5),16)*.59+parseInt(h.slice(5,7),16)*.11>140;if(h!==last){last=h;P?.bar(h,l)}};
 new MutationObserver(paintBar).observe(document.documentElement,{attributes:true});new MutationObserver(paintBar).observe($('#age'),{attributes:true});paintBar();
 tell();P?.canBack(deep());
