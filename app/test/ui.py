@@ -93,7 +93,7 @@ async def main():
                 await page.locator('#rec').click()
                 assert await page.locator('.rec').count() == 14
                 assert await page.locator('.link').count() == 1
-                if not packaged and age == 'adult':
+                if packaged and age == 'adult':
                     # A stale confirmation must not delete records minutes later.
                     wipe = page.locator('#wipe')
                     await wipe.click()
