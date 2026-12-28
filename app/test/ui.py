@@ -93,6 +93,18 @@ async def main():
                 await page.locator('#rec').click()
                 assert await page.locator('.rec').count() == 14
                 assert await page.locator('.link').count() == 1
+                if not packaged and age == 'adult':
+                    # A stale confirmation must not delete records minutes later.
+                    wipe = page.locator('#wipe')
+                    await wipe.click()
+                    assert '5초 안에' in await wipe.inner_text()
+                    await page.wait_for_timeout(5200)
+                    assert await wipe.inner_text() == '기록 지우기'
+                    assert await page.locator('.rec').count() == 14
+                    # A fresh two-tap confirmation still performs the requested clear.
+                    await wipe.click()
+                    await wipe.click()
+                    assert await page.evaluate("store.get('log', []).length") == 0
                 await page.locator('#who').click()
                 await page.keyboard.press('Escape')
                 assert not await page.locator('#age.on').count()
