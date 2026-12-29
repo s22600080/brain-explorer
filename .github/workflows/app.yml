@@ -21,7 +21,7 @@ jobs:
       - run: npm i --prefix app/fonts --silent && python app/build.py
       - run: node --test app/test/link.test.mjs
       - run: |
-          pip install playwright==1.66.0
+          python -m pip install --disable-pip-version-check --no-input --timeout 30 --retries 2 playwright==1.66.0
           python -m playwright install --with-deps chromium
           python app/test/ui.py
           python app/test/games.py
