@@ -172,10 +172,12 @@ async def main():
             age = ('kid', 'teen', 'adult', 'senior')[(i - 1) % 4]
             await page.locator(f'[data-a={age}]').click()
             assert await page.evaluate('document.documentElement.dataset.age') == age, (i, age)
-            region = await page.locator('#chips button').first.get_attribute('data-r')
+            region_button = page.locator('#chips button').nth((i - 1) % 7)
+            region = await region_button.get_attribute('data-r')
             await page.locator(f'#chips [data-r={region}]').click()
             assert await page.locator('#panel [data-play]').count() == 2, i
-            game = await page.locator('.stage-card').first.get_attribute('data-g')
+            game_card = page.locator('.stage-card').nth((i - 1) % 14)
+            game = await game_card.get_attribute('data-g')
             await page.locator(f'.stage-card[data-g={game}]').click()
             await page.locator('#go').click()
             assert await page.locator('#gbody').evaluate('(e) => e.children.length > 0'), i
