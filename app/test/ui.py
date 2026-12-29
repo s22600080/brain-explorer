@@ -152,6 +152,41 @@ async def main():
             assert not violations, violations
             assert not external, external
             await page.close()
+        # Fifty isolated persona sessions: each gets its own context and
+        # varies age mode, viewport, theme and reduced-motion preference.
+        for i in range(1, 51):
+            width = (320, 390, 768, 1440)[(i - 1) % 4]
+            context = await browser.new_context(
+                viewport={'width': width, 'height': 900},
+                color_scheme='dark' if i % 2 else 'light',
+                reduced_motion='reduce' if i % 3 == 0 else 'no-preference')
+            page = await context.new_page()
+            errors = []
+            page.on('pageerror', lambda e: errors.append(str(e)))
+            await page.route('https://cdnjs.cloudflare.com/**/three.min.js',
+                             lambda r: r.fulfill(path=ROOT / 'app/android/site/three.min.js', content_type='text/javascript'))
+            await page.route('https://fonts.googleapis.com/**',
+                             lambda r: r.fulfill(body='', content_type='text/css'))
+            await page.goto(f'http://127.0.0.1:{server.server_port}/brain-explorer/')
+            await page.locator('#age.on').wait_for()
+            age = ('kid', 'teen', 'adult', 'senior')[(i - 1) % 4]
+            await page.locator(f'[data-a={age}]').click()
+            assert await page.evaluate('document.documentElement.dataset.age') == age, (i, age)
+            region = await page.locator('#chips button').first.get_attribute('data-r')
+            await page.locator(f'#chips [data-r={region}]').click()
+            assert await page.locator('#panel [data-play]').count() == 2, i
+            game = await page.locator('.stage-card').first.get_attribute('data-g')
+            await page.locator(f'.stage-card[data-g={game}]').click()
+            await page.locator('#go').click()
+            assert await page.locator('#gbody').evaluate('(e) => e.children.length > 0'), i
+            await page.keyboard.press('Escape')
+            assert not await page.locator('#game.on').count(), i
+            overflow = await page.evaluate('document.documentElement.scrollWidth - innerWidth')
+            assert overflow <= 1, (i, width, overflow)
+            assert not errors, (i, errors)
+            await context.close()
+            if i % 10 == 0:
+                print('PASS persona sessions', i, flush=True)
         await browser.close()
     server.shutdown()
     print('PASS: CSP, offline assets, WebGL, age docks, all games, responsive overflow and records')
