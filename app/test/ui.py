@@ -178,8 +178,17 @@ async def main():
             assert await page.locator('#panel [data-play]').count() == 2, i
             game_card = page.locator('.stage-card').nth((i - 1) % 14)
             game = await game_card.get_attribute('data-g')
-            await page.locator(f'.stage-card[data-g={game}]').click()
-            await page.locator('#go').click()
+            if i % 4 == 0:
+                # Keyboard-only profile: open a game without pointer activation.
+                await game_card.focus()
+                await page.keyboard.press('Enter')
+            else:
+                await page.locator(f'.stage-card[data-g={game}]').click()
+            await page.locator('#go').wait_for()
+            if i % 5 == 0:
+                await page.keyboard.press('Enter')
+            else:
+                await page.locator('#go').click()
             assert await page.locator('#gbody').evaluate('(e) => e.children.length > 0'), i
             await page.keyboard.press('Escape')
             assert not await page.locator('#game.on').count(), i
