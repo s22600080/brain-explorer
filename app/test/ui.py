@@ -135,6 +135,10 @@ async def main():
                     assert await page.evaluate('document.documentElement.scrollWidth - innerWidth') <= 1
                 await page.evaluate("document.documentElement.style.fontSize = ''")
                 print('PASS', 'offline' if packaged else 'Pages subpath', theme, '150% text / all ages / all game dialogs', flush=True)
+            if packaged:
+                await page.evaluate("""setAge('adult');openGame('stroop');$('#go').click();
+                    dispatchEvent(new Event('brain:leave'))""")
+                assert await page.locator('#gstat').inner_text() == '화면을 떠나 게임이 다시 시작됐어요. 준비되면 다시 시작해 주세요.'
             await page.reload()
             assert await page.evaluate('document.documentElement.dataset.theme') == 'dark'
             assert await page.locator('#theme').get_attribute('aria-pressed') == 'true'
