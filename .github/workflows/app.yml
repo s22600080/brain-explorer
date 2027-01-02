@@ -11,7 +11,7 @@ concurrency:
   cancel-in-progress: true
 jobs:
   build:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -21,7 +21,7 @@ jobs:
       - run: npm i --prefix app/fonts --silent && python app/build.py
       - run: node --test app/test/link.test.mjs
       - run: |
-          pip install playwright==1.66.0
+          python -m pip install --disable-pip-version-check --no-input --timeout 30 --retries 2 playwright==1.58.0
           python -m playwright install --with-deps chromium
           python app/test/ui.py
           python app/test/games.py
@@ -42,7 +42,7 @@ jobs:
         with: { name: apks, path: apks }
   device:
     needs: build
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 50
     strategy:
       fail-fast: false
@@ -74,7 +74,7 @@ jobs:
   publish:
     needs: [build, device]
     if: github.event_name != 'pull_request' && needs.build.result == 'success' && needs.device.result == 'success'
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     permissions: { contents: write }
     steps:
       - uses: actions/download-artifact@v4
